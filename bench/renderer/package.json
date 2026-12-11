@@ -1,0 +1,20 @@
+{
+  "name": "atlas-renderer-eval",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4180 --strictPort"
+  },
+  "dependencies": {
+    "d3-force": "^3.0.0",
+    "graphology": "^0.26.0",
+    "sigma": "^3.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-force": "^3.0.10",
+    "vite": "^7.1.0",
+    "typescript": "^5.9.2",
+    "@playwright/test": "1.66.0"
+  }
+}
