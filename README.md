@@ -12,10 +12,10 @@ Designed and built by **Sawab Sarkavri** ([@SawabS](https://github.com/SawabS)).
 
 ## v2: Vite + TypeScript + React 19
 
-The app moved from a single HTML file to a framework (see [`docs/MIGRATION_V2.md`](docs/MIGRATION_V2.md) for decisions, parity results and open items). v1 is kept, unchanged, in `legacy/`.
+The app moved from a single HTML file to a framework. Runtime dependencies are React 19 and [Motion](https://motion.dev) (only its `spring` generator, about 2 KB). See [`docs/MIGRATION_V2.md`](docs/MIGRATION_V2.md) for decisions, parity results and open items. v1 is kept, unchanged, in `legacy/`.
 
 ```bash
-npm install
+npm ci               # installs from package-lock.json
 npm run dev          # http://localhost:5173
 npm run build        # dist/, base /ai-engineering-atlas/ (override with ATLAS_BASE=/)
 npm run typecheck
@@ -33,7 +33,7 @@ src/
   services/atlas.ts        data access for views and future AI features: getConcept, search, related
   state/                   UI store, hash router, atlas context
   graph/engine.ts          canvas force graph: physics, camera, drawing, gestures (typed port of v1)
-  motion/                  Glass & Spring springs, camera, bottom sheet, rim light, theme reveal
+  motion/                  Glass & Spring springs (on Motion's spring generator), camera, bottom sheet, rim light, theme reveal
   components/              top bar, More menu, inspector, navigator, about, dock, shared bits
   views/                   GraphView, TableView, ReaderView (+ CSS Modules)
   styles/                  tokens.css and components.css, ported verbatim from v1
@@ -52,6 +52,7 @@ tests/                     v1 Playwright checks in Python (run against legacy/in
 docs/UI_UX_Design_Guide.md the "Glass & Spring" design and motion system
 docs/AGENT_PROMPT.md       handoff brief: framework migration and next UI work
 docs/MIGRATION_V2.md       what changed in v2 and what is not at parity yet
+docs/GRAPH_RENDERER_EVAL.md canvas engine vs d3-force worker + Sigma.js: method, fps numbers, parity
 ```
 
 ## Data pipeline
