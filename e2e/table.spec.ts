@@ -1,3 +1,4 @@
+import { DATA } from './data'
 import { expect, paneOpen, test } from './fixtures'
 
 test.describe('table', () => {
@@ -8,7 +9,7 @@ test.describe('table', () => {
     if (hasTouch) await adv.tap()
     else await adv.click()
     await expect(page.locator('#tbody tr')).toHaveCount(5)
-    await expect(page.locator('#tcount')).toHaveText('Showing 5 of 244 concepts')
+    await expect(page.locator('#tcount')).toHaveText(`Showing 5 of ${DATA.concepts} concepts`)
     if (page.viewportSize()!.width > 760) {
       await page.locator('#ctab th[data-k=name] button').click()
       await expect(page.locator('#ctab th[data-k=name]')).toHaveAttribute('aria-sort', 'ascending')
@@ -16,7 +17,7 @@ test.describe('table', () => {
       await expect(page.locator('#ctab th[data-k=name]')).toHaveAttribute('aria-sort', 'descending')
     }
     await page.locator('#treset').click()
-    await expect(page.locator('#tbody tr')).toHaveCount(244)
+    await expect(page.locator('#tbody tr')).toHaveCount(DATA.concepts)
   })
 
   test('category chips filter and an empty state appears', async ({ open, page }) => {
@@ -26,7 +27,7 @@ test.describe('table', () => {
     await page.locator('#tq').fill('zzzz')
     await expect(page.locator('#tempty')).toBeVisible()
     await page.locator('#treset2').click()
-    await expect(page.locator('#tbody tr')).toHaveCount(244)
+    await expect(page.locator('#tbody tr')).toHaveCount(DATA.concepts)
   })
 
   test('a row opens the inspector', async ({ open, page, hasTouch }) => {

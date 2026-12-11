@@ -2,6 +2,10 @@ import json,pathlib
 ROOT=pathlib.Path(__file__).resolve().parents[1];RS=ROOT/'data/research'
 from urllib.parse import urlparse,urlunparse
 C=json.load(open(RS/'concepts.json')); R=json.load(open(RS/'search_results.json')); V=json.load(open(RS/'verify.json'))
+# search results exist for the original 244 concepts, in data order; concepts added later
+# (data/content/c10_more.py) come after them and have none
+assert len(C)>=len(R)
+R=R+[[] for _ in range(len(C)-len(R))]
 def norm(u): return u.rstrip('/').replace('http://','https://').split('#')[0].lower().replace('www.','')
 DROP={'https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html','https://deepeval.com/docs/metrics-conversation-relevancy',
  'https://www.evidentlyai.com/llm-guide/llm-observability','https://www.guardrailsai.com/docs','https://python.langchain.com/docs/how_to/MultiQueryRetriever/',
@@ -80,6 +84,77 @@ EXTRA={ # concept -> cleaned title for the search-found source we accept
  'Ollama for Local Models':'Quickstart (Ollama docs)','Feature Flags':'Feature Flag (Martin Fowler)','Model Versioning':'Data and model versioning (Weights & Biases)',
  'Model Registry':'Log, load and register MLflow models (Databricks)','Experiment Tracking with MLflow':'ML experiment tracking (MLflow)','Container Image Scanning':'Scanning container images (Trivy)',
 }
+# December 2026, second round (docs/GAP_ANALYSIS.md): one more web-search source, picked by hand from
+# each 3-source concept's own search results and checked live. concept -> (url, title)
+EXTRA2={
+ "Error Handling": ("https://lectures.scientific-python.org/intro/language/exceptions.html", "Exception handling in Python (Scientific Python Lectures)"),
+ "Type Hints": ("https://typing.python.org/", "Static typing with Python (typing documentation)"),
+ "Unit Testing with pytest": ("https://circleci.com/blog/pytest-python-testing/", "Pytest: automated testing for Python (CircleCI)"),
+ "mypy": ("https://mypy-lang.org/", "mypy: optional static typing for Python (project site)"),
+ "AI Coding Assistants (Claude Code)": ("https://blog.sshh.io/p/how-i-use-every-claude-code-feature", "How I use every Claude Code feature (Shrivu Shankar)"),
+ "Linux and the Terminal": ("https://discourse.ubuntu.com/t/the-linux-command-line-for-beginners/14304", "The Linux command line for beginners (Ubuntu tutorials)"),
+ "System Prompts": ("https://palantir.com/docs/foundry/aip/best-practices-prompt-engineering/", "Best practices for LLM prompt engineering (Palantir)"),
+ "Few-shot Prompting": ("https://www.ibm.com/think/topics/few-shot-prompting", "What is few-shot prompting? (IBM)"),
+ "Structured Outputs": ("https://docs.langchain.com/oss/python/langchain/structured-output", "Structured output (LangChain docs)"),
+ "Token Pricing": ("https://www.llm-prices.com/", "LLM pricing calculator (llm-prices.com)"),
+ "Chain of Thought": ("https://research.google/blog/language-models-perform-reasoning-via-chain-of-thought/", "Language models perform reasoning via chain of thought (Google Research)"),
+ "Reasoning Models": ("https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-extended-thinking.html", "Extended thinking (Amazon Bedrock docs)"),
+ "Multimodal Inputs": ("https://aistudio.google.com/docs/image-understanding", "Image understanding (Gemini API)"),
+ "QLoRA": ("https://proceedings.neurips.cc/paper_files/paper/2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf", "QLoRA: efficient finetuning of quantized LLMs (NeurIPS 2023)"),
+ "Embeddings": ("https://docs.voyageai.com/docs/embeddings", "Text embeddings (Voyage AI docs)"),
+ "pgvector": ("https://www.databricks.com/blog/what-is-pgvector", "What is pgvector? (Databricks)"),
+ "Hybrid Search": ("https://weaviate.io/blog/hybrid-search-explained", "Hybrid search explained (Weaviate)"),
+ "Recall@k": ("https://www.evidentlyai.com/ranking-metrics/precision-recall-at-k", "Precision and recall at K (Evidently AI)"),
+ "Parent-Child Chunking": ("https://www.lancedb.com/blog/modified-rag-parent-document-bigger-chunk-retriever-62b3d1e79bc6", "Parent document and bigger chunk retrievers (LanceDB)"),
+ "Model Routing": ("https://www.anyscale.com/blog/building-an-llm-router-for-high-quality-and-cost-effective-responses", "Building an LLM router for high-quality and cost-effective responses (Anyscale)"),
+ "Token Budgets": ("https://mlflow.org/articles/token-budgeting-strategies/", "Token budgeting strategies for LLM apps and agents (MLflow)"),
+ "Context Window Management": ("https://www.ibm.com/think/topics/context-window", "What is a context window? (IBM)"),
+ "Timeouts": ("https://wa.aws.amazon.com/wellarchitected/2020-07-02T19-33-23/wat.question.REL_5.en.html", "Design interactions in a distributed system to mitigate failures (AWS Well-Architected)"),
+ "Async Job Pipelines": ("https://engineering.hackerearth.com/2022/06/17/building-a-reliable-asynchronous-job-pipeline/", "Building a reliable asynchronous job pipeline (HackerEarth Engineering)"),
+ "Multi-tenant Design": ("https://workos.com/blog/developers-guide-saas-multi-tenant-architecture", "The developer's guide to SaaS multi-tenant architecture (WorkOS)"),
+ "LLM Gateways (LiteLLM)": ("https://www.litellm.ai/", "LiteLLM: open-source AI gateway and LLM proxy (project site)"),
+ "Prefix Caching": ("https://llm-d.ai/blog/kvcache-wins-you-can-see", "KV-cache wins you can see (llm-d)"),
+ "Throughput vs Latency": ("https://arxiv.org/abs/2403.02310", "Taming the throughput-latency tradeoff in LLM inference with Sarathi-Serve (arXiv)"),
+ "Inference Serving with vLLM": ("https://vllm.ai/", "vLLM (project site)"),
+ "Tool Calling": ("https://huggingface.co/docs/hugs/en/guides/function-calling", "Function calling (Hugging Face)"),
+ "The Agent Loop": ("https://stevekinney.com/writing/agent-loops", "The anatomy of an agent loop (Steve Kinney)"),
+ "Intent Classification": ("https://docs.nvidia.com/aiq-blueprint/2.0.0/architecture/agents/intent-classifier.html", "Intent classifier (NVIDIA AI-Q Blueprint docs)"),
+ "MCP Servers": ("https://cloud.google.com/discover/what-is-model-context-protocol", "What is the Model Context Protocol? (Google Cloud)"),
+ "MCP Clients": ("https://learn.microsoft.com/en-us/dotnet/ai/quickstarts/build-mcp-client", "Create a minimal MCP client using .NET (Microsoft Learn)"),
+ "Context Engineering": ("https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus", "Context engineering for AI agents: lessons from building Manus (Manus)"),
+ "Memory Extraction": ("https://github.com/mem0ai/mem0", "mem0ai/mem0 on GitHub"),
+ "Agent Skills": ("https://code.claude.com/docs/en/skills", "Extend Claude with skills (Claude Code docs)"),
+ "OpenAI Agents SDK": ("https://openai.com/index/the-next-evolution-of-the-agents-sdk/", "Agents SDK (OpenAI)"),
+ "Harness Engineering": ("https://www.langchain.com/blog/the-anatomy-of-an-agent-harness", "The anatomy of an agent harness (LangChain)"),
+ "Async Memory Writes": ("https://github.com/langchain-ai/langmem", "langchain-ai/langmem on GitHub"),
+ "Time-aware Memory": ("https://neo4j.com/blog/developer/graphiti-knowledge-graph-memory/", "Graphiti: knowledge graph memory for an agentic world (Neo4j)"),
+ "Input Validation with Pydantic": ("https://github.com/pydantic/PYDANTIC", "pydantic/pydantic on GitHub"),
+ "Rate Limiting": ("https://bytebytego.com/courses/system-design-interview/design-a-rate-limiter", "Design a rate limiter (ByteByteGo)"),
+ "Idempotency Keys": ("https://brandur.org/idempotency-keys", "Implementing Stripe-like idempotency keys in Postgres (Brandur Leach)"),
+ "Retries with Backoff": ("https://www.baeldung.com/resilience4j-backoff-jitter", "Better retries with exponential backoff and jitter (Baeldung)"),
+ "Logging and Monitoring": ("https://grafana.com/docs/grafana/latest/fundamentals/intro-to-prometheus/", "What is Prometheus? (Grafana docs)"),
+ "Error Tracking": ("https://sentry.io/for/python/", "Python error and performance monitoring (Sentry)"),
+ "Failure Handling": ("https://docs.cloud.google.com/architecture/framework/reliability/graceful-degradation", "Design for graceful degradation (Google Cloud Architecture Center)"),
+ "Synthetic Test Data": ("https://arxiv.org/html/2508.11758v1", "Can we evaluate RAGs with synthetic data? (arXiv)"),
+ "Multi-turn Evals": ("https://langfuse.com/guides/cookbook/example_evaluating_multi_turn_conversations", "Evaluating multi-turn conversations (Langfuse)"),
+ "Cost per Request": ("https://pydantic.dev/docs/logfire/cookbook/track-llm-cost/", "Track and alert on LLM cost (Pydantic Logfire)"),
+ "P95 Latency": ("https://clickhouse.com/resources/engineering/tail-latency", "What is tail latency? (ClickHouse)"),
+ "Judge Calibration": ("https://mlflow.org/articles/llm-judge-calibration/", "LLM judge calibration: measure, correct and report (MLflow)"),
+ "Pairwise Comparison": ("https://aclanthology.org/2025.blackboxnlp-1.5.pdf", "Pairwise comparisons amplify biased preferences of LLM evaluators (ACL Anthology)"),
+ "Answer Relevance": ("https://www.comet.com/docs/opik/evaluation/metrics/answer_relevance", "Answer relevance (Opik docs)"),
+ "Prompt Drift Checks": ("https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-drift.html", "Detecting drift in production applications (AWS)"),
+ "Output Validation": ("https://portswigger.net/web-security/llm-attacks/lab-exploiting-insecure-output-handling-in-llms", "Lab: exploiting insecure output handling in LLMs (PortSwigger Web Security Academy)"),
+ "Content Moderation": ("https://docs.cloud.google.com/natural-language/docs/moderating-text", "Moderate text (Google Cloud Natural Language API)"),
+ "PII Redaction": ("https://learn.microsoft.com/en-gb/answers/questions/1691104/pii-detection-using-microsoft-presidio", "PII detection using Microsoft Presidio (Microsoft Learn)"),
+ "Data Leakage": ("https://learn.snyk.io/lesson/sensitive-information-disclosure-llm/", "What is sensitive information disclosure in LLMs? (Snyk Learn)"),
+ "Memory Poisoning": ("https://learn.microsoft.com/en-us/security/zero-trust/catalog-ai-attack-techniques/ai-memory-context-poisoning", "AI memory and context poisoning (Microsoft Learn)"),
+ "MCP Server Trust": ("https://www.redhat.com/en/blog/model-context-protocol-mcp-understanding-security-risks-and-controls", "Model Context Protocol: understanding security risks and controls (Red Hat)"),
+ "Docker": ("https://docker-curriculum.com/", "Docker curriculum (Prakhar Srivastav)"),
+ "Cloud Deployment (AWS / GCP / Azure)": ("https://fastapi.tiangolo.com/deployment/cloud/", "Deploy FastAPI on cloud providers (FastAPI docs)"),
+ "Rolling Deployments": ("https://octopus.com/devops/kubernetes-deployments/kubernetes-rolling-deployment/", "Kubernetes rolling deployment (Octopus Deploy)"),
+ "Pipeline Orchestration with Airflow": ("https://www.astronomer.io/docs/airflow/custom-airflow-ui-docs-tutorial", "Write DAGs (Astronomer docs)"),
+ "Dependency Scanning": ("https://pypi.org/project/pip-audit/0.0.5/", "pip-audit (PyPI)")
+}
 def clean_final(orig,final):
     if not final: return orig
     p=urlparse(final)
@@ -103,6 +178,10 @@ for c,rr in zip(C,R):
             # pick the result that matched in the review list: first non-duplicate result
             if norm(r['u']) in seen: continue
             srcs.append({'t':EXTRA[c['name']],'u':r['u'],'w':1});nw+=1;break
+    if c['name'] in EXTRA2:
+        u,t=EXTRA2[c['name']]
+        assert any(r['u']==u for r in rr),('not in this concept\'s search results',c['name'])
+        if norm(u) not in seen: srcs.append({'t':t,'u':u,'w':1});seen.add(norm(u));nw+=1
     c2=dict(c);c2['sources']=srcs;out.append(c2)
 few=[(c['name'],len(c['sources'])) for c in out if len(c['sources'])<3]
 print('extras',nw,'few',few)

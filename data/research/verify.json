@@ -3870,5 +3870,949 @@
 "err": null,
 "opstatus": "completed",
 "dedup": false
+},
+"https://www.llm-prices.com/": {
+"status": 200,
+"title": null,
+"final": "https://www.llm-prices.com/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://mypy-lang.org/": {
+"status": 200,
+"title": null,
+"final": "https://mypy-lang.org/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://lectures.scientific-python.org/intro/language/exceptions.html": {
+"status": 200,
+"title": null,
+"final": "https://lectures.scientific-python.org/intro/language/exceptions.html",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/langchain/structured-output": {
+"status": 200,
+"title": null,
+"final": "https://docs.langchain.com/oss/python/langchain/structured-output",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://circleci.com/blog/pytest-python-testing/": {
+"status": 200,
+"title": null,
+"final": "https://circleci.com/blog/pytest-python-testing/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://research.google/blog/language-models-perform-reasoning-via-chain-of-thought/": {
+"status": 200,
+"title": null,
+"final": "https://research.google/blog/language-models-perform-reasoning-via-chain-of-thought/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://blog.sshh.io/p/how-i-use-every-claude-code-feature": {
+"status": 200,
+"title": null,
+"final": "https://blog.sshh.io/p/how-i-use-every-claude-code-feature",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://typing.python.org/": {
+"status": 200,
+"title": null,
+"final": "https://typing.python.org/en/latest/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-extended-thinking.html": {
+"status": 200,
+"title": null,
+"final": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-extended-thinking.html",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://docs.voyageai.com/docs/embeddings": {
+"status": 200,
+"title": null,
+"final": "https://docs.voyageai.com/docs/embeddings",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://palantir.com/docs/foundry/aip/best-practices-prompt-engineering/": {
+"status": 200,
+"title": null,
+"final": "https://www.palantir.com/docs/foundry/aip/best-practices-prompt-engineering",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://weaviate.io/blog/hybrid-search-explained": {
+"status": 200,
+"title": null,
+"final": "https://weaviate.io/blog/hybrid-search-explained",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.evidentlyai.com/ranking-metrics/precision-recall-at-k": {
+"status": 200,
+"title": null,
+"final": "https://www.evidentlyai.com/ranking-metrics/precision-recall-at-k",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://aistudio.google.com/docs/image-understanding": {
+"status": 200,
+"title": null,
+"final": "https://aistudio.google.com/docs/image-understanding",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.databricks.com/blog/what-is-pgvector": {
+"status": 200,
+"title": null,
+"final": "https://www.databricks.com/blog/what-is-pgvector",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.lancedb.com/blog/modified-rag-parent-document-bigger-chunk-retriever-62b3d1e79bc6": {
+"status": 200,
+"title": null,
+"final": "https://www.lancedb.com/blog/modified-rag-parent-document-bigger-chunk-retriever-62b3d1e79bc6",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://workos.com/blog/developers-guide-saas-multi-tenant-architecture": {
+"status": 200,
+"title": null,
+"final": "https://workos.com/blog/developers-guide-saas-multi-tenant-architecture",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://engineering.hackerearth.com/2022/06/17/building-a-reliable-asynchronous-job-pipeline/": {
+"status": 200,
+"title": null,
+"final": "https://engineering.hackerearth.com/2022/06/17/building-a-reliable-asynchronous-job-pipeline/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.litellm.ai/": {
+"status": 200,
+"title": null,
+"final": "https://www.litellm.ai/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.ibm.com/think/topics/context-window": {
+"status": 200,
+"title": null,
+"final": "https://www.ibm.com/think/topics/context-window",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://mlflow.org/articles/token-budgeting-strategies/": {
+"status": 200,
+"title": null,
+"final": "https://mlflow.org/articles/token-budgeting-strategies/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://arxiv.org/abs/2403.02310": {
+"status": 200,
+"title": null,
+"final": "https://arxiv.org/abs/2403.02310",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://llm-d.ai/blog/kvcache-wins-you-can-see": {
+"status": 200,
+"title": null,
+"final": "https://llm-d.ai/blog/kvcache-wins-you-can-see",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://wa.aws.amazon.com/wellarchitected/2020-07-02T19-33-23/wat.question.REL_5.en.html": {
+"status": 200,
+"title": null,
+"final": "https://wa.aws.amazon.com/wellarchitected/2020-07-02T19-33-23/wat.question.REL_5.en.html",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.anyscale.com/blog/building-an-llm-router-for-high-quality-and-cost-effective-responses": {
+"status": 200,
+"title": null,
+"final": "https://www.anyscale.com/blog/building-an-llm-router-for-high-quality-and-cost-effective-responses",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://discourse.ubuntu.com/t/the-linux-command-line-for-beginners/14304": {
+"status": 200,
+"title": null,
+"final": "https://discourse.ubuntu.com/t/the-linux-command-line-for-beginners/14304",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://stevekinney.com/writing/agent-loops": {
+"status": 200,
+"title": null,
+"final": "https://stevekinney.com/writing/agent-loops",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://docs.nvidia.com/aiq-blueprint/2.0.0/architecture/agents/intent-classifier.html": {
+"status": 200,
+"title": null,
+"final": "https://docs.nvidia.com/aiq-blueprint/2.0.0/architecture/agents/intent-classifier.html",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://learn.microsoft.com/en-us/dotnet/ai/quickstarts/build-mcp-client": {
+"status": 200,
+"title": null,
+"final": "https://learn.microsoft.com/en-us/dotnet/ai/quickstarts/build-mcp-client",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://huggingface.co/docs/hugs/en/guides/function-calling": {
+"status": 200,
+"title": null,
+"final": "https://huggingface.co/docs/hugs/en/guides/function-calling",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.ibm.com/think/topics/few-shot-prompting": {
+"status": 200,
+"title": null,
+"final": "https://www.ibm.com/think/topics/few-shot-prompting",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://vllm.ai/": {
+"status": 200,
+"title": null,
+"final": "https://vllm.ai/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.langchain.com/blog/the-anatomy-of-an-agent-harness": {
+"status": 200,
+"title": null,
+"final": "https://www.langchain.com/blog/the-anatomy-of-an-agent-harness",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://openai.com/index/the-next-evolution-of-the-agents-sdk/": {
+"status": 200,
+"title": null,
+"final": "https://openai.com/index/the-next-evolution-of-the-agents-sdk/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://code.claude.com/docs/en/skills": {
+"status": 200,
+"title": null,
+"final": "https://code.claude.com/docs/en/skills",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://cloud.google.com/discover/what-is-model-context-protocol": {
+"status": 200,
+"title": null,
+"final": "https://cloud.google.com/discover/what-is-model-context-protocol",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://brandur.org/idempotency-keys": {
+"status": 200,
+"title": null,
+"final": "https://brandur.org/idempotency-keys",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://github.com/mem0ai/mem0": {
+"status": 200,
+"title": null,
+"final": "https://github.com/mem0ai/mem0",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://bytebytego.com/courses/system-design-interview/design-a-rate-limiter": {
+"status": 200,
+"title": null,
+"final": "https://bytebytego.com/courses/system-design-interview/design-a-rate-limiter",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://arxiv.org/html/2508.11758v1": {
+"status": 200,
+"title": null,
+"final": "https://arxiv.org/html/2508.11758v1",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://neo4j.com/blog/developer/graphiti-knowledge-graph-memory/": {
+"status": 200,
+"title": null,
+"final": "https://neo4j.com/blog/developer/graphiti-knowledge-graph-memory/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.baeldung.com/resilience4j-backoff-jitter": {
+"status": 200,
+"title": null,
+"final": "https://www.baeldung.com/resilience4j-backoff-jitter",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://grafana.com/docs/grafana/latest/fundamentals/intro-to-prometheus/": {
+"status": 200,
+"title": null,
+"final": "https://grafana.com/docs/grafana/latest/fundamentals/intro-to-prometheus/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://github.com/langchain-ai/langmem": {
+"status": 200,
+"title": null,
+"final": "https://github.com/langchain-ai/langmem",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://github.com/pydantic/PYDANTIC": {
+"status": 200,
+"title": null,
+"final": "https://github.com/pydantic/PYDANTIC",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus": {
+"status": 200,
+"title": null,
+"final": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://pydantic.dev/docs/logfire/cookbook/track-llm-cost/": {
+"status": 200,
+"title": null,
+"final": "https://pydantic.dev/docs/logfire/cookbook/track-llm-cost/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://sentry.io/for/python/": {
+"status": 200,
+"title": null,
+"final": "https://sentry.io/for/python/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://langfuse.com/guides/cookbook/example_evaluating_multi_turn_conversations": {
+"status": 200,
+"title": null,
+"final": "https://langfuse.com/guides/cookbook/example_evaluating_multi_turn_conversations",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://docs.cloud.google.com/architecture/framework/reliability/graceful-degradation": {
+"status": 200,
+"title": null,
+"final": "https://docs.cloud.google.com/architecture/framework/reliability/graceful-degradation",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-drift.html": {
+"status": 200,
+"title": null,
+"final": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-drift.html",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://clickhouse.com/resources/engineering/tail-latency": {
+"status": 200,
+"title": null,
+"final": "https://clickhouse.com/resources/engineering/tail-latency",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://mlflow.org/articles/llm-judge-calibration/": {
+"status": 200,
+"title": null,
+"final": "https://mlflow.org/articles/llm-judge-calibration/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://portswigger.net/web-security/llm-attacks/lab-exploiting-insecure-output-handling-in-llms": {
+"status": 200,
+"title": null,
+"final": "https://portswigger.net/web-security/llm-attacks/lab-exploiting-insecure-output-handling-in-llms",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://learn.microsoft.com/en-gb/answers/questions/1691104/pii-detection-using-microsoft-presidio": {
+"status": 200,
+"title": null,
+"final": "https://learn.microsoft.com/en-gb/answers/questions/1691104/pii-detection-using-microsoft-presidio",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://learn.microsoft.com/en-us/security/zero-trust/catalog-ai-attack-techniques/ai-memory-context-poisoning": {
+"status": 200,
+"title": null,
+"final": "https://learn.microsoft.com/en-us/security/zero-trust/catalog-ai-attack-techniques/ai-memory-context-poisoning",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://proceedings.neurips.cc/paper_files/paper/2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf": {
+"status": 200,
+"title": null,
+"final": "https://proceedings.neurips.cc/paper_files/paper/2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://fastapi.tiangolo.com/deployment/cloud/": {
+"status": 200,
+"title": null,
+"final": "https://fastapi.tiangolo.com/deployment/cloud/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://pypi.org/project/pip-audit/0.0.5/": {
+"status": 200,
+"title": null,
+"final": "https://pypi.org/project/pip-audit/0.0.5/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://learn.snyk.io/lesson/sensitive-information-disclosure-llm/": {
+"status": 200,
+"title": null,
+"final": "https://learn.snyk.io/lesson/sensitive-information-disclosure-llm/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.comet.com/docs/opik/evaluation/metrics/answer_relevance": {
+"status": 200,
+"title": null,
+"final": "https://www.comet.com/docs/opik/evaluation/metrics/answer_relevance",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://docker-curriculum.com/": {
+"status": 200,
+"title": null,
+"final": "https://docker-curriculum.com/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://aclanthology.org/2025.blackboxnlp-1.5.pdf": {
+"status": 200,
+"title": null,
+"final": "https://aclanthology.org/2025.blackboxnlp-1.5.pdf",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://octopus.com/devops/kubernetes-deployments/kubernetes-rolling-deployment/": {
+"status": 200,
+"title": null,
+"final": "https://octopus.com/devops/kubernetes-deployments/kubernetes-rolling-deployment/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.redhat.com/en/blog/model-context-protocol-mcp-understanding-security-risks-and-controls": {
+"status": 200,
+"title": null,
+"final": "https://www.redhat.com/en/blog/model-context-protocol-mcp-understanding-security-risks-and-controls",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://docs.cloud.google.com/natural-language/docs/moderating-text": {
+"status": 200,
+"title": null,
+"final": "https://docs.cloud.google.com/natural-language/docs/moderating-text",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.astronomer.io/docs/airflow/custom-airflow-ui-docs-tutorial": {
+"status": 200,
+"title": null,
+"final": "https://www.astronomer.io/docs/airflow/custom-airflow-ui-docs-tutorial",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://arxiv.org/abs/2305.18290": {
+"status": 200,
+"title": null,
+"final": "https://arxiv.org/abs/2305.18290",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://arxiv.org/abs/2310.03714": {
+"status": 200,
+"title": null,
+"final": "https://arxiv.org/abs/2310.03714",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://arxiv.org/abs/2310.06816": {
+"status": 200,
+"title": null,
+"final": "https://arxiv.org/abs/2310.06816",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://arxiv.org/abs/2212.04356": {
+"status": 200,
+"title": null,
+"final": "https://arxiv.org/abs/2212.04356",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://arxiv.org/abs/2210.07316": {
+"status": 200,
+"title": null,
+"final": "https://arxiv.org/abs/2210.07316",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://arxiv.org/abs/2203.02155": {
+"status": 200,
+"title": null,
+"final": "https://arxiv.org/abs/2203.02155",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://arxiv.org/abs/2306.01708": {
+"status": 200,
+"title": null,
+"final": "https://arxiv.org/abs/2306.01708",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://aclanthology.org/W04-1013/": {
+"status": 200,
+"title": null,
+"final": "https://aclanthology.org/W04-1013/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://crfm.stanford.edu/helm/": {
+"status": 200,
+"title": null,
+"final": "https://crfm.stanford.edu/helm/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html": {
+"status": 200,
+"title": null,
+"final": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://developers.openai.com/api/docs/guides/supervised-fine-tuning": {
+"status": 200,
+"title": null,
+"final": "https://developers.openai.com/api/docs/guides/supervised-fine-tuning",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://aistudio.google.com/docs/image-generation": {
+"status": 200,
+"title": null,
+"final": "https://aistudio.google.com/docs/image-generation",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://developers.openai.com/api/docs/guides/realtime": {
+"status": 200,
+"title": null,
+"final": "https://developers.openai.com/api/docs/guides/realtime",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://developers.openai.com/api/docs/guides/rate-limits": {
+"status": 200,
+"title": null,
+"final": "https://developers.openai.com/api/docs/guides/rate-limits",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://dspy.ai/learn/optimization/optimizers/": {
+"status": 200,
+"title": null,
+"final": "https://dspy.ai/learn/optimization/optimizers/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://developers.openai.com/api/docs/guides/safety-checks": {
+"status": 200,
+"title": null,
+"final": "https://developers.openai.com/api/docs/guides/safety-checks",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://developers.openai.com/api/docs/guides/safety-best-practices": {
+"status": 200,
+"title": null,
+"final": "https://developers.openai.com/api/docs/guides/safety-best-practices",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://developers.google.com/machine-learning/crash-course/fairness": {
+"status": 200,
+"title": null,
+"final": "https://developers.google.com/machine-learning/crash-course/fairness",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://developers.openai.com/api/docs/guides/speech-to-text": {
+"status": 200,
+"title": null,
+"final": "https://developers.openai.com/api/docs/guides/speech-to-text",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://developers.openai.com/api/docs/guides/text-to-speech": {
+"status": 200,
+"title": null,
+"final": "https://developers.openai.com/api/docs/guides/text-to-speech",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://dspy.ai/": {
+"status": 200,
+"title": null,
+"final": "https://dspy.ai/current/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://developers.openai.com/api/docs/guides/tools-computer-use": {
+"status": 200,
+"title": null,
+"final": "https://developers.openai.com/api/docs/guides/tools-computer-use",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://developers.openai.com/api/docs/guides/image-generation": {
+"status": 200,
+"title": null,
+"final": "https://developers.openai.com/api/docs/guides/image-generation",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://genai.owasp.org/2025/12/09/owasp-genai-security-project-releases-top-10-risks-and-mitigations-for-agentic-ai-security/": {
+"status": 200,
+"title": null,
+"final": "https://genai.owasp.org/2025/12/09/owasp-genai-security-project-releases-top-10-risks-and-mitigations-for-agentic-ai-security/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/": {
+"status": 200,
+"title": null,
+"final": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/": {
+"status": 200,
+"title": null,
+"final": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://huggingface.co/blog/rlhf": {
+"status": 200,
+"title": null,
+"final": "https://huggingface.co/blog/rlhf",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://huggingface.co/blog/mlabonne/merge-models": {
+"status": 200,
+"title": null,
+"final": "https://huggingface.co/blog/mlabonne/merge-models",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://huggingface.co/docs/evaluate/index": {
+"status": 200,
+"title": null,
+"final": "https://huggingface.co/docs/evaluate/index",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://huggingface.co/docs/diffusers/index": {
+"status": 200,
+"title": null,
+"final": "https://huggingface.co/docs/diffusers/index",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://github.com/microsoft/playwright-mcp": {
+"status": 200,
+"title": null,
+"final": "https://github.com/microsoft/playwright-mcp",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://huggingface.co/docs/safetensors/index": {
+"status": 200,
+"title": null,
+"final": "https://huggingface.co/docs/safetensors/index",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://github.com/arcee-ai/mergekit": {
+"status": 200,
+"title": null,
+"final": "https://github.com/arcee-ai/mergekit",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://huggingface.co/docs/hub/security-pickle": {
+"status": 200,
+"title": null,
+"final": "https://huggingface.co/docs/hub/security-pickle",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://huggingface.co/docs/transformers/perplexity": {
+"status": 200,
+"title": null,
+"final": "https://huggingface.co/docs/transformers/perplexity",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://huggingface.co/docs/trl/dpo_trainer": {
+"status": 200,
+"title": null,
+"final": "https://huggingface.co/docs/trl/dpo_trainer",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://huggingface.co/docs/trl/sft_trainer": {
+"status": 200,
+"title": null,
+"final": "https://huggingface.co/docs/trl/sft_trainer",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://huggingface.co/learn/llm-course/chapter11/1": {
+"status": 200,
+"title": null,
+"final": "https://huggingface.co/learn/llm-course/chapter11/1",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://sbert.net/": {
+"status": 200,
+"title": null,
+"final": "https://sbert.net/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://platform.claude.com/docs/en/api/rate-limits": {
+"status": 200,
+"title": null,
+"final": "https://platform.claude.com/docs/en/api/rate-limits",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://qdrant.tech/documentation/manage-data/multitenancy/": {
+"status": 200,
+"title": null,
+"final": "https://qdrant.tech/documentation/manage-data/multitenancy/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.anthropic.com/research/effective-context-engineering-for-ai-agents": {
+"status": 200,
+"title": null,
+"final": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool": {
+"status": 200,
+"title": null,
+"final": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.nist.gov/itl/ai-risk-management-framework": {
+"status": 200,
+"title": null,
+"final": "https://www.nist.gov/itl/ai-risk-management-framework",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://thegradient.pub/understanding-evaluation-metrics-for-language-models/": {
+"status": 200,
+"title": null,
+"final": "https://thegradient.pub/understanding-evaluation-metrics-for-language-models/",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization": {
+"status": 200,
+"title": null,
+"final": "https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://research.trychroma.com/context-rot": {
+"status": 200,
+"title": null,
+"final": "https://www.trychroma.com/research/context-rot",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence": {
+"status": 200,
+"title": null,
+"final": "https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://platform.claude.com/docs/en/api/messages": {
+"status": 200,
+"title": null,
+"final": "https://platform.claude.com/docs/en/api/messages",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://modelcontextprotocol.io/specification/2025-06-18/basic/transports": {
+"status": 200,
+"title": null,
+"final": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
+},
+"https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak": {
+"status": 200,
+"title": null,
+"final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak",
+"err": null,
+"opstatus": "curl 2026-12-11",
+"dedup": false
 }
 }

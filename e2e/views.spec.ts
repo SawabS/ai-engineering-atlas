@@ -1,3 +1,4 @@
+import { DATA } from './data'
 import { expect, test } from './fixtures'
 
 /** Every view renders in both themes with no console errors (the fixture fails the test on any). */
@@ -11,22 +12,22 @@ for (const theme of ['dark', 'light'] as const) {
       await expect(page.locator('html')).toHaveAttribute('data-view', 'graph')
       await expect(page.locator('#gcv')).toBeVisible()
       await expect(page.locator('#legendChips .pill')).toHaveCount(9)
-      await expect(page.locator('#stC')).toHaveText('244')
-      await expect(page.locator('#stS')).toHaveText('744')
-      await expect(page.locator('#stR')).toHaveText('492')
+      await expect(page.locator('#stC')).toHaveText(String(DATA.concepts))
+      await expect(page.locator('#stS')).toHaveText(String(DATA.sources))
+      await expect(page.locator('#stR')).toHaveText(String(DATA.relPairs))
     })
 
     test('table lists every concept', async ({ open }) => {
       const page = await open('table')
-      await expect(page.locator('#tbody tr')).toHaveCount(244)
-      await expect(page.locator('#tcount')).toHaveText('Showing 244 of 244 concepts')
+      await expect(page.locator('#tbody tr')).toHaveCount(DATA.concepts)
+      await expect(page.locator('#tcount')).toHaveText(`Showing ${DATA.concepts} of ${DATA.concepts} concepts`)
       await expect(page.locator('#ctab th[data-k=i]')).toHaveAttribute('aria-sort', 'ascending')
     })
 
     test('reader renders a chapter with sources and favicons', async ({ open }) => {
       const page = await open('read-rag')
       await expect(page.locator('#article h1')).toContainText('Retrieval.')
-      await expect(page.locator('#article section[data-concept]')).toHaveCount(21)
+      await expect(page.locator('#article section[data-concept]')).toHaveCount(DATA.inChapter('RAG'))
       await expect(page.locator('#ctxK')).toHaveText('03 · RAG')
       // favicons arrive in their own chunk and replace the monograms
       await expect(page.locator('#article .fav img').first()).toBeVisible()

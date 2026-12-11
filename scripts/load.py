@@ -3,7 +3,7 @@ import pathlib
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'data/content'))
 from common import ALL
-import c01_03,c04_05,c06_09
+import c01_03,c04_05,c06_09,c10_more
 rows=list(csv.DictReader(open(ROOT/'data/research/ai_engineering_concepts.csv')))
 names=[r['concept'] for r in rows]
 mine=[c['name'] for c in ALL]

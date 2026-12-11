@@ -1,6 +1,22 @@
 # Gap analysis: concepts and sources (December 2026)
 
-A check of the Atlas against published AI engineering curricula, and of how well each concept is sourced. Nothing here has been added to `data/` yet: new concepts need written summaries and bodies, and new sources need a person to pick them.
+A check of the Atlas against published AI engineering curricula, and of how well each concept is sourced.
+
+## Outcome (11 December 2026)
+
+Sawab approved the additions, and they are in `data/`:
+
+- **20 new concepts**, written in `data/content/c10_more.py` and placed at the end of their chapters so existing codes do not change. Each has 3 or 4 official sources, and every URL was fetched and returned 200. The list is the table below. *Supervised Fine-tuning* and *Speech-to-Text and Text-to-Speech* were renamed slightly, and *Model Supply Chain* lost its parenthetical.
+- **67 more web-search sources** for concepts that had 3. Each was read and picked by hand from that concept's own search results (`EXTRA2` in `scripts/finalize.py`), and each returned 200 on a live check.
+  - Kept: official docs, papers, and well-known engineering write-ups.
+  - Dropped: marketing pages, SEO listicles and Stack Overflow threads, plus off-topic hits (for *Load Shedding*, the search returned power-grid pages).
+  - Four good picks blocked automated requests and were dropped: DataCamp, ACM, Cloudflare and an ngrok blog post.
+  - 55 concepts keep 3 sources, because nothing in their search results met the bar.
+- **Totals:** 264 concepts and 983 sources (856 unique pages on 240 websites). In Neo4j that is 1,369 nodes and 2,669 relationships.
+- **Favicons:** 31 new sites have favicons in `data/favs.json`, fetched from each site and resized to 32 px. 8 sites serve none, and show a letter instead.
+- **v1 in `legacy/`** stays as it shipped (244 concepts). `scripts/build.py` now writes it only with `--legacy`.
+
+The tables below are the analysis as it was run.
 
 ## Method
 
@@ -48,7 +64,7 @@ Close calls that are already covered, so no new concept is proposed:
 
 Left out on purpose: vendor-specific pages from roadmap.sh (one page per provider, SDK or IDE), and model-training topics from the book (pre-training data, model architecture search). The Atlas is about building applications.
 
-## Sources: one more per 3-source concept
+## Sources: one more per 3-source concept (machine-picked candidates)
 
 For each concept with 3 sources, this is the best unused result from the original per-concept web search (`data/research/search_results.json`). It applies the same blocklist as `scripts/finalize.py` (plus Wikipedia) and skips hosts the concept already cites. **These are machine-picked candidates, not recommendations.** Some are strong primary sources, such as mypy-lang.org and the QLoRA NeurIPS paper. Others are weak: marketing blogs, or an unrelated product manual. Each one should be read and kept, replaced or dropped by hand, as was done for the first round in `scripts/finalize.py`. A 403 or 429 usually means the site blocks automated requests rather than that the page is gone, but those rows still need a manual check.
 

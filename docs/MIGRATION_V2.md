@@ -153,6 +153,10 @@ Phone, zoomed into RAG (white nodes are websites with their favicons, small grey
 
 ![Neo4j graph on a phone](screenshots/v2/neo4j-phone.webp)
 
+### Content added after v2.3
+
+In December 2026 the gap analysis added 20 concepts and 67 sources. The Neo4j graph is now 1,369 nodes and 2,669 relationships: 264 concepts, 856 pages and 240 websites. The numbers above describe the graph at v2.3. See [`GAP_ANALYSIS.md`](GAP_ANALYSIS.md).
+
 ### Not at parity, or not done
 
 - **Live Neo4j is not switched on yet.** It needs an AuraDB instance, a Vercel deployment of `proxy/` and the `ATLAS_GRAPH_API` variable (steps in [`proxy/README.md`](../proxy/README.md)). Until then the live site keeps the canvas graph.

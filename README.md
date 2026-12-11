@@ -1,12 +1,12 @@
 # AI Engineering Atlas
 
-244 AI engineering concepts in nine communities (Python, LLMs, RAG, System Design, Agents, Backend, Evals, Security, Deployment), presented three ways:
+264 AI engineering concepts in nine communities (Python, LLMs, RAG, System Design, Agents, Backend, Evals, Security, Deployment), presented three ways:
 
-- **Graph**: served from Neo4j and drawn with NVL when a graph API is configured: concepts, categories, the 744 pages they cite and the 208 websites those pages are on (1,205 nodes, 2,334 relationships), clustered by community, with a minimap and inspectors for every node type. Without the API it falls back to the built-in force graph. Category hubs, `PART_OF` and `RELATED_TO` relationships, a hover card, an inspector panel, drag-to-pin, pinch and wheel zoom, camera fling, community chips that filter (long-press one to focus it), and search that flies the camera to a node.
+- **Graph**: served from Neo4j and drawn with NVL when a graph API is configured: concepts, categories, the 856 pages they cite and the 240 websites those pages are on (1,369 nodes, 2,669 relationships), clustered by community, with a minimap and inspectors for every node type. Without the API it falls back to the built-in force graph. Category hubs, `PART_OF` and `RELATED_TO` relationships, a hover card, an inspector panel, drag-to-pin, pinch and wheel zoom, camera fling, community chips that filter (long-press one to focus it), and search that flies the camera to a node.
 - **Table**: every concept, sortable and filterable by category, level and text.
 - **Read**: a Medium/Notion-style chapter per category, with a table-of-contents rail, a liquid scroll-progress capsule you can drag to scrub the chapter, reading time per section, a remembered position per chapter and a navigator sheet on phones.
 
-Every concept has a summary, an explanation, cross-links and 3 to 4 official sources (854 in total), each with the site's favicon. Sources were found with a dedicated Firecrawl web search per concept, and every link was fetched to confirm it resolves (December 2026).
+Every concept has a summary, an explanation, cross-links and 3 to 4 official sources (983 in total), each with the site's favicon. Sources were found with a dedicated Firecrawl web search per concept, and every link was fetched to confirm it resolves (December 2026). In December 2026 a gap analysis against published curricula added 20 concepts with 62 official sources, and 67 hand-picked, link-checked web-search sources for existing concepts (see [`docs/GAP_ANALYSIS.md`](docs/GAP_ANALYSIS.md)).
 
 Designed and built by **Sawab Sarkavri** ([@SawabS](https://github.com/SawabS)).
 
@@ -48,11 +48,11 @@ data/concepts_final.json   final knowledge base (concepts, levels, bodies, sourc
 data/categories.json       chapter meta, generated from data/content/meta.py
 data/favs.json             base64 favicons keyed by host
 data/hosts.json            source domains
-data/content/*.py          authored concept content and chapter meta (meta.py)
+data/content/*.py          authored concept content (c10_more.py: concepts added in December 2026) and chapter meta (meta.py)
 data/research/             original concept list (csv/json), Firecrawl search results, link verification
 scripts/load.py            validates authored content against the CSV and writes data/research/concepts.json
 scripts/finalize.py        merges search results and verification into data/concepts_final.json
-scripts/build.py           writes data/categories.json and the v1 single file legacy/index.html
+scripts/build.py           writes data/categories.json (and, with --legacy, the v1 single file legacy/index.html)
 scripts/neo4j/             data/ as a Neo4j property graph: loader, local API server, parity check
 proxy/                     read-only Neo4j graph API (Vercel functions); see proxy/README.md
 legacy/                    v1: template.html and the built single-file index.html

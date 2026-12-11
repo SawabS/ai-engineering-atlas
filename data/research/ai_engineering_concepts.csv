@@ -243,3 +243,23 @@ category_number,category,concept_index,concept
 09,Deployment,25,Pipeline Orchestration with Airflow
 09,Deployment,26,Container Image Scanning
 09,Deployment,27,Dependency Scanning
+02,LLMs,27,Supervised Fine-tuning (SFT)
+02,LLMs,28,"Preference Fine-tuning (RLHF, DPO)"
+02,LLMs,29,Model Merging
+02,LLMs,30,Speech-to-Text and Text-to-Speech
+02,LLMs,31,Image Generation
+02,LLMs,32,Prompt Optimization (DSPy)
+03,RAG,22,Embedding Model Selection
+05,Agents,44,Context Rot
+05,Agents,45,MCP Transports
+05,Agents,46,Computer Use Agents
+07,Evals,34,Perplexity and Language-Model Metrics
+07,Evals,35,Reference-based and Functional Metrics
+07,Evals,36,Public Benchmarks and Leaderboards
+08,Security,25,System Prompt Leakage
+08,Security,26,Vector and Embedding Weaknesses
+08,Security,27,Unbounded Consumption
+08,Security,28,Model Supply Chain
+08,Security,29,OWASP Top 10 for Agentic Applications
+08,Security,30,Bias and Fairness
+08,Security,31,End-user IDs for Abuse Monitoring

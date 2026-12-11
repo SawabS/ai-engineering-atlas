@@ -10,6 +10,11 @@ import { camZoom, expect, isCompact, nodePos, paneOpen, pinned, test } from './f
 const API = 'https://graph.atlas.test/api'
 const payload = apiPayload()
 const counts = { nodes: payload.nodes.length, rels: payload.rels.length }
+const byLabel = (l: string) => payload.nodes.filter((n) => n.label === l).length
+const byType = (t: string) => payload.rels.filter((r) => r.t === t).length
+// what stays on screen with sources hidden, and with websites hidden
+const core = { nodes: byLabel('Category') + byLabel('Concept'), rels: byType('PART_OF') + byType('RELATED_TO') }
+const noSites = { nodes: counts.nodes - byLabel('Website'), rels: counts.rels - byType('HOSTED_ON') }
 
 async function withNeo4j(page: Page, status = 200) {
   await page.addInitScript((api) => {
@@ -41,9 +46,12 @@ test.describe('Neo4j graph', () => {
       for (const n of G.nodes) by[n.kind] = (by[n.kind] ?? 0) + 1
       return { kind: G.kind, by }
     })
-    expect(kinds).toEqual({ kind: 'neo4j', by: { Category: 9, Concept: 244, Source: 744, Website: 208 } })
-    // community names are labelled at the overview zoom
-    await expect(page.locator('.nvl-labels span.h')).toHaveCount(9)
+    expect(kinds).toEqual({ kind: 'neo4j', by: { Category: 9, Concept: byLabel('Concept'), Source: byLabel('Source'), Website: byLabel('Website') } })
+    // community names are labelled at the overview zoom; on the narrowest phones two hubs can sit on top of
+    // each other, and one name gives way rather than overlap
+    const hubs = page.locator('.nvl-labels span.h')
+    if (page.viewportSize()!.width > 400) await expect(hubs).toHaveCount(9)
+    else await expect.poll(() => hubs.count()).toBeGreaterThanOrEqual(8)
   })
 
   test('a concept opens the inspector; a source page and a website open theirs', async ({ open, page, hasTouch }) => {
@@ -131,14 +139,14 @@ test.describe('Neo4j graph', () => {
     await expect(page.locator(site)).toBeDisabled()
     // the intro (with the live counts) is collapsed on phones: read the counts from the graph
     const now = () => page.evaluate(() => (window as unknown as { __atlas: { Graph: { counts: { nodes: number; rels: number } } } }).__atlas.Graph.counts)
-    await expect.poll(now).toEqual({ nodes: 253, rels: 736 })
+    await expect.poll(now).toEqual(core)
     await press(src)
     await press(site)
-    await expect.poll(now).toEqual({ nodes: 997, rels: counts.rels - 744 })
-    if (!compact) await expect(stat(page)).toContainText(`997 nodes and ${counts.rels - 744} relationships`)
+    await expect.poll(now).toEqual(noSites)
+    if (!compact) await expect(stat(page)).toContainText(`${noSites.nodes} nodes and ${noSites.rels} relationships`)
     if (compact) return
     await press('#relCites')
-    await expect(stat(page)).toContainText(`997 nodes and ${counts.rels - 744 - 854} relationships`)
+    await expect(stat(page)).toContainText(`${noSites.nodes} nodes and ${noSites.rels - byType('CITES')} relationships`)
     // hiding a community removes its concepts and the pages only they cite
     await press('#relCites')
     await press('#lblWebsite')
