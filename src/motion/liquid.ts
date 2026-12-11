@@ -44,8 +44,8 @@ export class Liquid {
   ) {
     const $ = (k: string) => els.svg.querySelector<SVGGraphicsElement>(`[data-lq=${k}]`)
     this.q = {
-      root: $('root'), front: $('front'), back: $('back'), bodyF: $('bodyF'), bodyB: $('bodyB'),
-      waveF: $('waveF'), waveB: $('waveB'), rim: $('rim'), flat: $('flat'), grad: $('grad'), glint: $('glint'),
+      root: $('root'), front: $('front'), back: $('back'), bodyF: $('bodyF'),
+      waveF: $('waveF'), waveB: $('waveB'), rim: $('rim'), flat: $('flat'), grad: $('grad'),
     }
   }
 
@@ -62,16 +62,9 @@ export class Liquid {
     this.H = H
     this.lambda = H * 0.9
     const far = -W - 24
-    const { bodyF, bodyB, waveF, waveB, flat, grad, rim, glint } = this.q
-    const body = (x0: number) => `M${x0} 0H${-BOW}Q${BOW * 3} ${H / 2} ${-BOW} ${H}H${x0}Z`
-    bodyF?.setAttribute('d', body(far))
-    // the back layer is a deeper band just behind the meniscus, so the body keeps its 20% to 46% tints
-    bodyB?.setAttribute('d', body(-22))
+    const { bodyF, waveF, waveB, flat, grad, rim } = this.q
+    bodyF?.setAttribute('d', `M${far} 0H${-BOW}Q${BOW * 3} ${H / 2} ${-BOW} ${H}H${far}Z`)
     rim?.setAttribute('d', `M${-BOW - 1} 5Q${BOW * 3 - 1} ${H / 2} ${-BOW - 1} ${H - 5}`)
-    // specular glint on the upper curve of the meniscus
-    glint?.setAttribute('cx', String(-BOW - 2.5))
-    glint?.setAttribute('cy', String(H * 0.3))
-    glint?.setAttribute('ry', String(H * 0.16))
     // one unit of amplitude, a little more than one wavelength above and below so it can travel
     const L = this.lambda
     let w = `M-1 ${-L}`
@@ -169,13 +162,10 @@ export class Liquid {
     q.front?.setAttribute('transform', lean(0, 1))
     q.back?.setAttribute('transform', lean(clamp(-o.vl * W * 0.025, -6, 6), 0.7))
     q.bodyF?.setAttribute('transform', `translate(${(-A).toFixed(2)} 0)`)
-    q.bodyB?.setAttribute('transform', `translate(${(-A * 0.8).toFixed(2)} 0)`)
     const ph = this.phase + (o.a < 0 ? 0.5 : 0)
     const L = this.lambda
     q.waveF?.setAttribute('transform', `translate(0 ${(frac(ph) * L - L).toFixed(2)}) scale(${A.toFixed(3)} 1)`)
     q.waveB?.setAttribute('transform', `translate(0 ${(frac(ph + 0.35) * L - L).toFixed(2)}) scale(${(A * 0.8).toFixed(3)} 1)`)
-    const calm = clamp(1 - A / 3, 0, 1).toFixed(3)
-    q.rim?.setAttribute('opacity', calm)
-    q.glint?.setAttribute('opacity', calm)
+    q.rim?.setAttribute('opacity', clamp(1 - A / 3, 0, 1).toFixed(3))
   }
 }

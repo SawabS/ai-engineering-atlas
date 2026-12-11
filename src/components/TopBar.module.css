@@ -6,7 +6,14 @@
 .brand{display:flex;align-items:center;gap:10px;padding-inline:12px 14px;font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
 .brand svg{width:26px;height:26px;flex:none}.brand small{display:block;font:500 11px var(--font-mono);color:var(--ink3);letter-spacing:.02em}
 .sbtn{all:unset;box-sizing:border-box;flex:1;min-width:0;position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:12px;color:var(--ink3);cursor:pointer;font-size:14.5px;font-weight:500;border-radius:999px;transition:color .3s var(--ease)}
-.sbtn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+/* one ring, not two: focus outlines the island itself, on its border, instead of a second ring inside it */
+.sbtn:focus-visible,.thumb:focus-visible{outline:none}
+.grow:has(.sbtn:focus-visible),.grow:has(.thumb:focus-visible){outline:2px solid var(--focus);outline-offset:-1px}
+@supports not selector(:has(a)){.sbtn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}.thumb:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}}
+/* the key hint is a glyph, not another box inside the bar */
+.sbtn kbd{border:0;padding:0 4px;background:none}
+/* the view switch: the island is the track, so no second pill inside it */
+.views :global(.switch){background:none}
 .sbtn svg{flex:none}.sbtn .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbtn .lbl .sm,.sbtn .lbl .xs{display:none}
 :global(html[data-view=read]) .sbtn,:global(html[data-view=table]) .sbtn{color:var(--ink2)}
 /* scroll progress: the search island holds a liquid that springs toward scroll progress (src/motion/liquid.ts) */
@@ -16,20 +23,18 @@
 .fillWrap{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;--p:0;opacity:0;transition:opacity .45s var(--ease)}
 :global(html[data-view=read]) .fillWrap,:global(html[data-view=table]) .fillWrap{opacity:1}
 .liquid{position:absolute;inset:0;display:block;overflow:hidden}
-/* depth tints: chapter colour from 20% at the top to 46% at the bottom, and a 24% band behind the meniscus */
+/* depth tints: chapter colour from 20% at the top to 46% at the bottom; a 24% wave behind the front one while moving */
 .tintTop{stop-color:color-mix(in srgb,var(--lq) 20%,var(--lq-base))}
 .tintDeep{stop-color:color-mix(in srgb,var(--lq) 46%,var(--lq-base))}
 .back{fill:color-mix(in srgb,var(--lq) 24%,var(--lq-base))}
 .flat{fill:color-mix(in srgb,var(--lq) 34%,var(--lq-base))}
-/* specular: a bright rim on the meniscus and a soft glint on its upper curve */
-.rim{stroke:color-mix(in srgb,var(--lq) 62%,#fff 38%);stroke-width:1.4;stroke-linecap:round}
-.glint{fill:#fff;fill-opacity:.32}
-@media (prefers-reduced-transparency:reduce){.grow{--lq-base:var(--glass-solid)}.glint{display:none}}
+/* specular: one soft highlight along the meniscus, no other lines inside the bar */
+.rim{stroke:color-mix(in srgb,var(--lq) 55%,#fff 45%);stroke-opacity:.6;stroke-width:1.1;stroke-linecap:round}
+@media (prefers-reduced-transparency:reduce){.grow{--lq-base:var(--glass-solid)}}
 @media (forced-colors:active){.fillWrap{display:none}}
 /* the slider thumb rides the liquid edge; drags are taken by the whole capsule, so it lets pointers through */
 .thumb{position:absolute;z-index:2;top:0;bottom:0;left:0;width:24px;display:grid;place-items:center;border-radius:12px;pointer-events:none;outline:none}
 .thumb i{width:4px;height:22px;border-radius:2px;background:color-mix(in srgb,var(--lq) 70%,#fff 30%);box-shadow:0 0 10px color-mix(in srgb,var(--lq) 70%,transparent);opacity:0;transform:scaleY(.6);transition:opacity .2s var(--ease),transform .2s var(--ease)}
-.thumb:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 .thumb:focus-visible i,.grow[data-scrub] .thumb i{opacity:1;transform:none}
 /* reader context: "chapter · current section" replaces the search label */
 .morebtn{display:none}.morebtn[aria-expanded=true]{background:var(--glass-press)}

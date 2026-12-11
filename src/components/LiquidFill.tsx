@@ -213,7 +213,6 @@ export function LiquidFill({
             ) : (
               <>
                 <g data-lq="back">
-                  <path data-lq="bodyB" className={s.back} />
                   <g data-lq="waveB" data-wave="">
                     <path className={s.back} />
                   </g>
@@ -224,7 +223,6 @@ export function LiquidFill({
                     <path fill={`url(#${gid})`} />
                   </g>
                   <path data-lq="rim" className={s.rim} fill="none" />
-                  <ellipse data-lq="glint" className={s.glint} rx="1.6" />
                 </g>
               </>
             )}
