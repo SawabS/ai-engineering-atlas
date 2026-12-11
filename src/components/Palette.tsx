@@ -58,6 +58,8 @@ export function Palette() {
   const [q, setQ] = useState('')
   const [at, setAt] = useState(0)
   const closing = useRef(false)
+  // the store nonce the dialog was last shown for; a close event never cancels a newer open
+  const shown = useRef(-1)
   const after = useRef<(() => void) | null>(null)
 
   const navMode = !q.trim() && view === 'read' && chapter != null
@@ -101,6 +103,7 @@ export function Palette() {
     setQ('')
     const nav = getState().view === 'read' && getState().chapter != null
     const typing = pal.focus ?? !(coarse() && nav)
+    shown.current = pal.nonce
     d.showModal()
     if (typing) inp.current?.focus()
     else d.querySelector<HTMLElement>('.swb[aria-pressed=true]')?.focus()
@@ -131,9 +134,13 @@ export function Palette() {
     const d = dlg.current
     if (!d) return
     const onClose = () => {
+      // the close event is queued: by now "/" or Ctrl+K may have asked for it again
+      if (d.open) return
       d.style.transform = ''
       d.style.transition = ''
-      if (getState().palette.open) closePalette()
+      const p = getState().palette
+      if (p.open && p.nonce !== shown.current) return
+      if (p.open) closePalette()
       document.getElementById('openSearch')?.focus({ preventScroll: true })
       const f = after.current
       after.current = null

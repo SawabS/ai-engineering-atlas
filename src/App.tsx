@@ -65,8 +65,9 @@ export function App() {
     return () => cancelAnimationFrame(raf)
   }, [scroll, data])
 
-  // keys: "/" or Ctrl/Cmd+K search, 1/2/3 views, Esc closes
-  useEffect(() => {
+  // keys: "/" or Ctrl/Cmd+K search, 1/2/3 views, Esc closes. A layout effect: passive effects
+  // can run a few hundred ms after the first paint, and a shortcut pressed then was lost.
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as Element | null
       const typing = t?.closest?.('input,textarea,select,[contenteditable]')
