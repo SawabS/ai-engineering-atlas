@@ -12,7 +12,7 @@ Designed and built by **Sawab Sarkavri** ([@SawabS](https://github.com/SawabS)).
 
 ## v2: Vite + TypeScript + React 19
 
-The app moved from a single HTML file to a framework. Runtime dependencies are React 19 and [Motion](https://motion.dev) (only its `spring` generator, about 2 KB). See [`docs/MIGRATION_V2.md`](docs/MIGRATION_V2.md) for decisions, parity results and open items. v1 is kept, unchanged, in `legacy/`.
+The app moved from a single HTML file to a framework. Runtime dependencies are React 19 and [Motion](https://motion.dev) (only its `spring` generator, about 2 KB). See [`docs/MIGRATION_V2.md`](docs/MIGRATION_V2.md) for decisions, parity results and open items. v1 is kept, unchanged, in `legacy/`, and the Pages deploy serves it at `/legacy/`.
 
 ```bash
 npm ci               # installs from package-lock.json

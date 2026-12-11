@@ -29,6 +29,8 @@ jobs:
       - run: npm run build
         env:
           ATLAS_BASE: /${{ github.event.repository.name }}/
+      # v1 stays reachable at /legacy/ (a single self-contained file).
+      - run: mkdir -p dist/legacy && cp legacy/index.html dist/legacy/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
