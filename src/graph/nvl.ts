@@ -312,7 +312,7 @@ export class NvlGraph implements AtlasGraph {
     const z = v.z
     const near = this.near()
     const pts = this.positions()
-    type L = { id: string; text: string; x: number; y: number; w: number; pri: number; cls: string; dim: boolean }
+    type L = { id: string; text: string; x: number; y: number; up: number; side: number; w: number; pri: number; cls: string; dim: boolean }
     const cand: L[] = []
     const font = getComputedStyle(this.layer).fontFamily || 'sans-serif'
     for (const p of pts) {
@@ -351,14 +351,25 @@ export class NvlGraph implements AtlasGraph {
       }
       if (focus) pri += 1e7
       const w = this.textWidth(text, `${cls === 'h' ? 700 : 600} ${size}px ${font}`)
-      cand.push({ id: p.id, text, x: sx, y: sy + r + 3, w, pri, cls, dim: !!near && !focus })
+      cand.push({ id: p.id, text, x: sx, y: sy + r + 3, up: sy - r - 18, side: r + 6, w, pri, cls, dim: !!near && !focus })
     }
     cand.sort((a, b) => b.pri - a.pri)
     const placed: [number, number, number, number][] = []
     const keep = new Set<string>()
     for (const c of cand) {
-      const box: [number, number, number, number] = [c.x - c.w / 2 - 3, c.y, c.x + c.w / 2 + 3, c.y + 15]
-      if (placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue
+      // under the node, or above it when that spot is taken; community names also try either side
+      const fits = (x: number, y: number) => {
+        const box: [number, number, number, number] = [x - c.w / 2 - 3, y, x + c.w / 2 + 3, y + 15]
+        return placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) ? null : box
+      }
+      const mid = (c.y + c.up) / 2
+      const box =
+        fits(c.x, c.y) ??
+        fits(c.x, c.up) ??
+        (c.cls === 'h' ? (fits(c.x + c.side + c.w / 2, mid) ?? fits(c.x - c.side - c.w / 2, mid)) : null)
+      if (!box) continue
+      c.x = (box[0] + box[2]) / 2
+      c.y = box[1]
       placed.push(box)
       keep.add(c.id)
       let el = this.spans.get(c.id)

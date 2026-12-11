@@ -12,3 +12,4 @@ e2e/__screens__/
 .env*.local
 dist-neo4j/
 .vercel/
+Neo4j-*-Created-*.txt
