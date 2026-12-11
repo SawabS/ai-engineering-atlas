@@ -1,0 +1,245 @@
+category_number,category,concept_index,concept
+01,Python,1,Async Programming
+01,Python,2,OOP
+01,Python,3,Error Handling
+01,Python,4,Clean Code
+01,Python,5,Type Hints
+01,Python,6,Logging
+01,Python,7,Unit Testing with pytest
+01,Python,8,Integration Testing
+01,Python,9,Git and GitHub
+01,Python,10,uv
+01,Python,11,Ruff
+01,Python,12,mypy
+01,Python,13,AI Coding Assistants (Claude Code)
+01,Python,14,Blocking Calls in Async Code
+01,Python,15,Linux and the Terminal
+02,LLMs,1,Tokenization
+02,LLMs,2,Transformer Architecture
+02,LLMs,3,Self-Attention
+02,LLMs,4,Context Windows
+02,LLMs,5,Temperature and Top-p
+02,LLMs,6,Prompt Engineering
+02,LLMs,7,System Prompts
+02,LLMs,8,Few-shot Prompting
+02,LLMs,9,Structured Outputs
+02,LLMs,10,Prompt Caching
+02,LLMs,11,Cache-friendly Prompt Order
+02,LLMs,12,Token Pricing
+02,LLMs,13,Token Estimation
+02,LLMs,14,Hallucinations
+02,LLMs,15,Grounding with IDs
+02,LLMs,16,Model Selection
+02,LLMs,17,KV Cache
+02,LLMs,18,Chain of Thought
+02,LLMs,19,Reasoning Models
+02,LLMs,20,Multimodal Inputs
+02,LLMs,21,Open vs Closed Models
+02,LLMs,22,Free LLM APIs
+02,LLMs,23,Fine-tuning with LoRA
+02,LLMs,24,QLoRA
+02,LLMs,25,Quantization
+02,LLMs,26,Distillation
+03,RAG,1,Data Collection and Ingestion
+03,RAG,2,Document Parsing
+03,RAG,3,Chunking Strategies
+03,RAG,4,Embeddings
+03,RAG,5,Cosine Similarity
+03,RAG,6,Vector Databases
+03,RAG,7,pgvector
+03,RAG,8,Metadata Filtering
+03,RAG,9,BM25 Keyword Search
+03,RAG,10,Hybrid Search
+03,RAG,11,Reranking
+03,RAG,12,Agentic RAG
+03,RAG,13,Citations
+03,RAG,14,Recall@k
+03,RAG,15,HNSW Indexes
+03,RAG,16,Query Rewriting
+03,RAG,17,HyDE
+03,RAG,18,Contextual Retrieval
+03,RAG,19,Parent-Child Chunking
+03,RAG,20,GraphRAG
+03,RAG,21,MRR and nDCG
+04,System Design,1,Load Balancing
+04,System Design,2,Model Routing
+04,System Design,3,Streaming Responses
+04,System Design,4,Time to First Token
+04,System Design,5,Token Budgets
+04,System Design,6,Context Window Management
+04,System Design,7,Provider Rate Limits
+04,System Design,8,Timeouts
+04,System Design,9,Circuit Breakers
+04,System Design,10,Async Job Pipelines
+04,System Design,11,Multi-tenant Design
+04,System Design,12,RAG vs Fine-tuning
+04,System Design,13,Cost Optimization
+04,System Design,14,CDNs
+04,System Design,15,Model Fallbacks
+04,System Design,16,LLM Gateways (LiteLLM)
+04,System Design,17,Semantic Caching
+04,System Design,18,Prefix Caching
+04,System Design,19,Load Shedding
+04,System Design,20,Single-flight Locks
+04,System Design,21,Throughput vs Latency
+04,System Design,22,Inference Serving with vLLM
+04,System Design,23,Continuous Batching
+04,System Design,24,PagedAttention
+04,System Design,25,Speculative Decoding
+04,System Design,26,GPU vs API Cost
+04,System Design,27,Batch Inference
+05,Agents,1,Tool Calling
+05,Agents,2,Tool Execution Workflows
+05,Agents,3,Tool Design
+05,Agents,4,The Agent Loop
+05,Agents,5,ReAct Pattern
+05,Agents,6,Stop Conditions
+05,Agents,7,Intent Classification
+05,Agents,8,Fallback for Bad Model Output
+05,Agents,9,Web Search Tool
+05,Agents,10,External API Integration
+05,Agents,11,MCP Servers
+05,Agents,12,MCP Clients
+05,Agents,13,LangGraph
+05,Agents,14,State and Checkpoints
+05,Agents,15,Human in the Loop
+05,Agents,16,Context Engineering
+05,Agents,17,Context Compaction
+05,Agents,18,Short-term Memory
+05,Agents,19,Long-term Memory
+05,Agents,20,Memory Extraction
+05,Agents,21,Memory Updates and Conflicts
+05,Agents,22,Memory Retrieval
+05,Agents,23,Planning
+05,Agents,24,Reflection
+05,Agents,25,Research / Writer Split
+05,Agents,26,Orchestrator-Worker Pattern
+05,Agents,27,Multi-agent Handoffs
+05,Agents,28,Parallel Steps
+05,Agents,29,Skip the LLM When You Can
+05,Agents,30,Tool Call Validation
+05,Agents,31,MCP vs API vs Tool Call
+05,Agents,32,Agent Skills
+05,Agents,33,OpenAI Agents SDK
+05,Agents,34,A2A Protocol
+05,Agents,35,Harness Engineering
+05,Agents,36,Memory Consolidation
+05,Agents,37,Async Memory Writes
+05,Agents,38,"Explicit Memory (""Remember This"")"
+05,Agents,39,Time-aware Memory
+05,Agents,40,Conversation History Search
+05,Agents,41,Memory Cold Start
+05,Agents,42,Validate Memory Before Saving
+05,Agents,43,Checkpoint Pruning
+06,Backend,1,REST APIs
+06,Backend,2,FastAPI
+06,Backend,3,HTTP and Status Codes
+06,Backend,4,Async and Await
+06,Backend,5,Streaming with SSE
+06,Backend,6,SQL
+06,Backend,7,Database Indexing
+06,Backend,8,Transactions and ACID
+06,Backend,9,ORM with SQLAlchemy
+06,Backend,10,Database Migrations with Alembic
+06,Backend,11,Caching with Redis
+06,Backend,12,Authentication with JWT
+06,Backend,13,Input Validation with Pydantic
+06,Backend,14,Rate Limiting
+06,Backend,15,Idempotency Keys
+06,Backend,16,Retries with Backoff
+06,Backend,17,Background Jobs
+06,Backend,18,Webhooks
+06,Backend,19,Logging and Monitoring
+06,Backend,20,Error Tracking
+06,Backend,21,OAuth 2.0
+06,Backend,22,REST API Design
+06,Backend,23,Layered Architecture
+06,Backend,24,SQL vs NoSQL
+06,Backend,25,Pagination
+06,Backend,26,File Uploads to S3
+06,Backend,27,WebSockets
+06,Backend,28,Message Queues
+07,Evals,1,Golden Datasets
+07,Evals,2,Error Analysis
+07,Evals,3,Failure Handling
+07,Evals,4,LLM as a Judge
+07,Evals,5,Synthetic Test Data
+07,Evals,6,Regression Evals in CI
+07,Evals,7,Multi-turn Evals
+07,Evals,8,Multi-session Evals
+07,Evals,9,Faithfulness
+07,Evals,10,Hallucination Detection
+07,Evals,11,A/B Testing Prompts
+07,Evals,12,A/B Testing Models
+07,Evals,13,Tracing
+07,Evals,14,Langfuse
+07,Evals,15,Opik
+07,Evals,16,Cost per Request
+07,Evals,17,P95 Latency
+07,Evals,18,Judge Calibration
+07,Evals,19,Repeat Runs for Flaky Results
+07,Evals,20,Pairwise Comparison
+07,Evals,21,Rubric Scoring
+07,Evals,22,Answer Relevance
+07,Evals,23,Context Precision
+07,Evals,24,Tool Call Accuracy
+07,Evals,25,Trajectory Evals
+07,Evals,26,Human Labeling
+07,Evals,27,Prompt Drift Checks
+07,Evals,28,OpenTelemetry for LLMs
+07,Evals,29,User Feedback Loops
+07,Evals,30,Interleaving
+07,Evals,31,Multi-armed Bandits
+07,Evals,32,Data Drift
+07,Evals,33,Model Drift
+08,Security,1,Prompt Injection
+08,Security,2,Indirect Prompt Injection
+08,Security,3,Jailbreaks
+08,Security,4,Input Guardrails
+08,Security,5,Output Validation
+08,Security,6,Content Moderation
+08,Security,7,PII Redaction
+08,Security,8,Data Leakage
+08,Security,9,Data Privacy
+08,Security,10,Least-privilege Tools
+08,Security,11,Authorization for Agents
+08,Security,12,Human Approval for Actions
+08,Security,13,Access Control in RAG
+08,Security,14,Secrets Management
+08,Security,15,Audit Logging
+08,Security,16,OWASP Top 10 for LLMs
+08,Security,17,Fail-open vs Fail-closed
+08,Security,18,Memory Poisoning
+08,Security,19,Never Trust Client-sent History
+08,Security,20,API Key Rotation
+08,Security,21,Tool Sandboxing
+08,Security,22,Data Poisoning
+08,Security,23,MCP Server Trust
+08,Security,24,Red Teaming
+09,Deployment,1,Docker
+09,Deployment,2,Docker Compose
+09,Deployment,3,CI/CD Pipelines
+09,Deployment,4,GitHub Actions
+09,Deployment,5,Eval Gates in CI
+09,Deployment,6,Environment Configs
+09,Deployment,7,Cloud Deployment (AWS / GCP / Azure)
+09,Deployment,8,Serverless Functions
+09,Deployment,9,Infrastructure as Code
+09,Deployment,10,Health Checks
+09,Deployment,11,Alerts and Dashboards
+09,Deployment,12,Prompt Versioning
+09,Deployment,13,Rollbacks
+09,Deployment,14,Canary Releases
+09,Deployment,15,Blue/Green Deployments
+09,Deployment,16,Rolling Deployments
+09,Deployment,17,Kubernetes Basics
+09,Deployment,18,Autoscaling
+09,Deployment,19,GPU Instances
+09,Deployment,20,Ollama for Local Models
+09,Deployment,21,Feature Flags
+09,Deployment,22,Model Versioning
+09,Deployment,23,Model Registry
+09,Deployment,24,Experiment Tracking with MLflow
+09,Deployment,25,Pipeline Orchestration with Airflow
+09,Deployment,26,Container Image Scanning
+09,Deployment,27,Dependency Scanning

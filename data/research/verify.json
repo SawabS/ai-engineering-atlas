@@ -1,0 +1,3874 @@
+{
+"https://docs.python.org/3/tutorial/classes.html": {
+"status": 200,
+"title": "9. Classes \u2014 Python 3.15.3 documentation",
+"final": "https://docs.python.org/3/tutorial/classes.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.python.org/3/library/dataclasses.html": {
+"status": 200,
+"title": "dataclasses \u2014 Data Classes \u2014 Python 3.15.3 documentation",
+"final": "https://docs.python.org/3/library/dataclasses.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://typing.python.org/en/latest/spec/protocol.html": {
+"status": 200,
+"title": "Protocols \u2014 typing  documentation",
+"final": "https://typing.python.org/en/latest/spec/protocol.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.python.org/3/library/exceptions.html": {
+"status": 200,
+"title": "Built-in Exceptions \u2014 Python 3.15.3 documentation",
+"final": "https://docs.python.org/3/builtins/exceptions.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://fastapi.tiangolo.com/tutorial/handling-errors/": {
+"status": 200,
+"title": "Handling Errors - FastAPI",
+"final": "https://fastapi.tiangolo.com/tutorial/handling-errors/#reuse-fastapis-exception-handlers",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://peps.python.org/pep-0020/": {
+"status": 200,
+"title": "PEP 20 \u2013 The Zen of Python | peps.python.org",
+"final": "https://peps.python.org/pep-0020/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://google.github.io/styleguide/pyguide.html": {
+"status": 200,
+"title": "Google Style Guides | Style guides for Google-originated open-source projects",
+"final": "https://google.github.io/styleguide/pyguide.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://peps.python.org/pep-0484/": {
+"status": 200,
+"title": "PEP 484 \u2013 Type Hints | peps.python.org",
+"final": "https://peps.python.org/pep-0484/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.structlog.org/en/stable/": {
+"status": 200,
+"title": "structlog \u2014 structlog 26.1.0 documentation",
+"final": "https://www.structlog.org/en/stable/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.pytest.org/en/stable/how-to/fixtures.html": {
+"status": 200,
+"title": "How to use fixtures - pytest documentation",
+"final": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.python.org/3/library/unittest.mock.html": {
+"status": 200,
+"title": "unittest.mock \u2014 mock object library \u2014 Python 3.15.3 documentation",
+"final": "https://docs.python.org/3/library/unittest.mock.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://testcontainers-python.readthedocs.io/en/latest/": {
+"status": 200,
+"title": "testcontainers-python \u2014 testcontainers 2.0.0 documentation",
+"final": "https://testcontainers-python.readthedocs.io/en/latest/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.pytest.org/en/stable/explanation/goodpractices.html": {
+"status": 200,
+"title": "Good Integration Practices - pytest documentation",
+"final": "https://docs.pytest.org/en/stable/explanation/goodpractices.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://git-scm.com/book/en/v2": {
+"status": 200,
+"title": "Git",
+"final": "https://git-scm.com/book/en/v2",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests": {
+"status": 200,
+"title": "Pull requests - GitHub Docs",
+"final": "https://docs.github.com/en/pull-requests/reference/pull-requests",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.astral.sh/uv/guides/projects/": {
+"status": 200,
+"title": "Working on projects | uv",
+"final": "https://docs.astral.sh/uv/guides/projects/#next-steps",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.astral.sh/ruff/rules/": {
+"status": 200,
+"title": "Rules | Ruff",
+"final": "https://docs.astral.sh/ruff/rules/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.astral.sh/ruff/formatter/": {
+"status": 200,
+"title": "The Ruff Formatter | Ruff",
+"final": "https://docs.astral.sh/ruff/formatter/#sorting-imports",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://mypy.readthedocs.io/en/stable/": {
+"status": 200,
+"title": "mypy 2.4.1 documentation",
+"final": "https://mypy.readthedocs.io/en/stable/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://mypy.readthedocs.io/en/stable/getting_started.html": {
+"status": 200,
+"title": "Getting started - mypy 2.4.1 documentation",
+"final": "https://mypy.readthedocs.io/en/stable/getting_started.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html": {
+"status": 200,
+"title": "Type hints cheat sheet - mypy 2.4.1 documentation",
+"final": "https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/claude-code/overview": {
+"status": 200,
+"title": "Overview - Claude Code Docs",
+"final": "https://code.claude.com/docs/en/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/engineering/claude-code-best-practices": {
+"status": 200,
+"title": "Best practices for Claude Code - Claude Code Docs",
+"final": "https://code.claude.com/docs/en/best-practices",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/claude-code/common-workflows": {
+"status": 200,
+"title": "Common workflows - Claude Code Docs",
+"final": "https://code.claude.com/docs/en/common-workflows",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.python.org/3/library/asyncio-dev.html": {
+"status": 200,
+"title": "Developing with asyncio \u2014 Python 3.15.3 documentation",
+"final": "https://docs.python.org/3/library/asyncio-dev.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://missing.csail.mit.edu/": {
+"status": 200,
+"title": "\n    \n      \n        The Missing Semester of Your CS Education\n      \n    \n  ",
+"final": "https://missing.csail.mit.edu/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.gnu.org/software/bash/manual/bash.html": {
+"status": 200,
+"title": "Bash Reference Manual",
+"final": "https://www.gnu.org/software/bash/manual/bash.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/docs/transformers/tokenizer_summary": {
+"status": 200,
+"title": "Tokenization algorithms \u00b7 Hugging Face",
+"final": "https://huggingface.co/docs/transformers/tokenizer_summary",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/learn/llm-course/chapter2/4": {
+"status": 200,
+"title": "Tokenizers \u00b7 Hugging Face",
+"final": "https://huggingface.co/learn/llm-course/chapter2/4",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/openai/tiktoken": {
+"status": 200,
+"title": "GitHub - openai/tiktoken: tiktoken is a fast BPE tokeniser for use with OpenAI's models. \u00b7 GitHub",
+"final": "https://github.com/openai/tiktoken",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/1706.03762": {
+"status": 200,
+"title": "[1706.03762] Attention Is All You Need",
+"final": "https://arxiv.org/abs/1706.03762",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/learn/llm-course/chapter1/4": {
+"status": 200,
+"title": "How do Transformers work? \u00b7 Hugging Face",
+"final": "https://huggingface.co/learn/llm-course/chapter1/4",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2205.14135": {
+"status": 200,
+"title": "[2205.14135] FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+"final": "https://arxiv.org/abs/2205.14135",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/context-windows": {
+"status": 200,
+"title": "Context windows - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2307.03172": {
+"status": 200,
+"title": "[2307.03172] Lost in the Middle: How Language Models Use Long Contexts",
+"final": "https://arxiv.org/abs/2307.03172",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/long-context-tips": {
+"status": 200,
+"title": "Prompting best practices - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/1904.09751": {
+"status": 200,
+"title": "[1904.09751] The Curious Case of Neural Text Degeneration",
+"final": "https://arxiv.org/abs/1904.09751",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/docs/transformers/generation_strategies": {
+"status": 200,
+"title": "Generation strategies \u00b7 Hugging Face",
+"final": "https://huggingface.co/docs/transformers/generation_strategies",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/api/messages": {
+"status": 200,
+"title": "Messages - Claude API Reference",
+"final": "https://platform.claude.com/docs/en/api/messages",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview": {
+"status": 200,
+"title": "Prompt engineering overview - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/prompt-engineering": {
+"status": 200,
+"title": "Prompt engineering | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/prompt-engineering?api-mode=responses",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/system-prompts": {
+"status": 200,
+"title": "Prompting best practices - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/text": {
+"status": 200,
+"title": "Text generation | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/text",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting": {
+"status": 200,
+"title": "Prompting best practices - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2005.14165": {
+"status": 200,
+"title": "[2005.14165] Language Models are Few-Shot Learners",
+"final": "https://arxiv.org/abs/2005.14165",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/structured-outputs": {
+"status": 200,
+"title": "Structured model outputs | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/structured-outputs": {
+"status": 200,
+"title": "Structured outputs - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.pydantic.dev/latest/concepts/json_schema/": {
+"status": 200,
+"title": "JSON Schema | Pydantic Docs",
+"final": "https://pydantic.dev/docs/validation/latest/concepts/json_schema/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/prompt-caching": {
+"status": 200,
+"title": "Prompt caching - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/prompt-caching": {
+"status": 200,
+"title": "Prompt caching | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/prompt-caching",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://ai.google.dev/gemini-api/docs/caching": {
+"status": 200,
+"title": "Context caching - Gemini API | Google AI Studio",
+"final": "https://aistudio.google.com/docs/caching",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents": {
+"status": 200,
+"title": "Effective context engineering for AI agents \\ Anthropic",
+"final": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/about-claude/pricing": {
+"status": 200,
+"title": "Pricing - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/about-claude/pricing",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openai.com/api/pricing/": {
+"status": 200,
+"title": "Business Pricing | OpenAI",
+"final": "https://openai.com/business/pricing/#api",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://ai.google.dev/gemini-api/docs/pricing": {
+"status": 200,
+"title": "Gemini Developer API pricing - Gemini API | Google AI Studio",
+"final": "https://aistudio.google.com/docs/pricing",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/token-counting": {
+"status": 200,
+"title": "Token counting - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://ai.google.dev/gemini-api/docs/tokens": {
+"status": 200,
+"title": "Understand and count tokens - Gemini API | Google AI Studio",
+"final": "https://aistudio.google.com/docs/tokens",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations": {
+"status": 200,
+"title": "Reduce hallucinations - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2311.05232": {
+"status": 200,
+"title": "[2311.05232] A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+"final": "https://arxiv.org/abs/2311.05232",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/citations": {
+"status": 200,
+"title": "Citations - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/citations",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://ai.google.dev/gemini-api/docs/google-search": {
+"status": 200,
+"title": "Grounding with Google Search - Gemini API | Google AI Studio",
+"final": "https://aistudio.google.com/docs/google-search",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/about-claude/models/choosing-a-model": {
+"status": 200,
+"title": "Choosing the right model - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/models": {
+"status": 200,
+"title": "Models | OpenAI API",
+"final": "https://developers.openai.com/api/docs/models",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://lmarena.ai/leaderboard": {
+"status": 200,
+"title": "Arena Leaderboard: Official AI Model Rankings & Benchmarks",
+"final": "https://arena.ai/leaderboard",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/docs/transformers/kv_cache": {
+"status": 200,
+"title": "Cache strategies \u00b7 Hugging Face",
+"final": "https://huggingface.co/docs/transformers/kv_cache",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/": {
+"status": 200,
+"title": "Mastering LLM Techniques: Inference Optimization | NVIDIA Technical Blog",
+"final": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought": {
+"status": 200,
+"title": "Prompting best practices - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#leverage-thinking-and-interleaved-thinking-capabilities",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.promptingguide.ai/techniques/cot": {
+"status": 200,
+"title": "Chain-of-Thought Prompting | Prompt Engineering Guide ",
+"final": "https://www.promptingguide.ai/techniques/cot",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/extended-thinking": {
+"status": 200,
+"title": "Extended thinking - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/reasoning": {
+"status": 200,
+"title": "Reasoning models | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/reasoning?api-mode=responses",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2501.12948": {
+"status": 200,
+"title": "[2501.12948] DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+"final": "https://arxiv.org/abs/2501.12948",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/vision": {
+"status": 200,
+"title": "Vision - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/vision",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/pdf-support": {
+"status": 200,
+"title": "PDF support - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/images-vision": {
+"status": 200,
+"title": "Images and vision | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/images-vision?api-mode=responses",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/models": {
+"status": 200,
+"title": "Models \u2013 Hugging Face",
+"final": "https://huggingface.co/models",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard": {
+"status": 200,
+"title": "Open LLM Leaderboard - a Hugging Face Space by open-llm-leaderboard",
+"final": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard?__theme=system#/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://opensource.org/ai/open-source-ai-definition": {
+"status": 200,
+"title": "The Open Source AI Definition \u2013 1.0 \u2013 Open Source Initiative",
+"final": "https://opensource.org/ai/open-source-ai-definition",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://console.groq.com/docs/rate-limits": {
+"status": 200,
+"title": "Rate Limits - GroqDocs",
+"final": "https://console.groq.com/docs/rate-limits",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openrouter.ai/models?max_price=0": {
+"status": 200,
+"title": "Compare AI Models: Pricing, Context & Benchmarks | OpenRouter",
+"final": "https://openrouter.ai/models?max_price=0",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/docs/peft/main/en/conceptual_guides/lora": {
+"status": 200,
+"title": "LoRA \u00b7 Hugging Face",
+"final": "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.unsloth.ai/": {
+"status": 200,
+"title": "Unsloth Docs | Unsloth Documentation",
+"final": "https://unsloth.ai/docs",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/blog/4bit-transformers-bitsandbytes": {
+"status": 200,
+"title": "Making LLMs even more accessible with bitsandbytes, 4-bit quantization and QLoRA",
+"final": "https://huggingface.co/blog/4bit-transformers-bitsandbytes",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/docs/bitsandbytes/main/en/index": {
+"status": 200,
+"title": "bitsandbytes \u00b7 Hugging Face",
+"final": "https://huggingface.co/docs/bitsandbytes/main/en/index",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/docs/transformers/main/en/quantization/overview": {
+"status": 200,
+"title": "Overview \u00b7 Hugging Face",
+"final": "https://huggingface.co/docs/transformers/main/en/quantization/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2306.00978": {
+"status": 200,
+"title": "[2306.00978] AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+"final": "https://arxiv.org/abs/2306.00978",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.vllm.ai/en/latest/features/quantization/": {
+"status": 200,
+"title": "Quantization - vLLM",
+"final": "https://docs.vllm.ai/en/latest/features/quantization/#using-the-plugin",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/1503.02531": {
+"status": 200,
+"title": "[1503.02531] Distilling the Knowledge in a Neural Network",
+"final": "https://arxiv.org/abs/1503.02531",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/distillation": {
+"status": 200,
+"title": "Supervised fine-tuning | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/1910.01108": {
+"status": 200,
+"title": "[1910.01108] DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+"final": "https://arxiv.org/abs/1910.01108",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2005.11401": {
+"status": 200,
+"title": "[2005.11401] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+"final": "https://arxiv.org/abs/2005.11401",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://developers.llamaindex.ai/python/framework/module_guides/loading/": {
+"status": 200,
+"title": "Loading Data | Developer Documentation",
+"final": "https://developers.llamaindex.ai/python/framework/module_guides/loading/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/integrations/document_loaders": {
+"status": 200,
+"title": "Document loader integrations - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/integrations/document_loaders",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docling-project.github.io/docling/": {
+"status": 200,
+"title": "Documentation - Docling",
+"final": "https://docling-project.github.io/docling/#ibm-open-source-ai",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.unstructured.io/open-source/core-functionality/partitioning": {
+"status": 200,
+"title": "Partitioning - Unstructured",
+"final": "https://docs.unstructured.io/open-source/core-functionality/partitioning",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/integrations/splitters": {
+"status": 200,
+"title": "Text splitter integrations - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/integrations/splitters",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://research.trychroma.com/evaluating-chunking": {
+"status": 200,
+"title": "Evaluating Chunking Strategies for Retrieval | Chroma",
+"final": "https://www.trychroma.com/research/evaluating-chunking",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/embeddings": {
+"status": 200,
+"title": "Vector embeddings | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/embeddings",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/embeddings": {
+"status": 200,
+"title": "Embeddings - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/spaces/mteb/leaderboard": {
+"status": 200,
+"title": "MTEB Leaderboard - a Hugging Face Space by mteb",
+"final": "https://huggingface.co/spaces/mteb/leaderboard",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://scikit-learn.org/stable/modules/metrics.html#cosine-similarity": {
+"status": 200,
+"title": "8.8. Pairwise metrics, Affinities and Kernels \u2014 scikit-learn 1.10.0 documentation",
+"final": "https://scikit-learn.org/stable/modules/metrics.html#cosine-similarity",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/embeddings#which-distance-function-should-i-use": {
+"status": 200,
+"title": "Vector embeddings | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/embeddings",
+"err": null,
+"opstatus": "completed",
+"dedup": true
+},
+"https://qdrant.tech/documentation/overview/": {
+"status": 200,
+"title": "Overview - Qdrant",
+"final": "https://qdrant.tech/documentation/overview/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.weaviate.io/weaviate": {
+"status": 200,
+"title": "Weaviate Database | Weaviate Documentation",
+"final": "https://docs.weaviate.io/weaviate",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://neon.com/docs/extensions/pgvector": {
+"status": 200,
+"title": "The pgvector extension - Neon Docs",
+"final": "https://neon.com/docs/extensions/pgvector",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://qdrant.tech/documentation/concepts/filtering/": {
+"status": 200,
+"title": "Filtering - Qdrant",
+"final": "https://qdrant.tech/documentation/search/filtering/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.pinecone.io/guides/search/filter-by-metadata": {
+"status": 200,
+"title": "Filter by metadata - Pinecone Docs",
+"final": "https://docs.pinecone.io/guides/search/filter-by-metadata",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.elastic.co/blog/practical-bm25-part-1-how-shards-affect-relevance-scoring-in-elasticsearch": {
+"status": 200,
+"title": "Practical BM25 - Part 1: How Shards Affect Relevance Scoring in Elasticsearch | Elastic Blog",
+"final": "https://www.elastic.co/blog/practical-bm25-part-1-how-shards-affect-relevance-scoring-in-elasticsearch",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf": {
+"status": 200,
+"title": "inr-019.dvi",
+"final": "https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.weaviate.io/weaviate/search/hybrid": {
+"status": 200,
+"title": "Hybrid search | Weaviate Documentation",
+"final": "https://docs.weaviate.io/weaviate/search/hybrid",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://qdrant.tech/documentation/concepts/hybrid-queries/": {
+"status": 200,
+"title": "Hybrid Queries - Qdrant",
+"final": "https://qdrant.tech/documentation/search/hybrid-queries/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf": {
+"status": 200,
+"title": "sigir_main.dvi",
+"final": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html": {
+"status": 200,
+"title": "Retrieve & Re-Rank \u2014 Sentence Transformers  documentation",
+"final": "https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.cohere.com/docs/rerank-overview": {
+"status": 200,
+"title": "An Overview of Cohere's Rerank Model | Cohere",
+"final": "https://docs.cohere.com/docs/rerank-overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/langgraph/agentic-rag": {
+"status": 200,
+"title": "Build a custom RAG agent with LangGraph - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langgraph/agentic-rag",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2501.09136": {
+"status": 200,
+"title": "[2501.09136] Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG",
+"final": "https://arxiv.org/abs/2501.09136",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/engineering/building-effective-agents": {
+"status": 200,
+"title": "Building effective AI agents \\ Anthropic",
+"final": "https://www.anthropic.com/research/building-effective-agents",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/news/introducing-citations-api": {
+"status": 200,
+"title": "Introducing citations on the Anthropic API | Claude by Anthropic",
+"final": "https://claude.com/resources/articles/introducing-citations-api",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/tools-file-search": {
+"status": 200,
+"title": "File search | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/tools-file-search",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.pinecone.io/learn/offline-evaluation/": {
+"status": 200,
+"title": "Evaluation Measures in Information Retrieval | Pinecone",
+"final": "https://www.pinecone.io/learn/offline-evaluation/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html": {
+"status": null,
+"title": "",
+"final": null,
+"err": "The URL failed to load in the browser with error code \"ERR_TUNNEL_CONNECTION_FAILED\". Firecrawl encountered an internal proxy error while establishing the tunnel. This is an internal Firecrawl proxy error. Please retry or contact support.",
+"opstatus": "failed",
+"dedup": false
+},
+"https://python.langchain.com/docs/how_to/MultiQueryRetriever/": {
+"status": 200,
+"title": "LangChain overview - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langchain/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.llamaindex.ai/en/stable/optimizing/advanced_retrieval/query_transformations/": {
+"status": 200,
+"title": "Query Transformations | Developer Documentation",
+"final": "https://developers.llamaindex.ai/python/framework/optimizing/advanced_retrieval/query_transformations/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.llamaindex.ai/en/stable/examples/query_transformations/HyDEQueryTransformDemo/": {
+"status": 200,
+"title": "HyDE Query Transform\n | Developer Documentation",
+"final": "https://developers.llamaindex.ai/python/examples/query_transformations/hydequerytransformdemo/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/texttron/hyde": {
+"status": 200,
+"title": "GitHub - texttron/hyde: HyDE: Precise Zero-Shot Dense Retrieval without Relevance Labels \u00b7 GitHub",
+"final": "https://github.com/texttron/hyde",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/news/contextual-retrieval": {
+"status": 200,
+"title": "Contextual retrieval in AI systems \\ Anthropic",
+"final": "https://www.anthropic.com/research/contextual-retrieval",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/contextual-embeddings/guide.ipynb": {
+"status": 200,
+"title": "claude-cookbooks/capabilities/contextual-embeddings/guide.ipynb at main \u00b7 anthropics/claude-cookbooks \u00b7 GitHub",
+"final": "https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/contextual-embeddings/guide.ipynb",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://python.langchain.com/docs/how_to/parent_document_retriever/": {
+"status": 200,
+"title": "LangChain overview - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langchain/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.llamaindex.ai/en/stable/examples/retrievers/auto_merging_retriever/": {
+"status": 200,
+"title": "Auto Merging Retriever\n | Developer Documentation",
+"final": "https://developers.llamaindex.ai/python/framework/integrations/retrievers/auto_merging_retriever/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2404.16130": {
+"status": 200,
+"title": "[2404.16130] From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+"final": "https://arxiv.org/abs/2404.16130",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/": {
+"status": 200,
+"title": "GraphRAG: Unlocking LLM discovery on narrative private data - Microsoft Research",
+"final": "https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://en.wikipedia.org/wiki/Mean_reciprocal_rank": {
+"status": 200,
+"title": "Mean reciprocal rank - Wikipedia",
+"final": "https://en.wikipedia.org/wiki/Mean_reciprocal_rank",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://en.wikipedia.org/wiki/Discounted_cumulative_gain": {
+"status": 200,
+"title": "Discounted cumulative gain - Wikipedia",
+"final": "https://en.wikipedia.org/wiki/Discounted_cumulative_gain",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html": {
+"status": 200,
+"title": "ndcg_score \u2014 scikit-learn 1.10.0 documentation",
+"final": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.cloudflare.com/learning/performance/what-is-load-balancing/": {
+"status": 200,
+"title": "What is load balancing? | How load balancers work",
+"final": "https://www.cloudflare.com/learning/performance/what-is-load-balancing/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/": {
+"status": 200,
+"title": "HTTP Load Balancing | F5 Documentation",
+"final": "https://docs.f5.com/nginx/admin-guide/load-balancer/http-load-balancer/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2406.18665": {
+"status": 200,
+"title": "[2406.18665] RouteLLM: Learning to Route LLMs with Preference Data",
+"final": "https://arxiv.org/abs/2406.18665",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.litellm.ai/docs/routing": {
+"status": 200,
+"title": "Router - Load Balancing | LiteLLM",
+"final": "https://docs.litellm.ai/docs/routing",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/streaming": {
+"status": 200,
+"title": "Streaming messages - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/streaming-responses": {
+"status": 200,
+"title": "Streaming API responses | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/streaming-responses?api-mode=responses",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://developer.nvidia.com/blog/llm-benchmarking-fundamental-concepts/": {
+"status": 200,
+"title": "LLM Inference Benchmarking: Fundamental Concepts | NVIDIA Technical Blog",
+"final": "https://developer.nvidia.com/blog/llm-benchmarking-fundamental-concepts/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-latency": {
+"status": 200,
+"title": "Reducing latency - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/latency-optimization": {
+"status": 200,
+"title": "Latency optimization | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/latency-optimization",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.litellm.ai/docs/proxy/users": {
+"status": 200,
+"title": "Budgets and spend limits | LiteLLM",
+"final": "https://docs.litellm.ai/docs/proxy/budgets",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/api/rate-limits": {
+"status": 200,
+"title": "Rate limits - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/api/rate-limits",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/rate-limits": {
+"status": 200,
+"title": "Rate limits | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/rate-limits",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://ai.google.dev/gemini-api/docs/rate-limits": {
+"status": 200,
+"title": "Rate limits - Gemini API | Google AI Studio",
+"final": "https://aistudio.google.com/docs/rate-limits",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/": {
+"status": 200,
+"title": "Timeouts, retries, and backoff with jitter | AWS Builder Center",
+"final": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.python-httpx.org/advanced/timeouts/": {
+"status": 200,
+"title": "Timeouts - HTTPX",
+"final": "https://www.python-httpx.org/advanced/timeouts/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker": {
+"status": 200,
+"title": "Circuit Breaker Pattern - Azure Architecture Center | Microsoft Learn",
+"final": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://resilience4j.readme.io/docs/circuitbreaker": {
+"status": 200,
+"title": "CircuitBreaker",
+"final": "https://resilience4j.readme.io/docs/circuitbreaker",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply": {
+"status": 200,
+"title": "Asynchronous Request-Reply Pattern - Azure Architecture Center | Microsoft Learn",
+"final": "https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.celeryq.dev/en/stable/getting-started/first-steps-with-celery.html": {
+"status": 200,
+"title": "First Steps with Celery \u2014 Celery 5.7.0 documentation",
+"final": "https://docs.celeryq.dev/en/stable/getting-started/first-steps-with-celery.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling": {
+"status": 200,
+"title": "Queue-Based Load Leveling Pattern - Azure Architecture Center | Microsoft Learn",
+"final": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview": {
+"status": 200,
+"title": "Architect Multitenant Solutions on Azure - Azure Architecture Center | Microsoft Learn",
+"final": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/saas-tenant-isolation-strategies.html": {
+"status": 200,
+"title": "SaaS Lens - SaaS Lens",
+"final": "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://qdrant.tech/documentation/guides/multiple-partitions/": {
+"status": 200,
+"title": "Multitenancy - Qdrant",
+"final": "https://qdrant.tech/documentation/manage-data/multitenancy/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2312.05934": {
+"status": 200,
+"title": "[2312.05934] Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs",
+"final": "https://arxiv.org/abs/2312.05934",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/model-optimization": {
+"status": 200,
+"title": "Model optimization | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/model-optimization",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/cost-optimization": {
+"status": 200,
+"title": "Cost optimization | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/cost-optimization",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/batch-processing": {
+"status": 200,
+"title": "Batch processing - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching": {
+"status": 200,
+"title": "HTTP caching - HTTP | MDN",
+"final": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openrouter.ai/docs/features/model-routing": {
+"status": 200,
+"title": "Auto Router - openrouter/auto",
+"final": "https://openrouter.ai/docs/guides/routing/routers/auto-router",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/api/errors": {
+"status": 200,
+"title": "Claude API errors - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/api/errors",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/BerriAI/litellm": {
+"status": 200,
+"title": "GitHub - BerriAI/litellm: The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM] \u00b7 GitHub",
+"final": "https://github.com/BerriAI/litellm",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://redis.io/docs/latest/develop/ai/langcache/": {
+"status": 200,
+"title": "Redis LangCache | Docs",
+"final": "https://redis.io/docs/latest/develop/ai/langcache/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.litellm.ai/docs/proxy/caching": {
+"status": 200,
+"title": "Caching | LiteLLM",
+"final": "https://docs.litellm.ai/docs/proxy/caching",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.vllm.ai/en/latest/design/prefix_caching.html": {
+"status": 200,
+"title": "Automatic Prefix Caching - vLLM",
+"final": "https://docs.vllm.ai/en/latest/design/prefix_caching/#example",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2312.07104": {
+"status": 200,
+"title": "[2312.07104] SGLang: Efficient Execution of Structured Language Model Programs",
+"final": "https://arxiv.org/abs/2312.07104",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/": {
+"status": 200,
+"title": "Using load shedding to avoid overload | AWS Builder Center",
+"final": "https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://sre.google/sre-book/handling-overload/": {
+"status": 200,
+"title": "Google SRE: Load Balancing with Client Side Throttling",
+"final": "https://sre.google/sre-book/handling-overload/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://sre.google/sre-book/addressing-cascading-failures/": {
+"status": 200,
+"title": "Google SRE - Cascading Failures: Reducing System Outage",
+"final": "https://sre.google/sre-book/addressing-cascading-failures/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://pkg.go.dev/golang.org/x/sync/singleflight": {
+"status": 200,
+"title": "singleflight package - golang.org/x/sync/singleflight - Go Packages",
+"final": "https://pkg.go.dev/golang.org/x/sync/singleflight",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://en.wikipedia.org/wiki/Cache_stampede": {
+"status": 200,
+"title": "Cache stampede - Wikipedia",
+"final": "https://en.wikipedia.org/wiki/Cache_stampede",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/": {
+"status": 200,
+"title": "Distributed Locks with Redis | Docs",
+"final": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.vllm.ai/en/latest/configuration/optimization.html": {
+"status": 200,
+"title": "Optimization and Tuning - vLLM",
+"final": "https://docs.vllm.ai/en/latest/configuration/optimization/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.vllm.ai/en/latest/": {
+"status": 200,
+"title": "vLLM",
+"final": "https://docs.vllm.ai/en/latest/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html": {
+"status": 200,
+"title": "Online Serving - vLLM",
+"final": "https://docs.vllm.ai/en/latest/serving/online_serving/#ray-serve-llm",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/vllm-project/vllm": {
+"status": 200,
+"title": "GitHub - vllm-project/vllm: A high-throughput and memory-efficient inference and serving engine for LLMs \u00b7 GitHub",
+"final": "https://github.com/vllm-project/vllm",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.usenix.org/conference/osdi22/presentation/yu": {
+"status": 200,
+"title": "Orca: A Distributed Serving System for Transformer-Based Generative Models | USENIX",
+"final": "https://www.usenix.org/conference/osdi22/presentation/yu",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://blog.vllm.ai/2023/06/20/vllm.html": {
+"status": 200,
+"title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention | vLLM Blog",
+"final": "https://vllm.ai/blog/2023-06-20-vllm",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.vllm.ai/en/latest/design/paged_attention.html": {
+"status": 200,
+"title": "Paged Attention - vLLM",
+"final": "https://docs.vllm.ai/en/latest/design/paged_attention/#citation",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2211.17192": {
+"status": 200,
+"title": "[2211.17192] Fast Inference from Transformers via Speculative Decoding",
+"final": "https://arxiv.org/abs/2211.17192",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.vllm.ai/en/latest/features/spec_decode.html": {
+"status": 200,
+"title": "Speculative Decoding - vLLM",
+"final": "https://docs.vllm.ai/en/latest/features/speculative_decoding/#resources-for-vllm-contributors",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/blog/assisted-generation": {
+"status": 200,
+"title": "Assisted Generation: a new direction toward low-latency text generation",
+"final": "https://huggingface.co/blog/assisted-generation",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/blog/inference-endpoints-llm": {
+"status": 200,
+"title": "Deploy LLMs with Hugging Face Inference Endpoints",
+"final": "https://huggingface.co/blog/inference-endpoints-llm",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing": {
+"status": 200,
+"title": "Instance Types",
+"final": "https://aws.amazon.com/ec2/instance-types/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/batch": {
+"status": 200,
+"title": "Batch API | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/batch",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.vllm.ai/en/latest/serving/offline_inference.html": {
+"status": 200,
+"title": "Offline Inference - vLLM",
+"final": "https://docs.vllm.ai/en/latest/serving/offline_inference/#ray-data-llm-api",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview": {
+"status": 200,
+"title": "Tool use with Claude - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/function-calling": {
+"status": 200,
+"title": "Function calling | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/function-calling?api-mode=responses",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://ai.google.dev/gemini-api/docs/function-calling": {
+"status": 200,
+"title": "Function calling with the Gemini API - Gemini API | Google AI Studio",
+"final": "https://aistudio.google.com/docs/function-calling",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use": {
+"status": 200,
+"title": "Define tools - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openai.github.io/openai-agents-python/tools/": {
+"status": 200,
+"title": "Tools - OpenAI Agents SDK",
+"final": "https://openai.github.io/openai-agents-python/tools/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/engineering/writing-tools-for-agents": {
+"status": 200,
+"title": "Writing effective tools for AI agents \\ Anthropic",
+"final": "https://www.anthropic.com/research/writing-tools-for-agents",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/function-calling#best-practices-for-defining-functions": {
+"status": 200,
+"title": "Function calling | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/function-calling?api-mode=responses",
+"err": null,
+"opstatus": "completed",
+"dedup": true
+},
+"https://docs.claude.com/en/docs/agent-sdk/overview": {
+"status": 200,
+"title": "Agent SDK overview - Claude Code Docs",
+"final": "https://code.claude.com/docs/en/agent-sdk/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openai.github.io/openai-agents-python/running_agents/": {
+"status": 200,
+"title": "Running agents - OpenAI Agents SDK",
+"final": "https://openai.github.io/openai-agents-python/running_agents/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/langgraph/graph-api#recursion-limit": {
+"status": 200,
+"title": "Graph API overview - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/about-claude/use-case-guides/ticket-routing": {
+"status": 200,
+"title": "Ticket routing - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/docs/transformers/tasks/sequence_classification": {
+"status": 200,
+"title": "Text classification \u00b7 Hugging Face",
+"final": "https://huggingface.co/docs/transformers/tasks/sequence_classification",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://python.useinstructor.com/concepts/retrying/": {
+"status": 200,
+"title": "Retry Logic with Tenacity - Instructor",
+"final": "https://python.useinstructor.com/concepts/retrying/#related-resources",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/increase-consistency": {
+"status": 200,
+"title": "Increase output consistency - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/agents-and-tools/tool-use/web-search-tool": {
+"status": 200,
+"title": "Web search tool - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/tools-web-search": {
+"status": 200,
+"title": "Web search | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/tools-web-search?api-mode=responses",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.firecrawl.dev/introduction": {
+"status": 200,
+"title": "Introduction | Firecrawl",
+"final": "https://docs.firecrawl.dev/introduction",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.python-httpx.org/": {
+"status": 200,
+"title": "HTTPX",
+"final": "https://www.python-httpx.org/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://spec.openapis.org/oas/latest.html": {
+"status": 200,
+"title": "OpenAPI Specification v3.2.1",
+"final": "https://spec.openapis.org/oas/latest.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://modelcontextprotocol.io/docs/develop/build-server": {
+"status": 200,
+"title": "Build an MCP server - Model Context Protocol",
+"final": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://modelcontextprotocol.io/specification/latest": {
+"status": 200,
+"title": "Specification - Model Context Protocol",
+"final": "https://modelcontextprotocol.io/specification/2026-07-28",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/modelcontextprotocol/python-sdk": {
+"status": 200,
+"title": "GitHub - modelcontextprotocol/python-sdk: The official Python SDK for Model Context Protocol servers and clients \u00b7 GitHub",
+"final": "https://github.com/modelcontextprotocol/python-sdk",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://modelcontextprotocol.io/docs/develop/build-client": {
+"status": 200,
+"title": "Build an MCP client - Model Context Protocol",
+"final": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-client",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://modelcontextprotocol.io/docs/learn/architecture": {
+"status": 200,
+"title": "Architecture overview - Model Context Protocol",
+"final": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/agents-and-tools/mcp-connector": {
+"status": 200,
+"title": "MCP connector - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/langgraph/overview": {
+"status": 200,
+"title": "LangGraph overview - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langgraph/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/langgraph/graph-api": {
+"status": 200,
+"title": "Graph API overview - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+"err": null,
+"opstatus": "completed",
+"dedup": true
+},
+"https://github.com/langchain-ai/langgraph": {
+"status": 200,
+"title": "GitHub - langchain-ai/langgraph: Build resilient agents. \u00b7 GitHub",
+"final": "https://github.com/langchain-ai/langgraph",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/langgraph/durable-execution": {
+"status": 200,
+"title": "Persistence - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langgraph/persistence",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openai.github.io/openai-agents-python/sessions/": {
+"status": 200,
+"title": "Overview - OpenAI Agents SDK",
+"final": "https://openai.github.io/openai-agents-python/sessions/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/langgraph/interrupts": {
+"status": 200,
+"title": "Interrupts - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openai.github.io/openai-agents-python/guardrails/": {
+"status": 200,
+"title": "Guardrails - OpenAI Agents SDK",
+"final": "https://openai.github.io/openai-agents-python/guardrails/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://blog.langchain.com/context-engineering-for-agents/": {
+"status": 200,
+"title": "Context Engineering",
+"final": "https://www.langchain.com/blog/context-engineering-for-agents",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/build-with-claude/context-editing": {
+"status": 200,
+"title": "Context editing - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/langgraph/add-memory#summarize-messages": {
+"status": 200,
+"title": "Memory - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langgraph/add-memory",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/langgraph/add-memory": {
+"status": 200,
+"title": "Memory - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langgraph/add-memory",
+"err": null,
+"opstatus": "completed",
+"dedup": true
+},
+"https://docs.claude.com/en/docs/agents-and-tools/tool-use/memory-tool": {
+"status": 200,
+"title": "Memory tool - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2309.02427": {
+"status": 200,
+"title": "[2309.02427] Cognitive Architectures for Language Agents",
+"final": "https://arxiv.org/abs/2309.02427",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2504.19413": {
+"status": 200,
+"title": "[2504.19413] Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+"final": "https://arxiv.org/abs/2504.19413",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.mem0.ai/": {
+"status": 200,
+"title": "Build AI apps that remember - Mem0",
+"final": "https://docs.mem0.ai/introduction",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://help.getzep.com/graphiti/getting-started/overview": {
+"status": 200,
+"title": "Overview | Zep Documentation",
+"final": "https://help.getzep.com/graphiti/getting-started/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2304.03442": {
+"status": 200,
+"title": "[2304.03442] Generative Agents: Interactive Simulacra of Human Behavior",
+"final": "https://arxiv.org/abs/2304.03442",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2305.04091": {
+"status": 200,
+"title": "[2305.04091] Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models",
+"final": "https://arxiv.org/abs/2305.04091",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://blog.langchain.com/planning-agents/": {
+"status": 200,
+"title": "Plan-and-Execute Agents",
+"final": "https://www.langchain.com/blog/planning-agents",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2303.17651": {
+"status": 200,
+"title": "[2303.17651] Self-Refine: Iterative Refinement with Self-Feedback",
+"final": "https://arxiv.org/abs/2303.17651",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/engineering/multi-agent-research-system": {
+"status": 200,
+"title": "How we built our multi-agent research system \\ Anthropic",
+"final": "https://www.anthropic.com/research/multi-agent-research-system",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2402.14207": {
+"status": 200,
+"title": "[2402.14207] Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models",
+"final": "https://arxiv.org/abs/2402.14207",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/langchain/multi-agent": {
+"status": 200,
+"title": "Multi-agent - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langchain/multi-agent#subagents",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openai.github.io/openai-agents-python/multi_agent/": {
+"status": 200,
+"title": "Agent orchestration - OpenAI Agents SDK",
+"final": "https://openai.github.io/openai-agents-python/multi_agent/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/oss/python/langchain/multi-agent#handoffs": {
+"status": 200,
+"title": "Multi-agent - Docs by LangChain",
+"final": "https://docs.langchain.com/oss/python/langchain/multi-agent#subagents",
+"err": null,
+"opstatus": "completed",
+"dedup": true
+},
+"https://cookbook.openai.com/examples/orchestrating_agents": {
+"status": 200,
+"title": "Orchestrating Agents: Routines and Handoffs",
+"final": "https://developers.openai.com/cookbook/examples/orchestrating_agents",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use#parallel-tool-use": {
+"status": 200,
+"title": "Define tools - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+"err": null,
+"opstatus": "completed",
+"dedup": true
+},
+"https://developers.google.com/machine-learning/guides/rules-of-ml": {
+"status": 200,
+"title": "Rules of Machine Learning: \u00a0|\u00a0 Google for Developers",
+"final": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/function-calling#strict-mode": {
+"status": 200,
+"title": "Function calling | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/function-calling?api-mode=responses",
+"err": null,
+"opstatus": "completed",
+"dedup": true
+},
+"https://docs.pydantic.dev/latest/concepts/validators/": {
+"status": 200,
+"title": "Validators | Pydantic Docs",
+"final": "https://pydantic.dev/docs/validation/latest/concepts/validators/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://modelcontextprotocol.io/docs/getting-started/intro": {
+"status": 200,
+"title": "What is the Model Context Protocol (MCP)? - Model Context Protocol",
+"final": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/news/model-context-protocol": {
+"status": 200,
+"title": "Introducing the Model Context Protocol \\ Anthropic",
+"final": "https://www.anthropic.com/news/model-context-protocol",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview": {
+"status": 200,
+"title": "Agent Skills - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills": {
+"status": 200,
+"title": "Equipping agents with Agent Skills \\ Anthropic",
+"final": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/agents": {
+"status": 200,
+"title": "Agents | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/agents",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents": {
+"status": 200,
+"title": "Effective harnesses for long-running agents \\ Anthropic",
+"final": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk": {
+"status": 200,
+"title": "Building agents with the Claude Agent SDK | Claude by Anthropic",
+"final": "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://langchain-ai.github.io/langmem/background_quickstart/": {
+"status": 200,
+"title": "Background Quickstart Guide",
+"final": "https://langchain-ai.github.io/langmem/background_quickstart/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2310.08560": {
+"status": 200,
+"title": "[2310.08560] MemGPT: Towards LLMs as Operating Systems",
+"final": "https://arxiv.org/abs/2310.08560",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openai.com/index/memory-and-new-controls-for-chatgpt/": {
+"status": 200,
+"title": "Memory and new controls for ChatGPT | OpenAI",
+"final": "https://openai.com/index/memory-and-new-controls-for-chatgpt/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2410.10813": {
+"status": 200,
+"title": "[2410.10813] LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+"final": "https://arxiv.org/abs/2410.10813",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.postgresql.org/docs/current/textsearch.html": {
+"status": 200,
+"title": "PostgreSQL: Documentation: 19: Chapter\u00a012.\u00a0Full Text Search",
+"final": "https://www.postgresql.org/docs/current/textsearch.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://en.wikipedia.org/wiki/Cold_start_(recommender_systems)": {
+"status": 200,
+"title": "Cold start (recommender systems) - Wikipedia",
+"final": "https://en.wikipedia.org/wiki/Cold_start_(recommender_systems)",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/": {
+"status": 200,
+"title": "Agentic AI - OWASP Lists Threats and Mitigations",
+"final": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/langgraph-platform/configure-ttl": {
+"status": 200,
+"title": "How to add TTLs to your application - Docs by LangChain",
+"final": "https://docs.langchain.com/langsmith/configure-ttl",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://gdpr-info.eu/art-5-gdpr/": {
+"status": 200,
+"title": "Art. 5 GDPR \u2013 Principles relating to processing of personal data - General Data Protection Regulation (GDPR)",
+"final": "https://gdpr-info.eu/art-5-gdpr/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm": {
+"status": 200,
+"title": "\nFielding Dissertation: CHAPTER 5: Representational State Transfer (REST)\n",
+"final": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods": {
+"status": 200,
+"title": "HTTP request methods - HTTP | MDN",
+"final": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/fastapi/fastapi": {
+"status": 200,
+"title": "GitHub - fastapi/fastapi: FastAPI framework, high performance, easy to learn, fast to code, ready for production \u00b7 GitHub",
+"final": "https://github.com/fastapi/fastapi",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://developer.mozilla.org/en-US/docs/Web/HTTP/Status": {
+"status": 200,
+"title": "HTTP response status codes - HTTP | MDN",
+"final": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview": {
+"status": 200,
+"title": "Overview of HTTP - HTTP | MDN",
+"final": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.rfc-editor.org/rfc/rfc9110.html": {
+"status": 200,
+"title": "RFC 9110: HTTP Semantics",
+"final": "https://www.rfc-editor.org/rfc/rfc9110.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://peps.python.org/pep-0492/": {
+"status": 200,
+"title": "PEP 492 \u2013 Coroutines with async and await syntax | peps.python.org",
+"final": "https://peps.python.org/pep-0492/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse": {
+"status": 200,
+"title": "Custom Response - HTML, Stream, File, others - FastAPI",
+"final": "https://fastapi.tiangolo.com/advanced/custom-response/#additional-documentation",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://sqlbolt.com/": {
+"status": 200,
+"title": "SQLBolt - Learn SQL - Introduction to SQL",
+"final": "https://sqlbolt.com/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.postgresql.org/docs/current/sql.html": {
+"status": 200,
+"title": "PostgreSQL: Documentation: 19: Part\u00a0II.\u00a0The SQL Language",
+"final": "https://www.postgresql.org/docs/current/sql.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.postgresql.org/docs/current/indexes.html": {
+"status": 200,
+"title": "PostgreSQL: Documentation: 19: Chapter\u00a011.\u00a0Indexes",
+"final": "https://www.postgresql.org/docs/current/indexes.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.postgresql.org/docs/current/using-explain.html": {
+"status": 200,
+"title": "PostgreSQL: Documentation: 19: 14.1.\u00a0Using EXPLAIN",
+"final": "https://www.postgresql.org/docs/current/using-explain.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.postgresql.org/docs/current/tutorial-transactions.html": {
+"status": 200,
+"title": "PostgreSQL: Documentation: 19: 3.4.\u00a0Transactions",
+"final": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.postgresql.org/docs/current/transaction-iso.html": {
+"status": 200,
+"title": "PostgreSQL: Documentation: 19: 13.2.\u00a0Transaction Isolation",
+"final": "https://www.postgresql.org/docs/current/transaction-iso.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://en.wikipedia.org/wiki/ACID": {
+"status": 200,
+"title": "ACID - Wikipedia",
+"final": "https://en.wikipedia.org/wiki/ACID",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.sqlalchemy.org/en/20/tutorial/index.html": {
+"status": 200,
+"title": "\n        \n        \n    \n    SQLAlchemy Unified Tutorial\n \u2014\n    SQLAlchemy 2.0 Documentation\n\n        \n    ",
+"final": "https://docs.sqlalchemy.org/en/20/tutorial/index.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.sqlalchemy.org/en/20/orm/quickstart.html": {
+"status": 200,
+"title": "\n        \n        \n    \n    ORM Quick Start\n \u2014\n    SQLAlchemy 2.0 Documentation\n\n        \n    ",
+"final": "https://docs.sqlalchemy.org/en/20/orm/quickstart.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html": {
+"status": 200,
+"title": "\n        \n        \n    \n    Asynchronous I/O (asyncio)\n \u2014\n    SQLAlchemy 2.0 Documentation\n\n        \n    ",
+"final": "https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html#sqlalchemy.ext.asyncio.AsyncSession.rollback",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://alembic.sqlalchemy.org/en/latest/autogenerate.html": {
+"status": 200,
+"title": "Auto Generating Migrations \u2014 Alembic 1.20.1 documentation",
+"final": "https://alembic.sqlalchemy.org/en/latest/autogenerate.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://martinfowler.com/articles/evodb.html": {
+"status": 200,
+"title": "Evolutionary Database Design",
+"final": "https://martinfowler.com/articles/evodb.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://aws.amazon.com/caching/best-practices/": {
+"status": 200,
+"title": "Caching Best Practices | Amazon Web Services",
+"final": "https://aws.amazon.com/caching/best-practices/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.rfc-editor.org/rfc/rfc7519": {
+"status": 200,
+"title": "RFC 7519: JSON Web Token (JWT) | RFC Editor",
+"final": "https://www.rfc-editor.org/info/rfc7519/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/": {
+"status": 200,
+"title": "OAuth2 with Password (and hashing), Bearer with JWT tokens - FastAPI",
+"final": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/#recap",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.pydantic.dev/latest/": {
+"status": 200,
+"title": "Pydantic Validation | Pydantic Docs",
+"final": "https://pydantic.dev/docs/validation/latest/get-started/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.pydantic.dev/latest/concepts/models/": {
+"status": 200,
+"title": "Models | Pydantic Docs",
+"final": "https://pydantic.dev/docs/validation/latest/concepts/models/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://fastapi.tiangolo.com/tutorial/body/": {
+"status": 200,
+"title": "Request Body - FastAPI",
+"final": "https://fastapi.tiangolo.com/tutorial/body/#without-pydantic",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cloud.google.com/architecture/rate-limiting-strategies-techniques": {
+"status": 200,
+"title": "Manage traffic and load for your workloads in Google Cloud \u00a0|\u00a0 Cloud Architecture Center \u00a0|\u00a0 Google Cloud Documentation",
+"final": "https://docs.cloud.google.com/architecture/infra-reliability-guide/traffic-load",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429": {
+"status": 200,
+"title": "429 Too Many Requests - HTTP | MDN",
+"final": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://tenacity.readthedocs.io/en/latest/": {
+"status": 200,
+"title": "Tenacity \u2014 Tenacity  documentation",
+"final": "https://tenacity.readthedocs.io/en/latest/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.celeryq.dev/en/stable/": {
+"status": 200,
+"title": "Celery - Distributed Task Queue \u2014 Celery 5.7.0 documentation",
+"final": "https://docs.celeryq.dev/en/stable/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://python-rq.org/": {
+"status": 200,
+"title": "RQ: Simple job queues for Python",
+"final": "https://python-rq.org/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.stripe.com/webhooks": {
+"status": 200,
+"title": "Receive Stripe events in your webhook endpoint | Stripe Documentation",
+"final": "https://docs.stripe.com/webhooks",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.github.com/en/webhooks/about-webhooks": {
+"status": 200,
+"title": "About webhooks - GitHub Docs",
+"final": "https://docs.github.com/en/webhooks/about-webhooks",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.standardwebhooks.com/": {
+"status": 200,
+"title": "Standard Webhooks",
+"final": "https://www.standardwebhooks.com/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://sre.google/sre-book/monitoring-distributed-systems/": {
+"status": 200,
+"title": "Google SRE: SRE Responsibilities and Management Frameworks",
+"final": "https://sre.google/sre-book/monitoring-distributed-systems/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://prometheus.io/docs/introduction/overview/": {
+"status": 200,
+"title": "Overview | Prometheus",
+"final": "https://prometheus.io/docs/introduction/overview/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://opentelemetry.io/docs/concepts/observability-primer/": {
+"status": 200,
+"title": "Observability primer | OpenTelemetry",
+"final": "https://opentelemetry.io/docs/concepts/observability-primer/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.sentry.io/platforms/python/": {
+"status": 200,
+"title": "Python | Sentry for Python",
+"final": "https://docs.sentry.io/platforms/python/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.sentry.io/platforms/python/integrations/fastapi/": {
+"status": 200,
+"title": "FastAPI | Sentry for Python",
+"final": "https://docs.sentry.io/platforms/python/integrations/fastapi/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/getsentry/sentry-python": {
+"status": 200,
+"title": "GitHub - getsentry/sentry-python: The official Python SDK for Sentry.io \u00b7 GitHub",
+"final": "https://github.com/getsentry/sentry-python",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.rfc-editor.org/rfc/rfc6749": {
+"status": 200,
+"title": "RFC 6749: The OAuth 2.0 Authorization Framework | RFC Editor",
+"final": "https://www.rfc-editor.org/info/rfc6749/#section-5.1",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://modelcontextprotocol.io/specification/latest/basic/authorization": {
+"status": 200,
+"title": "Authorization - Model Context Protocol",
+"final": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md": {
+"status": 200,
+"title": "api-guidelines/azure/Guidelines.md at vNext \u00b7 microsoft/api-guidelines \u00b7 GitHub",
+"final": "https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cloud.google.com/apis/design": {
+"status": 200,
+"title": "API design guide \u00a0|\u00a0 Cloud API Design Guide \u00a0|\u00a0 Google Cloud Documentation",
+"final": "https://docs.cloud.google.com/apis/design",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://opensource.zalando.com/restful-api-guidelines/": {
+"status": 200,
+"title": "Zalando RESTful API and Event Guidelines",
+"final": "https://opensource.zalando.com/restful-api-guidelines/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://martinfowler.com/bliki/PresentationDomainDataLayering.html": {
+"status": 200,
+"title": "Presentation Domain Data Layering",
+"final": "https://martinfowler.com/bliki/PresentationDomainDataLayering.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://fastapi.tiangolo.com/tutorial/bigger-applications/": {
+"status": 200,
+"title": "Bigger Applications - Multiple Files - FastAPI",
+"final": "https://fastapi.tiangolo.com/tutorial/bigger-applications/#include-an-apirouter-in-another",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.cosmicpython.com/book/preface.html": {
+"status": 200,
+"title": "Preface",
+"final": "https://www.cosmicpython.com/book/preface",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://aws.amazon.com/nosql/": {
+"status": 200,
+"title": "What is a NoSQL Database? - Nonrelational Databases Explained - AWS",
+"final": "https://aws.amazon.com/nosql/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.mongodb.com/resources/basics/databases/nosql-explained": {
+"status": 200,
+"title": "What Is NoSQL? NoSQL Databases Explained | MongoDB",
+"final": "https://www.mongodb.com/resources/basics/databases/nosql-explained",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.postgresql.org/docs/current/datatype-json.html": {
+"status": 200,
+"title": "PostgreSQL: Documentation: 19: 8.14.\u00a0JSON Types",
+"final": "https://www.postgresql.org/docs/current/datatype-json.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://use-the-index-luke.com/no-offset": {
+"status": 200,
+"title": "We need tool support for keyset pagination",
+"final": "https://use-the-index-luke.com/no-offset",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.stripe.com/api/pagination": {
+"status": 200,
+"title": "Pagination | Stripe API Reference",
+"final": "https://docs.stripe.com/api/pagination",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api": {
+"status": 200,
+"title": "Using pagination in the REST API - GitHub Docs",
+"final": "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api?apiVersion=2026-03-10",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://fastapi.tiangolo.com/tutorial/request-files/": {
+"status": 200,
+"title": "Request Files - FastAPI",
+"final": "https://fastapi.tiangolo.com/tutorial/request-files/#recap",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://boto3.amazonaws.com/v1/documentation/api/latest/guide/s3-presigned-urls.html": {
+"status": 200,
+"title": "Presigned URLs - Boto3 1.44.23 documentation",
+"final": "https://docs.aws.amazon.com/boto3/latest/guide/s3-presigned-urls.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.rfc-editor.org/rfc/rfc6455": {
+"status": 200,
+"title": "RFC 6455: The WebSocket Protocol | RFC Editor",
+"final": "https://www.rfc-editor.org/info/rfc6455/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.rabbitmq.com/tutorials": {
+"status": 200,
+"title": "RabbitMQ Tutorials | RabbitMQ",
+"final": "https://www.rabbitmq.com/tutorials",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://kafka.apache.org/intro": {
+"status": 200,
+"title": "Introduction | Apache Kafka",
+"final": "https://kafka.apache.org/intro/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html": {
+"status": 200,
+"title": "What is Amazon Simple Queue Service? - Amazon Simple Queue Service",
+"final": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/test-and-evaluate/develop-tests": {
+"status": 200,
+"title": "Define success criteria and build evaluations - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://hamel.dev/blog/posts/evals/": {
+"status": 200,
+"title": "Your AI Product Needs Evals \u2013 Hamel\u2019s Blog",
+"final": "https://hamel.dev/blog/posts/evals/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/evals": {
+"status": 200,
+"title": "Migrate from OpenAI Evals",
+"final": "https://developers.openai.com/api/docs/guides/evals",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://hamel.dev/blog/posts/field-guide/": {
+"status": 200,
+"title": "A Field Guide to Rapidly Improving AI Products \u2013 Hamel\u2019s Blog",
+"final": "https://hamel.dev/blog/posts/field-guide/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2404.12272": {
+"status": 200,
+"title": "[2404.12272] Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences",
+"final": "https://arxiv.org/abs/2404.12272",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://pair.withgoogle.com/chapter/errors-failing/": {
+"status": 200,
+"title": "Errors + Graceful Failure",
+"final": "https://pair.withgoogle.com/chapter/errors-failing/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.microsoft.com/en-us/research/project/guidelines-for-human-ai-interaction/": {
+"status": 200,
+"title": "Guidelines for Human-AI Interaction - Microsoft Research",
+"final": "https://www.microsoft.com/en-us/research/project/guidelines-for-human-ai-interaction/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2306.05685": {
+"status": 200,
+"title": "[2306.05685] Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+"final": "https://arxiv.org/abs/2306.05685",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://hamel.dev/blog/posts/llm-judge/": {
+"status": 200,
+"title": "Using LLM-as-a-Judge For Evaluation: A Complete Guide \u2013 Hamel\u2019s Blog",
+"final": "https://hamel.dev/blog/posts/llm-judge/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.ragas.io/en/stable/getstarted/rag_testset_generation/": {
+"status": 200,
+"title": "Testset Generation for RAG - Ragas",
+"final": "https://docs.ragas.io/en/stable/getstarted/rag_testset_generation/#testset-generation",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/test-and-evaluate/eval-tool": {
+"status": 200,
+"title": "Define success criteria and build evaluations - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://langfuse.com/docs/evaluation/dataset-runs/remote-run": {
+"status": 200,
+"title": "Experiments via SDK - Langfuse",
+"final": "https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://deepeval.com/docs/metrics-conversation-relevancy": {
+"status": 404,
+"title": "404: This page could not be found.",
+"final": "https://deepeval.com/docs/metrics-conversation-relevancy",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2505.06120": {
+"status": 200,
+"title": "[2505.06120] LLMs Get Lost In Multi-Turn Conversation",
+"final": "https://arxiv.org/abs/2505.06120",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2402.17753": {
+"status": 200,
+"title": "[2402.17753] Evaluating Very Long-Term Conversational Memory of LLM Agents",
+"final": "https://arxiv.org/abs/2402.17753",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2309.15217": {
+"status": 200,
+"title": "[2309.15217] Ragas: Automated Evaluation of Retrieval Augmented Generation",
+"final": "https://arxiv.org/abs/2309.15217",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://deepeval.com/docs/metrics-faithfulness": {
+"status": 200,
+"title": "Faithfulness | DeepEval - The LLM Evaluation Framework",
+"final": "https://deepeval.com/docs/metrics-faithfulness",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2303.08896": {
+"status": 200,
+"title": "[2303.08896] SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models",
+"final": "https://arxiv.org/abs/2303.08896",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://deepeval.com/docs/metrics-hallucination": {
+"status": 200,
+"title": "Hallucination | DeepEval - The LLM Evaluation Framework",
+"final": "https://deepeval.com/docs/metrics-hallucination",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://experimentguide.com/": {
+"status": 200,
+"title": "Experiment Guide \u2013 Accelerate innovation using trustworthy online controlled experiments ",
+"final": "https://experimentguide.com/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.statsig.com/experiments-plus/": {
+"status": 200,
+"title": "Experiments Overview | Statsig Docs",
+"final": "https://docs.statsig.com/experiments/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openai.github.io/openai-agents-python/tracing/": {
+"status": 200,
+"title": "Tracing - OpenAI Agents SDK",
+"final": "https://openai.github.io/openai-agents-python/tracing/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://opentelemetry.io/docs/concepts/signals/traces/": {
+"status": 200,
+"title": "Traces | OpenTelemetry",
+"final": "https://opentelemetry.io/docs/concepts/signals/traces/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://langfuse.com/docs": {
+"status": 200,
+"title": "Open Source AI Engineering Platform - Langfuse",
+"final": "https://langfuse.com/docs",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://langfuse.com/self-hosting": {
+"status": 200,
+"title": "Self-host Langfuse (Open Source LLM Observability) - Langfuse",
+"final": "https://langfuse.com/self-hosting",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/langfuse/langfuse": {
+"status": 200,
+"title": "GitHub - langfuse/langfuse: \ud83e\udea2 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud. \u00b7 GitHub",
+"final": "https://github.com/langfuse/langfuse",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.comet.com/docs/opik/evaluation/overview": {
+"status": 200,
+"title": "Evaluation Overview | Opik Documentation",
+"final": "https://www.comet.com/docs/opik/evaluation/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://langfuse.com/docs/observability/features/token-and-cost-tracking": {
+"status": 200,
+"title": "Token & Cost Tracking - Langfuse",
+"final": "https://langfuse.com/docs/observability/features/token-and-cost-tracking",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.litellm.ai/docs/proxy/cost_tracking": {
+"status": 200,
+"title": "Spend Tracking | LiteLLM",
+"final": "https://docs.litellm.ai/docs/proxy/cost_tracking",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://sre.google/sre-book/service-level-objectives/": {
+"status": 200,
+"title": "Google SRE - Defining slo: service level objective meaning",
+"final": "https://sre.google/sre-book/service-level-objectives/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://research.google/pubs/the-tail-at-scale/": {
+"status": 200,
+"title": "The Tail at Scale",
+"final": "https://research.google/pubs/the-tail-at-scale/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://prometheus.io/docs/practices/histograms/": {
+"status": 200,
+"title": "Histograms and summaries | Prometheus",
+"final": "https://prometheus.io/docs/practices/histograms/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html": {
+"status": 200,
+"title": "cohen_kappa_score \u2014 scikit-learn 1.10.0 documentation",
+"final": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2411.00640": {
+"status": 200,
+"title": "[2411.00640] Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+"final": "https://arxiv.org/abs/2411.00640",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2107.03374": {
+"status": 200,
+"title": "[2107.03374] Evaluating Large Language Models Trained on Code",
+"final": "https://arxiv.org/abs/2107.03374",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2403.04132": {
+"status": 200,
+"title": "[2403.04132] Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+"final": "https://arxiv.org/abs/2403.04132",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/langsmith/evaluate-pairwise": {
+"status": 200,
+"title": "How to run a pairwise evaluation - Docs by LangChain",
+"final": "https://docs.langchain.com/langsmith/evaluate-pairwise",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/general_purpose/": {
+"status": 200,
+"title": "General Purpose Metrics - Ragas",
+"final": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/general_purpose/#example_2",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openai.com/index/healthbench/": {
+"status": 200,
+"title": "Introducing HealthBench | OpenAI",
+"final": "https://openai.com/index/healthbench/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.trulens.org/getting_started/core_concepts/rag_triad/": {
+"status": 200,
+"title": "\u27c1 RAG Triad - \ud83e\udd91 TruLens",
+"final": "https://www.trulens.org/getting_started/core_concepts/rag_triad/#putting-it-together",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://gorilla.cs.berkeley.edu/leaderboard.html": {
+"status": 200,
+"title": "\n        Berkeley Function Calling Leaderboard (BFCL) V4\n    ",
+"final": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2406.12045": {
+"status": 200,
+"title": "[2406.12045] $\u03c4$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+"final": "https://arxiv.org/abs/2406.12045",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/langchain-ai/agentevals": {
+"status": 200,
+"title": "GitHub - langchain-ai/agentevals: Readymade evaluators for agent trajectories \u00b7 GitHub",
+"final": "https://github.com/langchain-ai/agentevals",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents": {
+"status": 200,
+"title": "Demystifying evals for AI agents \\ Anthropic",
+"final": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/langsmith/annotation-queues": {
+"status": 200,
+"title": "Use annotation queues - Docs by LangChain",
+"final": "https://docs.langchain.com/langsmith/annotation-queues",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.argilla.io/latest/": {
+"status": 200,
+"title": "Argilla Docs",
+"final": "https://docs.argilla.io/latest/#what-do-people-build-with-argilla",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2307.09009": {
+"status": 200,
+"title": "[2307.09009] How is ChatGPT's behavior changing over time?",
+"final": "https://arxiv.org/abs/2307.09009",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/about-claude/model-deprecations": {
+"status": 200,
+"title": "Model deprecations - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.evidentlyai.com/llm-guide/llm-observability": {
+"status": 404,
+"title": "Evidently AI 404 - Page Not Found",
+"final": "https://www.evidentlyai.com/llm-guide/llm-observability",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://opentelemetry.io/docs/languages/python/": {
+"status": 200,
+"title": "Python | OpenTelemetry",
+"final": "https://opentelemetry.io/docs/languages/python/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/traceloop/openllmetry": {
+"status": 200,
+"title": "GitHub - traceloop/openllmetry: Open-source observability for your GenAI or LLM application, based on OpenTelemetry \u00b7 GitHub",
+"final": "https://github.com/traceloop/openllmetry",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://pair.withgoogle.com/chapter/feedback-controls/": {
+"status": 200,
+"title": "Feedback + Control",
+"final": "https://pair.withgoogle.com/chapter/feedback-controls/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/langsmith/attach-user-feedback": {
+"status": 200,
+"title": "Log user feedback using the SDK - Docs by LangChain",
+"final": "https://docs.langchain.com/langsmith/attach-user-feedback",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.cs.cornell.edu/people/tj/publications/chapelle_etal_12a.pdf": {
+"status": 200,
+"title": "Large-scale validation and analysis of interleaved search evaluation",
+"final": "https://www.cs.cornell.edu/people/tj/publications/chapelle_etal_12a.pdf",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://netflixtechblog.com/interleaving-in-online-experiments-at-netflix-a04ee392ec55": {
+"status": 200,
+"title": "Innovating Faster on Personalization Algorithms at Netflix Using Interleaving | by Netflix Technology Blog | Netflix TechBlog",
+"final": "https://netflixtechblog.com/interleaving-in-online-experiments-at-netflix-a04ee392ec55",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://en.wikipedia.org/wiki/Interleaving_(data)": {
+"status": 200,
+"title": "Interleaving (data) - Wikipedia",
+"final": "https://en.wikipedia.org/wiki/Interleaving_(data)",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://tor-lattimore.com/downloads/book/book.pdf": {
+"status": 200,
+"title": "Bandit Algorithms",
+"final": "https://tor-lattimore.com/downloads/book/book.pdf",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/1707.02038": {
+"status": 200,
+"title": "[1707.02038] A Tutorial on Thompson Sampling",
+"final": "https://arxiv.org/abs/1707.02038",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://learn.microsoft.com/en-us/azure/machine-learning/how-to-monitor-datasets": {
+"status": 200,
+"title": "Detect data drift on datasets (preview) - Azure Machine Learning | Microsoft Learn",
+"final": "https://learn.microsoft.com/en-us/previous-versions/azure/machine-learning/how-to-monitor-datasets?view=azureml-api-1&tabs=python",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://dl.acm.org/doi/10.1145/2523813": {
+"status": 200,
+"title": "A survey on concept drift adaptation | ACM Computing Surveys",
+"final": "https://dl.acm.org/doi/10.1145/2523813",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cloud.google.com/vertex-ai/docs/model-monitoring/overview": {
+"status": 200,
+"title": "Introduction to Model Monitoring \u00a0|\u00a0 Gemini platform \u00a0|\u00a0 Google Cloud Documentation",
+"final": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://simonwillison.net/series/prompt-injection/": {
+"status": 200,
+"title": "Simon Willison: Prompt injection",
+"final": "https://simonwillison.net/series/prompt-injection/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks": {
+"status": 200,
+"title": "Mitigate jailbreaks and prompt injections - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/": {
+"status": 200,
+"title": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
+"final": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2506.08837": {
+"status": 200,
+"title": "[2506.08837] Design Patterns for Securing LLM Agents against Prompt Injections",
+"final": "https://arxiv.org/abs/2506.08837",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/research/many-shot-jailbreaking": {
+"status": 200,
+"title": "Many-shot jailbreaking \\ Anthropic",
+"final": "https://www.anthropic.com/research/many-shot-jailbreaking",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2307.15043": {
+"status": 200,
+"title": "[2307.15043] Universal and Transferable Adversarial Attacks on Aligned Language Models",
+"final": "https://arxiv.org/abs/2307.15043",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.nvidia.com/nemo/guardrails/latest/index.html": {
+"status": 200,
+"title": "Overview | NVIDIA NeMo Guardrails Library Developer Guide",
+"final": "https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2312.06674": {
+"status": 200,
+"title": "[2312.06674] Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations",
+"final": "https://arxiv.org/abs/2312.06674",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.guardrailsai.com/docs": {
+"status": 404,
+"title": "",
+"final": "https://guardrailsai.com/guardrails/docs",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/moderation": {
+"status": 200,
+"title": "Moderation | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/moderation?api-mode=responses",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/about-claude/use-case-guides/content-moderation": {
+"status": 200,
+"title": "Content moderation - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://microsoft.github.io/presidio/": {
+"status": 200,
+"title": "Home - Presidio",
+"final": "https://presidio.dataprivacystack.org/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/microsoft/presidio": {
+"status": 200,
+"title": "GitHub - data-privacy-stack/presidio: An open-source framework for detecting, redacting, masking, and anonymizing sensitive data (PII) across text, images, and structured data. Supports NLP, pattern matching, and customizable pipelines. \u00b7 GitHub",
+"final": "https://github.com/data-privacy-stack/presidio",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.sentry.io/security-legal-pii/scrubbing/": {
+"status": 200,
+"title": "Data Scrubbing | Sentry Docs",
+"final": "https://docs.sentry.io/security-legal-pii/scrubbing/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/": {
+"status": 200,
+"title": "OWASP LLM07: 2025 System Prompt Leakage",
+"final": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://privacy.anthropic.com/": {
+"status": 200,
+"title": "Home | Anthropic Privacy Center",
+"final": "https://privacy.claude.com/en/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/your-data": {
+"status": 200,
+"title": "Data controls in the OpenAI platform",
+"final": "https://developers.openai.com/api/docs/guides/your-data",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://csrc.nist.gov/glossary/term/least_privilege": {
+"status": 200,
+"title": "least privilege - Glossary | CSRC",
+"final": "https://csrc.nist.gov/glossary/term/least_privilege",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/claude-code/security": {
+"status": 200,
+"title": "Security - Claude Code Docs",
+"final": "https://code.claude.com/docs/en/security",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html": {
+"status": 200,
+"title": "Authorization - OWASP Cheat Sheet Series",
+"final": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.postgresql.org/docs/current/ddl-rowsecurity.html": {
+"status": 200,
+"title": "PostgreSQL: Documentation: 19: 5.10.\u00a0Row Security Policies",
+"final": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/": {
+"status": 200,
+"title": "OWASP LLM08: 2025 Vector and Embedding Weaknesses",
+"final": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://developer.hashicorp.com/vault/docs/what-is-vault": {
+"status": 200,
+"title": "What is Vault? | Vault | HashiCorp Developer",
+"final": "https://developer.hashicorp.com/vault/docs/about-vault/what-is-vault",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning": {
+"status": 200,
+"title": "Secret scanning - GitHub Docs",
+"final": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html": {
+"status": 200,
+"title": "Logging - OWASP Cheat Sheet Series",
+"final": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://csrc.nist.gov/pubs/sp/800/92/final": {
+"status": 200,
+"title": "SP 800-92, Guide to Computer Security Log Management | CSRC",
+"final": "https://csrc.nist.gov/pubs/sp/800/92/final",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cloud.google.com/logging/docs/audit": {
+"status": 200,
+"title": "Cloud Audit Logs overview \u00a0|\u00a0 Cloud Logging \u00a0|\u00a0 Google Cloud Documentation",
+"final": "https://docs.cloud.google.com/logging/docs/audit",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://genai.owasp.org/": {
+"status": 200,
+"title": "Home - OWASP Gen AI Security Project",
+"final": "https://genai.owasp.org/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://atlas.mitre.org/": {
+"status": 200,
+"title": "MITRE ATLAS\u2122",
+"final": "https://atlas.mitre.org/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://owasp.org/www-project-developer-guide/release/foundations/security_principles/": {
+"status": 200,
+"title": "Principles of security - OWASP Developer Guide",
+"final": "https://devguide.owasp.org/en/02-foundations/03-security-principles/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://en.wikipedia.org/wiki/Fail-safe": {
+"status": 200,
+"title": "Fail-safe - Wikipedia",
+"final": "https://en.wikipedia.org/wiki/Fail-safe",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2407.12784": {
+"status": 200,
+"title": "[2407.12784] AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases",
+"final": "https://arxiv.org/abs/2407.12784",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/": {
+"status": 200,
+"title": "\n     Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware) \u00b7  Embrace The Red\n  ",
+"final": "https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html": {
+"status": 200,
+"title": "Input Validation - OWASP Cheat Sheet Series",
+"final": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://platform.openai.com/docs/guides/conversation-state": {
+"status": 200,
+"title": "Conversation state | OpenAI API",
+"final": "https://developers.openai.com/api/docs/guides/conversation-state?api-mode=responses",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html": {
+"status": 200,
+"title": "Rotate AWS Secrets Manager secrets - AWS Secrets Manager",
+"final": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure": {
+"status": 200,
+"title": "API key best practices: keep your keys safe and secure | Claude Help Center",
+"final": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.anthropic.com/engineering/claude-code-sandboxing": {
+"status": 200,
+"title": "Making Claude Code safer with sandboxing \\ Anthropic",
+"final": "https://www.anthropic.com/research/claude-code-sandboxing",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/agents-and-tools/tool-use/code-execution-tool": {
+"status": 200,
+"title": "Code execution tool - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://gvisor.dev/docs/": {
+"status": 200,
+"title": " What is gVisor? - gVisor",
+"final": "https://gvisor.dev/docs/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://arxiv.org/abs/2402.07867": {
+"status": 200,
+"title": "[2402.07867] PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models",
+"final": "https://arxiv.org/abs/2402.07867",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://modelcontextprotocol.io/specification/latest/basic/security_best_practices": {
+"status": 200,
+"title": "Security Best Practices - Model Context Protocol",
+"final": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks": {
+"status": 200,
+"title": "MCP Security Notification: Tool Poisoning Attacks",
+"final": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://genai.owasp.org/llmrisk/llm032025-supply-chain/": {
+"status": 200,
+"title": "LLM03:2025 Supply Chain - OWASP Gen AI Security Project",
+"final": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/red-teaming": {
+"status": 200,
+"title": "Planning red teaming for large language models (LLMs) and their applications - Microsoft Foundry | Microsoft Learn",
+"final": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/red-teaming",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/Azure/PyRIT": {
+"status": 200,
+"title": "GitHub - Azure/PyRIT: The Python Risk Identification Tool for generative AI (PyRIT) is an open source framework built to empower security professionals and engineers to proactively identify risks in generative AI systems. \u00b7 GitHub",
+"final": "https://github.com/Azure/PyRIT",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.docker.com/get-started/": {
+"status": 200,
+"title": "Docker Learn",
+"final": "https://docs.docker.com/learn/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.docker.com/reference/dockerfile/": {
+"status": 200,
+"title": "Dockerfile reference | Docker Docs",
+"final": "https://docs.docker.com/reference/dockerfile/#volume",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.astral.sh/uv/guides/integration/docker/": {
+"status": 200,
+"title": "Using uv in Docker | uv",
+"final": "https://docs.astral.sh/uv/guides/integration/docker/#verifying-image-provenance",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.docker.com/compose/gettingstarted/": {
+"status": 200,
+"title": "Docker Compose Quickstart | Docker Docs",
+"final": "https://docs.docker.com/compose/gettingstarted/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://martinfowler.com/bliki/ContinuousDelivery.html": {
+"status": 200,
+"title": "Continuous Delivery",
+"final": "https://martinfowler.com/bliki/ContinuousDelivery.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.github.com/en/actions": {
+"status": 200,
+"title": "GitHub Actions documentation - GitHub Docs",
+"final": "https://docs.github.com/en/actions",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.github.com/en/actions/get-started/understand-github-actions": {
+"status": 200,
+"title": "Understanding GitHub Actions - GitHub Docs",
+"final": "https://docs.github.com/en/actions/get-started/understand-github-actions",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.github.com/en/actions/tutorials/build-and-test-code/python": {
+"status": 200,
+"title": "Building and testing Python - GitHub Docs",
+"final": "https://docs.github.com/en/actions/tutorials/build-and-test-code/python",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.pydantic.dev/latest/concepts/pydantic_settings/": {
+"status": 200,
+"title": "Settings Management | Pydantic Docs",
+"final": "https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://fastapi.tiangolo.com/advanced/settings/": {
+"status": 200,
+"title": "Settings and Environment Variables - FastAPI",
+"final": "https://fastapi.tiangolo.com/advanced/settings/#recap",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cloud.google.com/run/docs": {
+"status": 200,
+"title": "Cloud Run documentation \u00a0|\u00a0 Google Cloud Documentation",
+"final": "https://docs.cloud.google.com/run/docs",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html": {
+"status": 200,
+"title": "What is Amazon Elastic Container Service? - Amazon Elastic Container Service",
+"final": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://learn.microsoft.com/en-us/azure/container-apps/": {
+"status": 200,
+"title": "Azure Container Apps documentation | Microsoft Learn",
+"final": "https://learn.microsoft.com/en-us/azure/container-apps/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.aws.amazon.com/lambda/latest/dg/welcome.html": {
+"status": 200,
+"title": "What is AWS Lambda? - AWS Lambda",
+"final": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cloud.google.com/functions/docs/concepts/overview": {
+"status": 200,
+"title": "Functions overview \u00a0|\u00a0 Cloud Run functions \u00a0|\u00a0 Google Cloud Documentation",
+"final": "https://docs.cloud.google.com/functions/docs/concepts/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview": {
+"status": 200,
+"title": "Azure Functions Overview | Microsoft Learn",
+"final": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://developer.hashicorp.com/terraform/intro": {
+"status": 200,
+"title": "What is Terraform | Terraform | HashiCorp Developer",
+"final": "https://developer.hashicorp.com/terraform/intro",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://developer.hashicorp.com/terraform/tutorials": {
+"status": 200,
+"title": "Tutorials | Terraform | HashiCorp Developer",
+"final": "https://developer.hashicorp.com/terraform/tutorials",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.pulumi.com/docs/": {
+"status": 200,
+"title": "Documentation | Pulumi Docs",
+"final": "https://www.pulumi.com/docs/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://aws.amazon.com/builders-library/implementing-health-checks/": {
+"status": 200,
+"title": "Implementing health checks | AWS Builder Center",
+"final": "https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html": {
+"status": 200,
+"title": "Health checks for Application Load Balancer target groups - Elastic Load Balancing",
+"final": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://sre.google/workbook/alerting-on-slos/": {
+"status": 200,
+"title": "Google SRE - Prometheus Alerting: Turn SLOs into Alerts",
+"final": "https://sre.google/workbook/alerting-on-slos/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://grafana.com/docs/grafana/latest/": {
+"status": 200,
+"title": "Grafana OSS and Enterprise | Grafana documentation\n",
+"final": "https://grafana.com/docs/grafana/latest/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://langfuse.com/docs/prompt-management/overview": {
+"status": 200,
+"title": "Open Source Prompt Management - Langfuse",
+"final": "https://langfuse.com/docs/prompt-management/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.langchain.com/langsmith/prompt-engineering": {
+"status": 200,
+"title": "Prompt & Context Hub - Docs by LangChain",
+"final": "https://docs.langchain.com/langsmith/prompt-context-hub",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://www.comet.com/docs/opik/prompt_engineering/prompt_management": {
+"status": 200,
+"title": "Prompt Library | Opik Documentation",
+"final": "https://www.comet.com/docs/opik/development/prompt-library/getting-started",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment": {
+"status": 200,
+"title": "Deployments | Kubernetes",
+"final": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/": {
+"status": 200,
+"title": "Ensuring rollback safety during deployments | AWS Builder Center",
+"final": "https://builder.aws.com/content/3F04j2yRAAMBuPSPs50xwXZqg01/ensuring-rollback-safety-during-deployments",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://martinfowler.com/bliki/ParallelChange.html": {
+"status": 200,
+"title": "Parallel Change",
+"final": "https://martinfowler.com/bliki/ParallelChange.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://sre.google/workbook/canarying-releases/": {
+"status": 200,
+"title": "Google SRE - Canary Release: Deployment Safety and Efficiency",
+"final": "https://sre.google/workbook/canarying-releases/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/": {
+"status": 200,
+"title": "Automating safe, hands-off deployments | AWS Builder Center",
+"final": "https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/welcome.html": {
+"status": 200,
+"title": "Blue/Green Deployments on AWS - Blue/Green Deployments on AWS",
+"final": "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/welcome.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cloud.google.com/deploy/docs/deployment-strategies": {
+"status": 200,
+"title": "Use a deployment strategy \u00a0|\u00a0 Cloud Deploy \u00a0|\u00a0 Google Cloud Documentation",
+"final": "https://docs.cloud.google.com/deploy/docs/deployment-strategies",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://kubernetes.io/docs/concepts/overview/": {
+"status": 200,
+"title": "Overview | Kubernetes",
+"final": "https://kubernetes.io/docs/concepts/overview/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/": {
+"status": 200,
+"title": "Schedule GPUs | Kubernetes",
+"final": "https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/": {
+"status": 200,
+"title": "Horizontal Pod Autoscaling | Kubernetes",
+"final": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://keda.sh/docs/latest/concepts/": {
+"status": 200,
+"title": "KEDA Concepts | KEDA",
+"final": "https://keda.sh/docs/2.21/concepts/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cloud.google.com/run/docs/about-instance-autoscaling": {
+"status": 200,
+"title": "About instance autoscaling in Cloud Run services \u00a0|\u00a0 Google Cloud Documentation",
+"final": "https://docs.cloud.google.com/run/docs/about-instance-autoscaling",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cloud.google.com/compute/docs/gpus": {
+"status": 200,
+"title": "GPU machine types \u00a0|\u00a0 Compute Engine \u00a0|\u00a0 Google Cloud Documentation",
+"final": "https://docs.cloud.google.com/compute/docs/gpus",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/docs/inference-endpoints/index": {
+"status": 200,
+"title": "Inference Endpoints \u00b7 Hugging Face",
+"final": "https://huggingface.co/docs/inference-endpoints/index",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.ollama.com/": {
+"status": 200,
+"title": "Ollama documentation - Ollama",
+"final": "https://docs.ollama.com/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/ollama/ollama": {
+"status": 200,
+"title": "GitHub - ollama/ollama: Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models. \u00b7 GitHub",
+"final": "https://github.com/ollama/ollama",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://openfeature.dev/docs/reference/intro": {
+"status": 200,
+"title": "Introduction | OpenFeature",
+"final": "https://openfeature.dev/docs/reference/intro/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.getunleash.io/": {
+"status": 200,
+"title": "Feature flag guides, SDKs, and API reference | Unleash Docs",
+"final": "https://docs.getunleash.io/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.claude.com/en/docs/about-claude/models/overview": {
+"status": 200,
+"title": "Models overview - Claude Platform Docs",
+"final": "https://platform.claude.com/docs/en/models/overview",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://huggingface.co/docs/hub/models-uploading": {
+"status": 200,
+"title": "Uploading models \u00b7 Hugging Face",
+"final": "https://huggingface.co/docs/hub/models-uploading",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://cloud.google.com/vertex-ai/docs/model-registry/introduction": {
+"status": 200,
+"title": "Introduction to Model Registry \u00a0|\u00a0 Gemini platform \u00a0|\u00a0 Google Cloud Documentation",
+"final": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html": {
+"status": 200,
+"title": "Model Registration Deployment with Model Registry - Amazon SageMaker AI",
+"final": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://mlflow.org/docs/latest/genai/": {
+"status": 200,
+"title": "MLflow for Agents and LLMs | MLflow AI Platform",
+"final": "https://mlflow.org/docs/latest/genai/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/mlflow/mlflow": {
+"status": 200,
+"title": "GitHub - mlflow/mlflow: The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data. \u00b7 GitHub",
+"final": "https://github.com/mlflow/mlflow",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://airflow.apache.org/docs/apache-airflow/stable/index.html": {
+"status": 200,
+"title": "What is Airflow\u00ae? \u2014 Airflow 3.4.0 Documentation",
+"final": "https://airflow.apache.org/docs/apache-airflow/stable/index.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html": {
+"status": 200,
+"title": "Airflow 101: Building Your First Workflow \u2014 Airflow 3.4.0 Documentation",
+"final": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://trivy.dev/latest/docs/": {
+"status": 200,
+"title": "Overview - Trivy",
+"final": "https://trivy.dev/docs/latest/guide/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.docker.com/scout/": {
+"status": 200,
+"title": "Docker Scout | Docker Docs",
+"final": "https://docs.docker.com/scout/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/anchore/grype": {
+"status": 200,
+"title": "GitHub - anchore/grype: A vulnerability scanner for container images and filesystems \u00b7 GitHub",
+"final": "https://github.com/anchore/grype",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts": {
+"status": 200,
+"title": "Dependabot alerts - GitHub Docs",
+"final": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://github.com/pypa/pip-audit": {
+"status": 200,
+"title": "GitHub - pypa/pip-audit: Audits Python environments, requirements files and dependency trees for known security vulnerabilities, and can automatically fix them \u00b7 GitHub",
+"final": "https://github.com/pypa/pip-audit",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+},
+"https://google.github.io/osv-scanner/": {
+"status": 200,
+"title": "OSV-Scanner | Use OSV-Scanner to find existing vulnerabilities affecting your project\u2019s dependencies.",
+"final": "https://google.github.io/osv-scanner/",
+"err": null,
+"opstatus": "completed",
+"dedup": false
+}
+}
