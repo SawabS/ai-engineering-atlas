@@ -1,14 +1,34 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { CatPill, FavStack, LevelBadge } from '../components/bits'
 import { Icon } from '../components/Icon'
 import { kvars } from '../data/model'
 import { GraphEngine, graphRef, type GNode } from '../graph/engine'
-import { still } from '../motion/spring'
+import { buzz } from '../motion/haptics'
+import { SPRING, SpringValue, still } from '../motion/spring'
 import { useAtlas } from '../state/atlas'
 import { closePane, getState, openConcept, openHub, setIntroMin, toast, useUI } from '../state/store'
 import s from './GraphView.module.css'
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ')
+
+/** A count that springs to its new value (snappy) instead of jumping. */
+function Count({ value, className }: { value: number; className?: string }) {
+  const el = useRef<HTMLSpanElement>(null)
+  const sp = useRef<SpringValue | null>(null)
+  useLayoutEffect(() => {
+    const e = el.current!
+    const top = Math.max(value, 1)
+    sp.current = new SpringValue(value, (v) => (e.textContent = String(Math.max(0, Math.min(top, Math.round(v))))), SPRING.snappy)
+    return () => sp.current?.stop()
+    // the spring is created once; later values go through `to`
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useEffect(() => sp.current?.to(value), [value])
+  return <span ref={el} className={className} />
+}
+
+/** Long-press (480 ms, as in the design guide) without stealing the tap that follows. */
+const LONG_PRESS = 480
 
 export function GraphView() {
   const svc = useAtlas()
@@ -48,7 +68,12 @@ export function GraphView() {
     if (!canvas) return
     const g = new GraphEngine(canvas, data, {
       isActive: () => getState().view === 'graph',
-      covers: () => ({ intro: !getState().introMin, pane: !!getState().pane }),
+      covers: () => {
+        const p = getState().pane
+        // a search pick on a phone opens the sheet at its 46% detent: frame the node above it
+        const sheet = innerWidth <= 680 && p?.kind === 'concept' && p.peek ? Math.round(innerHeight * 0.46) : 0
+        return { intro: !getState().introMin, pane: !!p, sheet }
+      },
       onConcept: (n) => n.c && openConcept(n.c, 'graph'),
       onHub: (n) => n.k && openHub(n.k),
       onBackground: () => closePane(),
@@ -62,6 +87,7 @@ export function GraphView() {
       onZoom: (z) => {
         if (zRead.current) zRead.current.textContent = Math.round(z * 100) + '%'
       },
+      onReveal: (ci) => reveal.current(ci),
     })
     graphRef.current = g
     setEngine(g)
@@ -103,18 +129,64 @@ export function GraphView() {
   useEffect(() => engine?.setRelationships(showM, showR), [engine, showM, showR])
   useEffect(() => engine?.setLabels(labels), [engine, labels])
 
+  const apply = (next: Set<number>) => {
+    hiddenRef.current = next
+    setHidden(next)
+    graphRef.current?.setHidden(next)
+  }
   const toggleCat = (i: number) => {
     const next = new Set(hidden)
     if (next.has(i)) next.delete(i)
     else next.add(i)
-    setHidden(next)
-    engine?.setHidden(next)
+    apply(next)
   }
+  /** focus a community: only it stays visible and the camera fits it; again restores every community */
   const soloCat = (i: number) => {
-    const next = new Set(data.cats.map((k) => k.i).filter((j) => j !== i))
-    setHidden(next)
-    engine?.setHidden(next)
-    setTimeout(() => engine?.fit(), still() ? 0 : 500)
+    const others = svc.categoryIndexes().filter((j) => j !== i)
+    const solo = hidden.size === others.length && others.every((j) => hidden.has(j))
+    apply(solo ? new Set() : new Set(others))
+    toast(solo ? 'Showing every community' : `Showing ${data.cats[i].name} only`)
+    setTimeout(() => graphRef.current?.fit(), still() ? 0 : 500)
+  }
+  // a search pick in a hidden community shows it again (the engine asks through onReveal)
+  const hiddenRef = useRef(hidden)
+  const reveal = useRef((ci: number) => {
+    const next = new Set(hiddenRef.current)
+    next.delete(ci)
+    apply(next)
+  })
+  const press = useRef<{ i: number; x: number; y: number; timer: number; fired: boolean } | null>(null)
+  const pressStart = (i: number, e: PointerEvent) => {
+    if (e.button) return
+    const p = { i, x: e.clientX, y: e.clientY, fired: false, timer: 0 }
+    p.timer = window.setTimeout(() => {
+      p.fired = true
+      buzz()
+      soloCat(i)
+    }, LONG_PRESS)
+    press.current = p
+  }
+  const pressMove = (e: PointerEvent) => {
+    const p = press.current
+    if (p && !p.fired && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 8) {
+      clearTimeout(p.timer)
+      press.current = null
+    }
+  }
+  const pressEnd = () => {
+    const p = press.current
+    if (p && !p.fired) {
+      clearTimeout(p.timer)
+      press.current = null
+    }
+  }
+  const chipClick = (i: number) => {
+    // the click that ends a long-press does not toggle the chip
+    if (press.current?.fired) {
+      press.current = null
+      return
+    }
+    toggleCat(i)
   }
 
   return (
@@ -187,13 +259,19 @@ export function GraphView() {
               type="button"
               style={kvars(k.i)}
               aria-pressed={!hidden.has(k.i)}
-              title={'Show or hide ' + k.name}
-              onClick={() => toggleCat(k.i)}
+              title={`Show or hide ${k.name}. Long-press to focus it`}
+              onClick={() => chipClick(k.i)}
               onDoubleClick={() => soloCat(k.i)}
+              onPointerDown={(e) => pressStart(k.i, e)}
+              onPointerMove={pressMove}
+              onPointerUp={pressEnd}
+              onPointerCancel={pressEnd}
+              onPointerLeave={pressEnd}
+              onContextMenu={(e) => e.preventDefault()}
             >
               <i />
               {k.name}
-              <span className={cx('num', s.cnt)}>{k.items.length}</span>
+              <Count className={cx('num', s.cnt)} value={hidden.has(k.i) ? 0 : k.items.length} />
             </button>
           ))}
         </div>

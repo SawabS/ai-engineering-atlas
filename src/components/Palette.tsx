@@ -4,6 +4,7 @@ import type { Category, Concept } from '../data/types'
 import { graphRef } from '../graph/engine'
 import { project, rubber, still } from '../motion/spring'
 import { useAtlas } from '../state/atlas'
+import { useReadProgress } from '../state/progress'
 import { scrollToConcept } from '../state/router'
 import { closePalette, getState, openConcept, setState, useUI, type NavTab } from '../state/store'
 import { Maker, Segmented } from './bits'
@@ -17,6 +18,8 @@ interface Item {
   sub: string
   ci: number
   tag?: string
+  /** furthest reading progress of a chapter, 0..1 */
+  read?: number
 }
 
 const phone = () => innerWidth <= 680
@@ -32,9 +35,9 @@ function pick(it: Item) {
   }
   const c = it.c!
   if (view === 'graph') {
-    graphRef.current?.select(c)
-    graphRef.current?.focus(c, true)
-    openConcept(c, 'graph')
+    // search-to-node flight: the camera springs to the node and a pulse ring marks it
+    openConcept(c, 'graph', true)
+    graphRef.current?.flyTo(c)
   } else if (view === 'table') openConcept(c, 'table')
   else if (location.hash === '#' + c.slug) scrollToConcept(c)
   else location.hash = c.slug
@@ -51,6 +54,7 @@ export function Palette() {
   const inp = useRef<HTMLInputElement>(null)
   const res = useRef<HTMLDivElement>(null)
   const grab = useRef<HTMLDivElement>(null)
+  const progress = useReadProgress()
   const [q, setQ] = useState('')
   const [at, setAt] = useState(0)
   const closing = useRef(false)
@@ -67,12 +71,23 @@ export function Palette() {
           curI: active,
         }
       return {
-        items: cats.map((x) => ({ k: x, label: x.name, sub: `${x.items.length} concepts · ${x.nsrc} sources`, ci: x.i, tag: x.num })),
+        items: cats.map((x) => {
+          const read = progress[x.slug]?.p ?? 0
+          const pct = Math.round(read * 100)
+          return {
+            k: x,
+            label: x.name,
+            sub: `${x.items.length} concepts · ${x.nsrc} sources` + (pct > 0 ? ` · ${pct}% read` : ''),
+            ci: x.i,
+            tag: x.num,
+            read,
+          }
+        }),
         curI: chapter!,
       }
     }
     return { items: svc.search(q), curI: -1 }
-  }, [navMode, tab, q, chapter, active, cats, svc])
+  }, [navMode, tab, q, chapter, active, cats, svc, progress])
 
   // reset the highlight whenever the list changes
   useLayoutEffect(() => setAt(curI >= 0 ? curI : 0), [items, curI])
@@ -269,7 +284,7 @@ export function Palette() {
                 onClick={() => choose(it)}
                 onMouseMove={() => i !== at && mark(i, true)}
               >
-                <span className={s.d} />
+                {it.read != null ? <Ring p={it.read} /> : <span className={s.d} />}
                 <span>
                   <b>{it.label}</b>
                   <small>{it.sub}</small>
@@ -292,6 +307,19 @@ export function Palette() {
         <span>Opens in the current view</span>
       </div>
     </dialog>
+  )
+}
+
+/** How far a chapter has been read: an arc in the chapter colour around its dot. */
+function Ring({ p }: { p: number }) {
+  const r = 8
+  const len = 2 * Math.PI * r
+  return (
+    <svg className={s.ring} viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r={r} className={s.ringBg} />
+      {p > 0 && <circle cx="10" cy="10" r={r} className={s.ringFg} strokeDasharray={`${(len * p).toFixed(2)} ${len.toFixed(2)}`} />}
+      <circle cx="10" cy="10" r="3.2" className={s.ringDot} />
+    </svg>
   )
 }
 

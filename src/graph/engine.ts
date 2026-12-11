@@ -37,12 +37,14 @@ export interface GraphHooks {
   /** draw only while the graph view is showing */
   isActive(): boolean
   /** areas covered by floating UI, used to fit and focus */
-  covers(): { intro: boolean; pane: boolean }
+  covers(): { intro: boolean; pane: boolean; /** px of a phone sheet over the bottom */ sheet?: number }
   onConcept(n: GNode): void
   onHub(n: GNode): void
   onBackground(): void
   onHover(n: GNode | null, clientX: number, clientY: number): void
   onZoom(z: number): void
+  /** a hidden community has to be shown again (search picked one of its concepts) */
+  onReveal?(ci: number): void
 }
 
 interface Colors {
@@ -79,6 +81,8 @@ export class GraphEngine {
   private hover: GNode | null = null
   private sel: GNode | null = null
   private allLabels = false
+  /** search-to-node: a ring that pulses out of the picked node */
+  private pulseOf: { n: GNode; t0: number; timer?: number } | null = null
   private showM = true
   private showR = true
   private fitted = false
@@ -298,7 +302,7 @@ export class GraphEngine {
     if (!wide) {
       const sh = H < 520
       T = sh ? 112 : 128
-      B = sh ? 72 : 92
+      B = Math.max(sh ? 72 : 92, (cover.sheet ?? 0) + 12)
     }
     return { L, T, R, B }
   }
@@ -327,6 +331,23 @@ export class GraphEngine {
     if (zoomIn === 'pan') z = Math.min(z, Math.exp(this.cam.tz))
     else if (zoomIn) z = Math.max(z, 0.75)
     this.cam.to(n.x - (s.L - s.R) / 2 / z, n.y - (s.T - s.B) / 2 / z, z)
+  }
+  /**
+   * Search-to-node flight: the camera springs to the node on `gentle` and a pulse ring marks it.
+   * A concept in a hidden community brings that community back first.
+   */
+  flyTo(c: Concept) {
+    const n = this.nodeFor(c)
+    if (!n) return
+    if (this.hidden.has(n.ci)) this.hooks.onReveal?.(n.ci)
+    this.select(n)
+    this.focus(n, true)
+    this.pulseOf = { n, t0: performance.now() }
+    this.dirty()
+  }
+  /** label of the node that is pulsing, for tests */
+  get pulsing() {
+    return this.pulseOf?.n.label ?? null
   }
   zoomBy(f: number) {
     const z = Math.exp(this.cam.tz)
@@ -518,6 +539,27 @@ export class GraphEngine {
         ctx.fillText(String(n.k.items.length), n.x, n.y + (ls.length / 2 + 0.55) * fs * 1.1)
       }
       ctx.globalAlpha = 1
+    }
+    // pulse ring after a search pick: two rings grow out of the node and fade (one still ring under reduced motion)
+    const pu = this.pulseOf
+    if (pu) {
+      const dur = still() ? 1600 : 1400
+      const t = (performance.now() - pu.t0) / dur
+      if (t >= 1 || !this.vis(pu.n)) this.pulseOf = null
+      else {
+        const R = Math.max(pu.n.r, 3.4 / z)
+        for (const off of still() ? [0] : [0, 0.32]) {
+          const u = still() ? 0.35 : (t + off) % 1
+          ctx.beginPath()
+          ctx.arc(pu.n.x, pu.n.y, R + (4 + 30 * u) / z, 0, Math.PI * 2)
+          ctx.lineWidth = 2.4 / z
+          ctx.strokeStyle = rgba(C.k[pu.n.ci], (still() ? 0.9 : 0.85) * (1 - u) * Math.min(1, (1 - t) * 4))
+          ctx.stroke()
+        }
+        // reduced motion draws one still ring and clears it once, instead of a frame loop
+        if (!still()) this.dirty()
+        else pu.timer ??= window.setTimeout(() => this.dirty(), dur * (1 - t) + 16)
+      }
     }
     // concept captions with collision avoidance
     const showAll = this.allLabels || z >= 1

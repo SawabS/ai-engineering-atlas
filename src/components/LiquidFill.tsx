@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useSyncExternalStore, type KeyboardEvent, type RefObject } from 'react'
 import type { Category } from '../data/types'
+import { buzz } from '../motion/haptics'
 import { Liquid } from '../motion/liquid'
 import { project, SPRING, SpringValue } from '../motion/spring'
 import { getState, type View } from '../state/store'
@@ -20,9 +21,6 @@ const useReducedMotion = () =>
 /** How far the document can scroll; read on resize, never per frame. */
 const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - innerHeight)
 const scrollToP = (p: number, H: number) => window.scrollTo({ top: Math.round(clamp01(p) * H), behavior: 'instant' })
-const buzz = () => {
-  if (typeof navigator !== 'undefined' && 'vibrate' in navigator) navigator.vibrate(5)
-}
 
 /**
  * The capsule's liquid scroll-progress fill and its scrubber.

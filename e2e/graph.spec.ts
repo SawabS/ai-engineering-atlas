@@ -1,4 +1,5 @@
-import { camZoom, expect, isCompact, nodePos, paneOpen, pinned, test } from './fixtures'
+import type { Page } from '@playwright/test'
+import { camZoom, expect, isCompact, isPhone, nodePos, paneOpen, pinned, test } from './fixtures'
 
 test.describe('graph', () => {
   test('a node opens the inspector and Esc closes it', async ({ open, page, hasTouch }) => {
@@ -74,5 +75,62 @@ test.describe('graph', () => {
       })
       expect(z1).toBeCloseTo(z0 * 1.35, 3)
     })
+  })
+})
+
+test.describe('graph chips and search flight', () => {
+  const count = (page: Page, i: number) => page.locator('#legendChips .pill').nth(i).locator('.num')
+
+  test('chip counts spring to zero when filtered out and back', async ({ open, page, hasTouch }) => {
+    await open('graph')
+    const chip = page.locator('#legendChips .pill').nth(1)
+    const n = (await count(page, 1).textContent())!
+    expect(Number(n)).toBeGreaterThan(0)
+    await (hasTouch ? chip.tap() : chip.click())
+    await expect(count(page, 1)).toHaveText('0')
+    await (hasTouch ? chip.tap() : chip.click())
+    await expect(count(page, 1)).toHaveText(n)
+  })
+
+  test('long-press a chip focuses its community; again shows all', async ({ open, page }) => {
+    await open('graph')
+    const chips = page.locator('#legendChips .pill')
+    const longPress = async () => {
+      const b = (await chips.nth(1).boundingBox())!
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2)
+      await page.mouse.down()
+      await page.waitForTimeout(650)
+      await page.mouse.up()
+    }
+    await longPress()
+    // the click that ends the press does not toggle the chip off
+    await expect(chips.nth(1)).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#legendChips .pill[aria-pressed=true]')).toHaveCount(1)
+    await expect(count(page, 0)).toHaveText('0')
+    await longPress()
+    await expect(page.locator('#legendChips .pill[aria-pressed=false]')).toHaveCount(0)
+  })
+
+  test('a search pick flies to the node, shows its community and pulses', async ({ open, page, hasTouch }) => {
+    await open('graph')
+    // hide RAG first: picking BM25 must bring it back
+    const rag = page.locator('#legendChips .pill').nth(2)
+    await (hasTouch ? rag.tap() : rag.click())
+    await expect(rag).toHaveAttribute('aria-pressed', 'false')
+    await (hasTouch ? page.locator('#openSearch').tap() : page.locator('#openSearch').click())
+    await page.locator('#palq').fill('bm25')
+    await page.locator('#palq').press('Enter')
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __atlas: { Graph: { pulsing: string | null } } }).__atlas.Graph.pulsing)).toBe('BM25 Keyword Search')
+    await expect(rag).toHaveAttribute('aria-pressed', 'true')
+    // the camera settles with the node in view, above the phone sheet
+    const { width, height } = page.viewportSize()!
+    const sheetTop = isPhone(width) ? height * 0.54 : height
+    await expect
+      .poll(async () => {
+        const [x, y] = await nodePos(page, 'BM25 Keyword Search')
+        return x > 0 && x < width && y > 60 && y < sheetTop
+      })
+      .toBe(true)
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __atlas: { Graph: { pulsing: string | null } } }).__atlas.Graph.pulsing), { timeout: 4000 }).toBe(null)
   })
 })

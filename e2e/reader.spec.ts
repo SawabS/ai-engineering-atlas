@@ -135,9 +135,10 @@ test.describe('liquid capsule', () => {
     await expect.poll(() => pageY(page)).toBeGreaterThan(300)
     await expect(page.locator('#ctxS')).not.toHaveText('Chapter overview')
     await expect(page.locator('#pal')).not.toHaveAttribute('open', '')
-    // the slider and the label agree
-    const label = await page.locator('#ctxS').textContent()
-    await expect(page.locator('#scrub')).toHaveAttribute('aria-valuetext', label!)
+    // the slider and the label agree (poll: the release may still be gliding)
+    await expect
+      .poll(async () => (await page.locator('#scrub').getAttribute('aria-valuetext')) === (await page.locator('#ctxS').textContent()))
+      .toBe(true)
     expect(Number(await page.locator('#scrub').getAttribute('aria-valuenow'))).toBeGreaterThan(0)
   })
 
@@ -213,5 +214,70 @@ test.describe('liquid capsule', () => {
       expect(Math.abs(lvl - want)).toBeLessThan(0.002)
       expect(await page.locator('#fillwrap').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0)
     })
+  })
+})
+
+test.describe('reading time, position and progress', () => {
+  test('every section shows its reading time', async ({ open, page }) => {
+    await open('read-evals')
+    const secs = page.locator('section[data-concept]')
+    const n = await secs.count()
+    expect(n).toBeGreaterThan(10)
+    await expect(secs.filter({ hasText: /\d+ (sec|min) read/ })).toHaveCount(n)
+  })
+
+  test('a chapter reopens where the reader left it', async ({ open, page }) => {
+    await open('read-evals')
+    await page.evaluate(() => {
+      document.getElementById('c-llm-as-a-judge')!.scrollIntoView()
+      scrollBy(0, 40)
+    })
+    await expect(page.locator('#ctxS')).toHaveText('LLM as a Judge')
+    const y = await page.evaluate(() => scrollY)
+    await expect
+      .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('atlas-read') || '{}').evals?.s))
+      .toBe('c-llm-as-a-judge')
+    await page.evaluate(() => (location.hash = 'read-rag'))
+    await expect(page.locator('#ctxK')).toHaveText('03 · RAG')
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+    await page.evaluate(() => (location.hash = 'read-evals'))
+    await expect(page.locator('#ctxS')).toHaveText('LLM as a Judge')
+    expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThan(4)
+    await expect(page.getByText('Resumed at LLM as a Judge').first()).toBeVisible()
+    // a concept link still lands on its concept
+    await page.evaluate(() => (location.hash = 'c-rubric-scoring'))
+    await expect(page.locator('#ctxS')).toHaveText('Rubric Scoring')
+  })
+
+  test('blocked storage does not break reading', async ({ open, page }) => {
+    await page.addInitScript(() => {
+      const no = () => {
+        throw new DOMException('blocked', 'SecurityError')
+      }
+      Storage.prototype.getItem = no
+      Storage.prototype.setItem = no
+    })
+    await open('read-evals')
+    await page.evaluate(() => document.getElementById('c-llm-as-a-judge')!.scrollIntoView())
+    await expect(page.locator('#ctxS')).toHaveText('LLM as a Judge')
+    await page.waitForTimeout(400)
+    await page.evaluate(() => (location.hash = 'read-rag'))
+    await expect(page.locator('#ctxK')).toHaveText('03 · RAG')
+  })
+
+  test('the navigator shows reading progress on each chapter', async ({ open, page, hasTouch }) => {
+    await open('read-evals')
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+    await expect
+      .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('atlas-read') || '{}').evals?.p))
+      .toBe(1)
+    await (hasTouch ? page.locator('#openSearch').tap() : page.locator('#openSearch').click())
+    await expect(page.locator('#pal')).toHaveAttribute('open', '')
+    const tab = page.locator('#paltabs .swb[data-v=chap]')
+    await (hasTouch ? tab.tap() : tab.click())
+    const evals = page.locator('#palres [role=option]').filter({ hasText: 'Evals' })
+    await expect(evals).toContainText('100% read')
+    await expect(evals.locator('svg circle')).toHaveCount(3)
+    await expect(page.locator('#palres [role=option]').filter({ hasText: 'Python' })).not.toContainText('% read')
   })
 })

@@ -1,4 +1,4 @@
-import { host } from '../data/model'
+import { chapterMinutes, host, sectionSeconds } from '../data/model'
 import type { Atlas, Category, Concept } from '../data/types'
 
 /**
@@ -22,6 +22,12 @@ export interface AtlasService {
   getCategory(slug: string): Category | undefined
   related(c: Concept): Concept[]
   search(query: string, limit?: number): SearchHit[]
+  /** estimated reading time of a chapter at 220 words per minute, in minutes (at least 4) */
+  minutes(k: Category): number
+  /** estimated reading time of a concept section at 220 words per minute, in seconds (rounded to 5) */
+  seconds(c: Concept): number
+  /** every community index, in chapter order */
+  categoryIndexes(): number[]
 }
 
 /** Ranking from v1's navigator: exact > prefix > word prefix > substring > summary > source. */
@@ -52,6 +58,9 @@ export function createAtlasService(data: Atlas): AtlasService {
     getConcept: (id) => data.bySlug.get(id) ?? data.bySlug.get('c-' + id) ?? data.byName.get(id),
     getCategory: (slug) => data.cats.find((k) => k.slug === slug),
     related: (c) => c.rel,
+    minutes: (k) => chapterMinutes(k),
+    seconds: (c) => sectionSeconds(c),
+    categoryIndexes: () => data.cats.map((k) => k.i),
     search(query, limit = 40) {
       const q = query.trim().toLowerCase()
       return pool

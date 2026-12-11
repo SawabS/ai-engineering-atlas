@@ -8,7 +8,7 @@ import { closePane, getState, openConcept, setState, type View } from './store'
  *   #graph  #table  #read-<chapter>  #c-<concept>
  * GitHub Pages has no SPA fallback, so clean paths are not used.
  */
-export type ScrollRequest = { to: 'top' } | { to: 'concept'; slug: string }
+export type ScrollRequest = { to: 'top' } | { to: 'concept'; slug: string } | { to: 'resume'; chapter: string }
 
 let scrollNonce = 0
 function requestScroll(r: ScrollRequest) {
@@ -30,9 +30,11 @@ export function applyRoute() {
   }
   if (h.startsWith('read-')) {
     const k = data.cats.find((k) => 'read-' + k.slug === h)
-    openChapter(k ? k.i : 0)
+    const ch = k ?? data.cats[0]
+    openChapter(ch.i)
     setState({ view: 'read' })
-    requestScroll({ to: 'top' })
+    // a chapter opened without a concept hash picks up where the reader left it
+    requestScroll({ to: 'resume', chapter: ch.slug })
     return
   }
   if (h.startsWith('c-')) {

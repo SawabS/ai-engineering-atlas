@@ -22,6 +22,7 @@ export function Inspector() {
   // keep the last content while the phone sheet slides away
   const [shown, setShown] = useState<PaneState>(null)
   const [on, setOn] = useState(false)
+  const wasOpen = useRef(false)
 
   useEffect(() => {
     const el = box.current
@@ -48,14 +49,19 @@ export function Inspector() {
       setShown(pane)
       setOn(true)
       root.dataset.pane = ''
-      if (phone() && sh && sh.at === 0) {
-        sh.h.set(0)
-        sh.go(1)
+      if (phone() && sh) {
+        const peek = pane.kind === 'concept' && !!pane.peek
+        if (!wasOpen.current) {
+          sh.h.set(0)
+          sh.go(peek ? 0 : 1)
+        } else if (peek) sh.go(0)
       }
+      wasOpen.current = true
       if (box.current) box.current.scrollTop = 0
       return
     }
     delete root.dataset.pane
+    wasOpen.current = false
     if (phone() && sh) {
       sh.h.to(0)
       sh.at = 0

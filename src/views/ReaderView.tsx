@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { CatPill, LevelBadge, Maker, Rich, SourceList } from '../components/bits'
 import { Icon } from '../components/Icon'
-import { chapterMinutes, kvars } from '../data/model'
+import { kvars } from '../data/model'
 import type { Category, Concept } from '../data/types'
 import { useAtlas } from '../state/atlas'
+import { writePos, type ReadPos } from '../state/progress'
 import { showInGraph } from '../state/router'
 import { getState, openPalette, setState, toast, useUI } from '../state/store'
 import s from './ReaderView.module.css'
@@ -25,24 +26,51 @@ export function ReaderView() {
   const art = useRef<HTMLElement>(null)
   const k = chapter != null ? data.cats[chapter] : null
 
-  // the section being read: the last one whose top has passed 32% of the viewport (or the last, at the end)
+  // the section being read: the last one whose top has passed 32% of the viewport (or the last, at the end).
+  // While reading, the position is saved per chapter (debounced; flushed when the chapter or view changes).
   useEffect(() => {
-    if (view !== 'read') return
-    const onScroll = () => {
+    if (view !== 'read' || chapter == null) return
+    const slug = data.cats[chapter].slug
+    let pending: ReadPos | null = null
+    let timer = 0
+    const flush = () => {
+      clearTimeout(timer)
+      timer = 0
+      if (pending) writePos(slug, pending)
+      pending = null
+    }
+    const measure = (save: boolean) => {
       const secs = art.current?.querySelectorAll<HTMLElement>('section[data-concept]') ?? []
       let best = -1
+      let bestTop = 0
       secs.forEach((el, n) => {
-        if (el.getBoundingClientRect().top < innerHeight * 0.32) best = n
+        const top = el.getBoundingClientRect().top
+        if (top < innerHeight * 0.32) {
+          best = n
+          bestTop = top
+        }
       })
       // at the very end the last section is the one being read, even if its top cannot reach the line
       const end = document.documentElement.scrollHeight - innerHeight
-      if (secs.length && end > 0 && scrollY >= end - 2) best = secs.length - 1
+      if (secs.length && end > 0 && scrollY >= end - 2) {
+        best = secs.length - 1
+        bestTop = secs[best].getBoundingClientRect().top
+      }
       if (best !== getState().active) setState({ active: best })
+      if (!save) return
+      pending = best >= 0 ? { s: secs[best].id, o: Math.round(-bestTop), p: end > 0 ? scrollY / end : 0 } : { o: Math.round(scrollY), p: end > 0 ? scrollY / end : 0 }
+      if (!timer) timer = window.setTimeout(flush, 300)
     }
+    const onScroll = () => measure(true)
     addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-    return () => removeEventListener('scroll', onScroll)
-  }, [view, chapter])
+    addEventListener('pagehide', flush)
+    measure(false)
+    return () => {
+      removeEventListener('scroll', onScroll)
+      removeEventListener('pagehide', flush)
+      flush()
+    }
+  }, [view, chapter, data])
 
   return (
     <section id="v-read" className={s.view} aria-label="Reader" hidden={view !== 'read'}>
@@ -98,6 +126,7 @@ export function ReaderView() {
 }
 
 function Chapter({ k, cats }: { k: Category; cats: Category[] }) {
+  const svc = useAtlas()
   const pv = cats[(k.i + cats.length - 1) % cats.length]
   const nx = cats[(k.i + 1) % cats.length]
   const hero = useRef<HTMLElement>(null)
@@ -123,7 +152,7 @@ function Chapter({ k, cats }: { k: Category; cats: Category[] }) {
           <CatPill cat={k} />
           <span className="badge num">{k.items.length} concepts</span>
           <span className="badge num">{k.nsrc} sources</span>
-          <span className="badge num">About {chapterMinutes(k)} min read</span>
+          <span className="badge num">About {svc.minutes(k)} min read</span>
         </div>
         <nav className={s.minimap} aria-label="Concepts in this chapter">
           {k.items.map((c) => (
@@ -158,12 +187,16 @@ function Chapter({ k, cats }: { k: Category; cats: Category[] }) {
   )
 }
 
+const readTime = (sec: number) => (sec < 60 ? `${sec} sec read` : `${Math.round(sec / 60)} min read`)
+
 function ConceptSection({ c, cats }: { c: Concept; cats: Category[] }) {
+  const svc = useAtlas()
   return (
     <section className={s.concept} id={c.slug} data-concept aria-labelledby={c.slug + '-h'}>
       <div className={s.top}>
         <span className="eyebrow num">{c.code}</span>
         <LevelBadge level={c.level} />
+        <span className={`note num ${s.mins}`}>{readTime(svc.seconds(c))}</span>
       </div>
       <h2 id={c.slug + '-h'}>
         <a href={'#' + c.slug}>

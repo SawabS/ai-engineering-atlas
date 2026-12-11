@@ -6,8 +6,9 @@ import { TopBar } from './components/TopBar'
 import { startLight } from './motion/light'
 import { still } from './motion/spring'
 import { useAtlas } from './state/atlas'
+import { readPos } from './state/progress'
 import { applyRoute, go } from './state/router'
-import { closePane, getState, openPalette, setState, useUI } from './state/store'
+import { closePane, getState, openPalette, setState, toast, useUI } from './state/store'
 import { GraphView } from './views/GraphView'
 import { ReaderView } from './views/ReaderView'
 import { TableView } from './views/TableView'
@@ -36,6 +37,17 @@ export function App() {
     if (!scroll) return
     if (scroll.to === 'top') {
       scrollTo(0, 0)
+      return
+    }
+    if (scroll.to === 'resume') {
+      // read the saved position before any scroll event of the new chapter can overwrite it
+      const pos = readPos(scroll.chapter)
+      const el = pos?.s ? document.getElementById(pos.s) : null
+      if (el && pos) {
+        scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY + pos.o))
+        const c = data.bySlug.get(pos.s!)
+        if (c) toast(`Resumed at ${c.name}`)
+      } else scrollTo(0, pos && !pos.s ? pos.o : 0)
       return
     }
     const id = scroll.slug

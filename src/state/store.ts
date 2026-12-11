@@ -6,7 +6,8 @@ export type Theme = 'dark' | 'light'
 export type NavTab = 'page' | 'chap'
 
 export type PaneState =
-  | { kind: 'concept'; c: Concept; from: View }
+  /** peek: opened from search over the graph; the phone sheet stops at its lower detent so the flight shows */
+  | { kind: 'concept'; c: Concept; from: View; peek?: boolean }
   | { kind: 'hub'; k: Category }
   | null
 
@@ -23,8 +24,8 @@ export interface UIState {
   theme: Theme
   introMin: boolean
   toasts: { id: number; text: string }[]
-  /** scroll the document after the next render (route changes) */
-  scroll: ({ to: 'top' } | { to: 'concept'; slug: string }) & { n: number } | null
+  /** scroll the document after the next render (route changes); `resume` restores the chapter's last position */
+  scroll: ({ to: 'top' } | { to: 'concept'; slug: string } | { to: 'resume'; chapter: string }) & { n: number } | null
 }
 
 const readTheme = (): Theme => {
@@ -85,9 +86,9 @@ export function toast(text: string, ms = 3200) {
   setTimeout(() => setState((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), ms)
 }
 
-export function openConcept(c: Concept, from?: View) {
+export function openConcept(c: Concept, from?: View, peek = false) {
   setState((s) => ({
-    pane: { kind: 'concept', c, from: from ?? (s.pane?.kind === 'concept' ? s.pane.from : s.view) },
+    pane: { kind: 'concept', c, from: from ?? (s.pane?.kind === 'concept' ? s.pane.from : s.view), ...(peek && { peek }) },
   }))
 }
 export function openHub(k: Category) {

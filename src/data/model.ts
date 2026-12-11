@@ -61,10 +61,19 @@ export function buildAtlas(rawCats: RawCategory[], rawConcepts: RawConcept[]): A
   return { cats, concepts, byName, bySlug, relPairs, sourceCount: urls.size }
 }
 
+const words = (c: Concept) => (c.summary + ' ' + c.body).split(/\s+/).length
+
 /** Reading time for a chapter, as in v1 (220 words per minute, at least 4). */
 export function chapterMinutes(k: Category) {
-  const words = k.items.reduce((a, c) => a + (c.summary + ' ' + c.body).split(/\s+/).length, 0)
-  return Math.max(4, Math.round(words / 220))
+  return Math.max(4, Math.round(k.items.reduce((a, c) => a + words(c), 0) / 220))
+}
+
+/**
+ * Reading time of one concept section at 220 words per minute, in seconds rounded to 5.
+ * Sections are short (34 to 81 words), so minutes would read "1 min" on every one of them.
+ */
+export function sectionSeconds(c: Concept) {
+  return Math.max(5, Math.round(((words(c) / 220) * 60) / 5) * 5)
 }
 
 /** CSS custom properties that colour a component by category. */
