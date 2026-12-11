@@ -195,7 +195,7 @@ test.describe('liquid capsule', () => {
     await expect(slider).toBeFocused()
   })
 
-  test('the surface moves with the scroll and settles back to its meniscus', async ({ open, page }) => {
+  test('the surface ripples in many places while scrolling and settles back to its meniscus', async ({ open, page }) => {
     await open('read-agents')
     const body = page.locator('#fillwrap [data-lq=body]')
     // the surface: x of every point down the edge, from the path's segment ends
@@ -236,6 +236,21 @@ test.describe('liquid capsule', () => {
     )
     const bend = Math.max(...ds.map((d) => Math.max(...xs(d).map((x, i) => Math.abs(x - restX[i])))))
     expect(bend).toBeGreaterThan(1.5)
+    // it bends in many places at once: count the turning points down the edge (the rest bow has 1)
+    const turns = (x: number[]) => {
+      let n = 0
+      let s0 = 0
+      for (let i = 1; i < x.length; i++) {
+        const dx = x[i] - x[i - 1]
+        if (Math.abs(dx) < 0.05) continue
+        const s1 = Math.sign(dx)
+        if (s0 && s1 !== s0) n++
+        s0 = s1
+      }
+      return n
+    }
+    expect(turns(restX)).toBe(1)
+    expect(Math.max(...ds.map((d) => turns(xs(d))))).toBeGreaterThanOrEqual(4)
     // once the page stops, the surface sloshes back to exactly its rest shape and the loop ends
     await expect.poll(() => body.getAttribute('d'), { timeout: 4000 }).toBe(rest)
     const moved = await page.evaluate(
