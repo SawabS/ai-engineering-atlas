@@ -40,8 +40,15 @@ More v2 screens are in `docs/screenshots/v2/`. The graph layout differs between 
 3. **Graph renderer evaluation** (d3-force in a Web Worker plus Sigma.js or NVL) is not done. Notes so far: d3-force (ISC) and Sigma.js (MIT) are permissive. NVL (`@neo4j-nvl/base`) ships under its own `LICENSE.txt` rather than an open-source licence and collects usage telemetry unless `disableTelemetry` is set, so it needs a licence review before adoption. 60 fps on a mid-range phone has not been measured.
 4. **Phone chapter drawer and "On this page" sheet** (`.side.open`, `.rtools`, `.sheetlist`) were not ported. They were already hidden in v1 by `display:none!important`, and the navigator replaced them.
 5. **Deploy**: `.github/workflows/pages.yml` builds on every push. Its deploy job waits for the repository variable `PAGES_ENABLED=true`, because Pages on a free plan needs a public repository and visibility is Sawab's decision.
-6. **Verification gap**: Vite, `@types/react`, `@playwright/test` and `@axe-core/playwright` were not installable while building. The app was bundled and tested with esbuild and Python Playwright (the same source, CSS Modules and JSON chunks), and the TypeScript outside React was type-checked. The first real `vite build`, `tsc` and Playwright Test plus axe run happens in `.github/workflows/ci.yml`.
+6. **Local verification used stand-ins.** Vite, `@types/react`, `@playwright/test` and `@axe-core/playwright` could not be installed where this was built, so it was bundled and checked locally with esbuild and Python Playwright. The real toolchain runs in `.github/workflows/ci.yml`, and that run is green: `tsc`, `vite build`, the data pipeline check, and 107 Playwright tests with axe.
+
+## Accessibility fixes found by axe
+
+These issues were inherited from v1:
+
+- WCAG 2.5.3 (label in name): the reader's search capsule and the brand link had `aria-label`s that did not contain their visible text. Their names now come from the visible text. The capsule adds a visually hidden "Search and jump. Reading" before the chapter and section. On narrow phones the brand text is visually hidden rather than removed, so the link keeps a name.
+- WCAG 1.4.3 (contrast): the counts on the graph's community chips were shown at 70% opacity. They now use the full text tone.
 
 ## Tests
 
-`e2e/*.spec.ts` (Playwright Test) runs at 320, 390, 820 and 1440 px, in dark and light themes and with reduced motion, and fails on any console error. It covers views, routing, the graph, table, reader, navigator, chrome, touch-target sizes and axe-core (WCAG 2.2 AA tags). The Python checks in `tests/` still run against `legacy/index.html`.
+`e2e/*.spec.ts` (Playwright Test) runs at 320, 390, 820 and 1440 px, in dark and light themes and with reduced motion, and fails on any console error. It covers views, routing, the graph, table, reader, navigator, chrome, touch-target sizes and axe-core (WCAG 2.2 AA tags). The Python checks in `tests/` still run against `legacy/index.html`. Tests that only apply to some widths (hover, mouse drag, the phone sheet, the tab bar) are skipped elsewhere, which accounts for the 21 skips.
