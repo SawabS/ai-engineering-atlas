@@ -63,6 +63,8 @@ test.describe('reader and navigator', () => {
 
     await page.locator('#openSearch').tap()
     await expect(page.locator('#pal')).toHaveAttribute('open', '')
+    // measure the handle only after the sheet has finished sliding in
+    await page.locator('#pal').evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)))
     const box = (await page.locator('#palgrab').boundingBox())!
     const gx = box.x + box.width / 2
     const gy = box.y + box.height / 2
@@ -83,8 +85,27 @@ test.describe('reader and navigator', () => {
       await page.waitForTimeout(120)
     }
     await expect(dock).toHaveAttribute('data-min', 'true')
+    // the minimise is a spring on --m that settles exactly at 1
+    const m = () => dock.evaluate((el) => Number(getComputedStyle(el).getPropertyValue('--m')))
+    await expect.poll(m).toBe(1)
     await dock.locator('.btn[aria-pressed=true]').tap()
+    await expect.poll(m).toBe(0)
     await expect(dock).not.toHaveAttribute('data-min', 'true')
     await expect(page).toHaveURL(/#read-evals$/)
+  })
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' })
+    test('the tab bar jumps between states with no animation frames', async ({ open, page }) => {
+      test.skip(!isCompact(page.viewportSize()!.width), 'tab bar is for compact widths')
+      await open('read-evals')
+      const dock = page.locator('nav[aria-label=Views]')
+      for (const y of [400, 1400, 2600, 3800]) {
+        await page.evaluate((v) => scrollTo(0, v), y)
+        await page.waitForTimeout(120)
+      }
+      await expect(dock).toHaveAttribute('data-min', 'true')
+      expect(await dock.evaluate((el) => getComputedStyle(el).getPropertyValue('--m'))).toBe('1.0000')
+    })
   })
 })
