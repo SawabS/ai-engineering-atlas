@@ -2,9 +2,9 @@
 
 244 AI engineering concepts in nine communities (Python, LLMs, RAG, System Design, Agents, Backend, Evals, Security, Deployment), presented three ways:
 
-- **Graph**: a Neo4j-style force graph. Category hubs, `PART_OF` and `RELATED_TO` relationships, a hover card, an inspector panel, drag-to-pin, pinch and wheel zoom, and camera fling.
+- **Graph**: a Neo4j-style force graph. Category hubs, `PART_OF` and `RELATED_TO` relationships, a hover card, an inspector panel, drag-to-pin, pinch and wheel zoom, camera fling, community chips that filter (long-press one to focus it), and search that flies the camera to a node.
 - **Table**: every concept, sortable and filterable by category, level and text.
-- **Read**: a Medium/Notion-style chapter per category, with a table-of-contents rail, a scroll-progress search capsule and a navigator sheet on phones.
+- **Read**: a Medium/Notion-style chapter per category, with a table-of-contents rail, a liquid scroll-progress capsule you can drag to scrub the chapter, reading time per section, a remembered position per chapter and a navigator sheet on phones.
 
 Every concept has a summary, an explanation, cross-links and 3 to 4 official sources (854 in total), each with the site's favicon. Sources were found with a dedicated Firecrawl web search per concept, and every link was fetched to confirm it resolves (December 2026).
 
@@ -31,9 +31,9 @@ src/
   main.tsx, App.tsx        bootstrap, routing, keys, document state
   data/                    schema (types.ts), derived model (model.ts), static JSON loading (load.ts)
   services/atlas.ts        data access for views and future AI features: getConcept, search, related
-  state/                   UI store, hash router, atlas context
+  state/                   UI store, hash router, atlas context, reading positions (progress.ts)
   graph/engine.ts          canvas force graph: physics, camera, drawing, gestures (typed port of v1)
-  motion/                  Glass & Spring springs (on Motion's spring generator), camera, bottom sheet, rim light, theme reveal
+  motion/                  Glass & Spring springs (on Motion's spring generator), camera, bottom sheet, liquid capsule, haptics, rim light, theme reveal
   components/              top bar, More menu, inspector, navigator, about, dock, shared bits
   views/                   GraphView, TableView, ReaderView (+ CSS Modules)
   styles/                  tokens.css and components.css, ported verbatim from v1

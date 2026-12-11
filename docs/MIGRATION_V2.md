@@ -39,7 +39,7 @@ More v2 screens are in `docs/screenshots/v2/`. The graph layout differs between 
 2. **Lockfile: resolved.** `package-lock.json` is committed, and `ci.yml` and `pages.yml` install with `npm ci`.
 3. **Graph renderer evaluation: done, canvas engine kept.** `d3-force` in a Web Worker with Sigma.js (WebGL) was prototyped on the `renderer-eval` branch and measured against the canvas engine at 390 px with the CPU throttled 4x, during drag, pinch and fling. Both held 60 fps with no dropped frames. Sigma would add about 44 KB gzipped and lacks label collision, dashed `RELATED_TO` edges, in-node hub labels and spring cameras without custom code. NVL was not prototyped: its licence and telemetry need Sawab's approval. Method, numbers and the parity checklist are in [`GRAPH_RENDERER_EVAL.md`](GRAPH_RENDERER_EVAL.md).
 4. **Phone chapter drawer and "On this page" sheet** (`.side.open`, `.rtools`, `.sheetlist`) were not ported. They were already hidden in v1 by `display:none!important`, and the navigator replaced them.
-5. **Deploy**: `.github/workflows/pages.yml` builds on every push. Its deploy job waits for the repository variable `PAGES_ENABLED=true`, because Pages on a free plan needs a public repository and visibility is Sawab's decision.
+5. **Deploy**: `.github/workflows/pages.yml` builds on every push. Its deploy job waits for the repository variable `PAGES_ENABLED=true`, because Pages on a free plan needs a public repository and visibility is Sawab's decision. The build is ready for it: `npm run build && npm run preview` serves the app at `http://127.0.0.1:4173/ai-engineering-atlas/`. Every asset and data chunk loads under that base, and `#graph`, `#table`, `#read-<chapter>` and `#c-<concept>` deep links survive a hard reload. Hash routes need no `public/404.html`. The bare `/ai-engineering-atlas` without a trailing slash is a 404 in `vite preview` only; GitHub Pages redirects it to the slash form.
 6. **Local verification used stand-ins.** Vite, `@types/react`, `@playwright/test` and `@axe-core/playwright` could not be installed where this was built, so it was bundled and checked locally with esbuild and Python Playwright. The real toolchain runs in `.github/workflows/ci.yml`, and that run is green: `tsc`, `vite build`, the data pipeline check, and 107 Playwright tests with axe.
 
 ## Accessibility fixes found by axe
@@ -52,3 +52,62 @@ These issues were inherited from v1:
 ## Tests
 
 `e2e/*.spec.ts` (Playwright Test) runs at 320, 390, 820 and 1440 px, in dark and light themes and with reduced motion, and fails on any console error. It covers views, routing, the graph, table, reader, navigator, chrome, touch-target sizes and axe-core (WCAG 2.2 AA tags). The Python checks in `tests/` still run against `legacy/index.html`. Tests that only apply to some widths (hover, mouse drag, the phone sheet, the tab bar) are skipped elsewhere, which accounts for the 21 skips.
+
+## v2.1: renderer evaluation, liquid capsule and polish (Tasks 1 to 3)
+
+Pushed to `main` in small commits, each with green CI.
+
+### Graph renderer (Task 1)
+
+The canvas engine stays. `d3-force` in a Web Worker with Sigma.js (WebGL) was prototyped on the throwaway `renderer-eval` branch and measured at 390 px with the CPU throttled 4x. Both renderers held 60 fps during drag, pinch and fling. Sigma would add about 44 KB gzipped and needs custom code for label collision, dashed edges, in-node hub labels and spring cameras. Details: [`GRAPH_RENDERER_EVAL.md`](GRAPH_RENDERER_EVAL.md).
+
+### Liquid scroll-progress capsule (Task 2)
+
+`src/motion/liquid.ts` and `src/components/LiquidFill.tsx` replace the flat fill (`useScrollFill`, `.fill`, `.edge`).
+
+- **Look**: an SVG liquid clipped to the capsule's rounded rectangle. A meniscus bow with a bright rim and a specular glint, depth tints from `--k{n}` at 20% (top) to 46% (bottom), and a 24% band behind the meniscus. The table view keeps its neutral tint, and the graph shows no fill (progress 0).
+- **Physics**: one rAF loop on `springStep`, which stops when settled (about 750 ms after a flick). The level springs on `gentle` toward scroll progress and takes some of a fast scroll's velocity, so flicks overshoot slightly. The wave amplitude springs on `dots` from the level's velocity, so it ripples while moving and sloshes once on stopping. It travels in the direction of motion, so reversing sends it back. The surface tilts with the slosh. Only SVG transforms and opacity change per frame; sizes are read on resize.
+- **Scrubbing**: drag horizontally anywhere on the capsule. Past an 8 px threshold the page scrolls to match and the section label updates live. A release with velocity glides to `project()`'s landing point on `gentle`. Under 8 px, the tap opens the navigator as before. A drag never opens it, because the click that follows is swallowed. `touch-action: pan-y` keeps vertical swipes on the capsule scrolling the page. Crossing a section boundary while scrubbing or gliding calls `navigator.vibrate(5)` (feature-detected).
+- **Accessibility**: `#openSearch` stays the button. A separate `role="slider"` thumb (`#scrub`, "Reading position") rides the liquid's edge, with `aria-valuenow` from 0 (overview) to the section count and `aria-valuetext` set to the section name. Arrow keys step one section, Page Up and Page Down step five, and Home and End jump to the overview and the last section. The thumb lets pointers through, so it never covers the button. Reduced motion shows a flat fill with no wave elements and no animation. Reduced transparency mixes the tints with the solid glass colour, and forced colours hide the fill. axe stays clean.
+- The reader now marks the last section as current when the page is scrolled to the end, so End and the progress ring reach it.
+
+### Polish (Task 3)
+
+- **Graph chips**: counts spring (`snappy`) between the community size and 0 as filters change. A 480 ms long-press focuses a community (only it stays visible, and the camera fits it). A second long-press, or a double-click, shows every community again. The click that ends a long-press does not toggle the chip, and chips suppress the touch callout.
+- **Search-to-node flight**: a concept picked in the navigator over the graph calls `engine.flyTo`. The camera springs to the node on `gentle`, a hidden community is shown again, and two rings pulse out of the node on the canvas for 1.4 s (one still ring under reduced motion). On phones the inspector then opens at its 46% detent and the camera frames the node above it, so the flight is visible. A node tap still opens the sheet at 86%.
+- **Reader**: each section shows its reading time at 220 wpm. Sections are 34 to 81 words, so this is in seconds rounded to 5 ("15 sec read"); in minutes every section would read "1 min". Chapters keep "About N min read". The position per chapter (section and offset, plus the furthest progress) is saved to `localStorage` under `atlas-read` inside `try/catch` (`src/state/progress.ts`). It is restored, with a "Resumed at ..." toast, when a chapter opens without a concept hash. Concept links still land on their concept.
+- **Navigator**: the Chapters tab shows a progress ring and "N% read" for each chapter that has been read.
+- **Data access**: views call the atlas service (`minutes`, `seconds`, `categoryIndexes`) instead of computing over the arrays.
+- **Top bar outlines**: each control has one outline. Keyboard focus inside the search capsule draws a single ring on the capsule border (`:has(:focus-visible)`, with an inset fallback where `:has` is missing) instead of rings on the inner button and slider thumb. The view switch has no second track inside the island, the `/` key hint has no box, and the liquid has no darker back band or glint, only a soft rim on its edge.
+
+### Before and after
+
+Each image shows the state before this work on the left and after it on the right.
+
+Phone reader (liquid capsule, section reading time):
+
+![Phone reader, before left, after right](screenshots/compare/phone-read-before-after.webp)
+
+Phone graph after picking BM25 in search (flight, pulse, sheet at 46%):
+
+![Phone graph search pick, before left, after right](screenshots/compare/phone-graph-search-before-after.webp)
+
+Phone navigator, Chapters tab after some reading (progress rings):
+
+![Phone navigator, before left, after right](screenshots/compare/phone-navigator-before-after.webp)
+
+Desktop reader:
+
+![Desktop reader, before left, after right](screenshots/compare/desktop-read-before-after.webp)
+
+Desktop graph after a search pick:
+
+![Desktop graph search pick, before left, after right](screenshots/compare/desktop-graph-search-before-after.webp)
+
+### Not at parity, or not done
+
+- **NVL** was not evaluated: its licence and telemetry need Sawab's approval first.
+- **Long-press has no keyboard equivalent.** Keyboard users can still filter with the chips (Enter or Space). Focusing a single community from the keyboard takes eight toggles.
+- **Haptics** only work where `navigator.vibrate` exists (Android browsers). iOS Safari has no web haptics API.
+- The liquid settles in about 750 ms rather than 600 ms, because the level spring uses the shared `gentle` preset and its 0.0005 settle threshold.
+- **Tests**: 12 new e2e tests, each run at all four widths (158 passed and 22 skipped, up from 110 passed), covering scrubbing, the keyboard slider, tap vs drag, reduced motion, chip counts, long-press, search flight, reading time, resume, blocked storage and progress rings.
