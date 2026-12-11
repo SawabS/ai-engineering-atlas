@@ -10,9 +10,11 @@ export default defineConfig(({ command, isPreview }) => ({
   plugins: [react()],
   build: {
     target: 'es2022',
-    // concepts and favicons are their own chunks (dynamic imports in src/data/load.ts)
-    chunkSizeWarningLimit: 600,
+    // concepts and favicons are their own chunks (dynamic imports in src/data/load.ts);
+    // NVL (about 290 KB gzipped, 1.05 MB raw) is its own chunk too, loaded only when a Neo4j graph API is configured
+    chunkSizeWarningLimit: 1100,
   },
-  server: { port: 5173 },
+  // /api is the local Neo4j graph API (npm run graph:api)
+  server: { port: 5173, proxy: { '/api': 'http://127.0.0.1:8787' } },
   preview: { port: 4173 },
 }))

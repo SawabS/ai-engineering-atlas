@@ -88,3 +88,41 @@ What Sigma would need to match what the brief asks of the graph (v1 parity):
 Keep the canvas engine. It meets the 60 fps target at 4x with headroom, costs about 6 KB, and already implements every interaction above. Sigma.js would add about 44 KB gzipped and still need custom label, edge and camera code to reach parity. The camera work would also replace the Glass & Spring springs with fixed-duration tweens, which the brief rules out.
 
 Revisit this if the graph grows past roughly 1,000 nodes, or if the reader and graph ever need to animate together. Then the first step would be moving only the existing simulation into a worker, and keeping the canvas renderer.
+
+## Addendum, December 2026: NVL on Neo4j
+
+The graph now includes every cited page (`:Source`, 744) and the website each page is on (`:Website`, 208), so it has 1,205 nodes and 2,334 relationships. That is past the 1,000-node mark above, and Sawab approved Neo4j AuraDB with NVL 2.1.2 (`@neo4j-nvl/base`, `@neo4j-nvl/interaction-handlers`). The canvas engine stays as the fallback when no graph API is set or Neo4j cannot be reached.
+
+**Licence and privacy.** NVL's licence allows use only with Neo4j Aura or Neo4j's commercial products. The site only draws what the Neo4j graph API returns, and NVL runs with `disableTelemetry: true`, so it sends nothing to Segment.
+
+**Setup.** The layout is NVL's `forceDirected` on the GPU (WebGL2), clustered by community, and the renderer is NVL's WebGL renderer. Without WebGL2, NVL falls back to its CPU layout and canvas renderer, and the minimap is hidden. Node labels are a DOM layer drawn by the app (priority order and box collision, as in the canvas engine), so WebGL's lack of captions costs nothing. The camera is the app's spring camera driving `setZoomAndPan`. NVL's zoom is in device pixels, so the camera converts at that boundary. One pointer layer handles click, double-click or double-tap, drag-to-pin, pan with fling, wheel and pinch for mouse, pen and touch. NVL's own handlers are mouse only, so only `HoverInteraction` and `KeyboardInteraction` are used from them.
+
+**Numbers.** Same method as above (`bench/measure.mjs`, adapted to wait for the NVL layout). 390 × 844 at DPR 3, touch, the CPU throttled 4x, Intel iGPU, all 1,205 nodes, medians of 3 runs:
+
+| Path | Idle | Drag | Pinch | Fling |
+|---|---|---|---|---|
+| NVL, WebGL layout and renderer, 4x | 60 fps, 0 janky | 60 fps, 0 janky | 60 fps, 0 janky | 60 fps, 0 janky |
+| NVL, WebGL, 6x (stress) | 60, 0 | 60, 0 | 60, 0 | 60, 0 |
+| NVL without WebGL2 (CPU layout, canvas renderer), 4x | 60, 0 | 58.4, 1% | 59, 2% | 43.3, 39% |
+
+Two changes got there. With NVL's canvas renderer at 4x, drag ran at 17 fps, pinch at 44 and fling at 36. Switching to the WebGL renderer fixed pinch and fling. Drag stayed at 22 fps because every move restarted the layout. A drag now moves only the held node (`setNodePositions(..., false)`, pinned), like Neo4j Bloom, and the layout is not reheated.
+
+**Parity.**
+
+| Interaction | NVL view |
+|---|---|
+| Hover card | Yes, for concepts, hubs, source pages and websites |
+| Inspector on click | Yes, plus new `:Source` and `:Website` inspectors |
+| Hub inspector | Yes |
+| Drag-to-pin | Yes. The first pin turns clustering off, because NVL's cluster forces move pinned nodes. "Release pinned nodes" turns it back on. |
+| Double-click focus | Yes (double-click or double-tap), on the `gentle` spring |
+| Wheel and pinch zoom, fling | Yes, the Glass & Spring camera |
+| Label collision | Yes, the app's label layer |
+| Community toggles | Yes. Hidden communities leave the layout, with the pages only they cite. |
+| Fit around floating UI | Yes, the same safe area as the canvas engine |
+| Labels toggle | Yes, every concept, plus source titles when zoomed in |
+| `RELATED_TO` dashed edges | No. NVL draws solid lines, so `RELATED_TO` gets its own colour and width, and the legend shows a solid line in this view. |
+| Relationship captions on the selected node | Partial. The selected node's relationships are highlighted, but WebGL draws no captions. |
+| Keys `+`, `-`, `0` | Yes, on the focused graph. Arrow keys and Tab move between nodes (NVL `KeyboardInteraction`), and Enter opens one. |
+| Minimap | New (NVL), on wide screens with WebGL2 |
+| Search flight with pulse | Yes. NVL's `activated` ring pulses the node. |

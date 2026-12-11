@@ -16,6 +16,23 @@ export interface SearchHit {
   score: number
 }
 
+/** A source page and the concepts that cite it. */
+export interface SourceInfo {
+  url: string
+  title: string
+  host: string
+  /** surfaced by the live web search for at least one concept */
+  web: boolean
+  concepts: Concept[]
+}
+
+/** A website (host) with its cited pages and the concepts that cite them. */
+export interface SiteInfo {
+  host: string
+  sources: SourceInfo[]
+  concepts: Concept[]
+}
+
 export interface AtlasService {
   readonly data: Atlas
   getConcept(idOrName: string): Concept | undefined
@@ -28,6 +45,10 @@ export interface AtlasService {
   seconds(c: Concept): number
   /** every community index, in chapter order */
   categoryIndexes(): number[]
+  /** a cited page by URL (the title is the first citation's) */
+  source(url: string): SourceInfo | undefined
+  /** a website by host */
+  site(host: string): SiteInfo | undefined
 }
 
 /** Ranking from v1's navigator: exact > prefix > word prefix > substring > summary > source. */
@@ -53,8 +74,25 @@ export function createAtlasService(data: Atlas): AtlasService {
     })),
     ...data.concepts.map((c) => ({ c, label: c.name, sub: c.summary, ci: c.ci })),
   ]
+  const sources = new Map<string, SourceInfo>()
+  for (const c of data.concepts)
+    for (const s of c.sources) {
+      let x = sources.get(s.u)
+      if (!x) sources.set(s.u, (x = { url: s.u, title: s.t, host: host(s.u), web: false, concepts: [] }))
+      if (s.w) x.web = true
+      if (!x.concepts.includes(c)) x.concepts.push(c)
+    }
+  const sites = new Map<string, SiteInfo>()
+  for (const x of sources.values()) {
+    let w = sites.get(x.host)
+    if (!w) sites.set(x.host, (w = { host: x.host, sources: [], concepts: [] }))
+    w.sources.push(x)
+    for (const c of x.concepts) if (!w.concepts.includes(c)) w.concepts.push(c)
+  }
   return {
     data,
+    source: (url) => sources.get(url),
+    site: (h) => sites.get(h),
     getConcept: (id) => data.bySlug.get(id) ?? data.bySlug.get('c-' + id) ?? data.byName.get(id),
     getCategory: (slug) => data.cats.find((k) => k.slug === slug),
     related: (c) => c.rel,

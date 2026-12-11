@@ -1,7 +1,7 @@
 import { Fragment, useId, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { useFavicons } from '../data/load'
 import { host, kvars } from '../data/model'
-import { LEVELS, type Category, type Concept, type Level } from '../data/types'
+import { LEVELS, type Category, type Concept, type Level, type Source } from '../data/types'
 import { Icon } from './Icon'
 
 /** Inline `code` spans from backticks, without innerHTML. */
@@ -63,9 +63,13 @@ export function FavStack({ c }: { c: Concept }) {
 }
 
 export function SourceList({ c }: { c: Concept }) {
+  return <SourceLinks list={c.sources} />
+}
+
+export function SourceLinks({ list }: { list: Source[] }) {
   return (
     <ul className="srcs">
-      {c.sources.map((s) => (
+      {list.map((s) => (
         <li key={s.u}>
           <a className="src" href={s.u} target="_blank" rel="noopener noreferrer">
             <Fav url={s.u} />

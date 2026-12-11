@@ -116,8 +116,45 @@ Liquid surface during a phone fling, one frame every 128 ms (v2.1 left, now righ
 
 ### Not at parity, or not done
 
-- **NVL** was not evaluated: its licence and telemetry need Sawab's approval first.
+- **NVL** was not evaluated at the time: its licence and telemetry needed Sawab's approval first. It was approved later and is now the graph renderer when Neo4j is reachable (see v2.3 below).
 - **Long-press has no keyboard equivalent.** Keyboard users can still filter with the chips (Enter or Space). Focusing a single community from the keyboard takes eight toggles.
 - **Haptics** only work where `navigator.vibrate` exists (Android browsers). iOS Safari has no web haptics API.
 - The liquid settles about 0.95 s after the page stops: the surface sloshes back to its meniscus, and the level uses the shared `gentle` preset and its 0.0005 settle threshold.
 - **Tests**: 12 new e2e tests, each run at all four widths (158 passed and 22 skipped, up from 110 passed), covering scrubbing, the keyboard slider, tap vs drag, reduced motion, chip counts, long-press, search flight, reading time, resume, blocked storage and progress rings.
+
+## v2.3: the graph from Neo4j
+
+The graph view now comes from Neo4j when a graph API is configured, and it shows the sources as well as the concepts.
+
+- **Data.** `data/` is still the source of truth. `npm run graph:load` (`scripts/neo4j/load.mjs`) writes it into Neo4j AuraDB as a property graph:
+  - nodes: `:Category` (9), `:Concept` (244), `:Source` (744, one per cited URL) and `:Website` (208, one per host);
+  - relationships: `PART_OF`, `RELATED_TO`, `CITES` (854, with the citation's title and the `web` flag) and `HOSTED_ON`.
+  - That makes 1,205 nodes and 2,334 relationships. `scripts/neo4j/check.mjs` compares what the database returns with `data/`.
+- **API.** `proxy/` is a small Vercel project that keeps the Aura credentials server side. It runs only fixed, parameterised read queries: the whole graph with node degrees, and `shortestPath` between two keys. Responses are cached at the edge, and a stale copy is served for a week if Aura is paused (free instances pause after a few days without use). The Pages build reads the API address from the repository variable `ATLAS_GRAPH_API`.
+- **View.** `src/graph/nvl.ts` renders the API's graph with NVL (lazy-loaded, about 290 KB gzipped, only when an API is set).
+  - Layout: GPU force-directed, clustered by community. Renderer: WebGL. There is a minimap on wide screens.
+  - The app supplies the spring camera, the gestures (touch included) and a collision-avoiding label layer.
+  - It holds 60 fps at 4x CPU throttling on a phone viewport with all 1,205 nodes. Numbers and the parity table are in [`GRAPH_RENDERER_EVAL.md`](GRAPH_RENDERER_EVAL.md#addendum-december-2026-nvl-on-neo4j).
+- **New UI.**
+  - `:Source` and `:Website` inspectors: the page, the concepts citing it and its website; or the website's pages and their concepts.
+  - Node-label filters (Source, Website): a legend row on wide screens, chips on phones.
+  - `CITES` and `HOSTED_ON` relationship toggles.
+  - A live count of the nodes and relationships on screen.
+- **Fallback.** With no API, or when Neo4j does not answer within 8 s, the canvas engine renders the concept graph as before, and a toast says so. Both renderers implement one interface (`src/graph/types.ts`), so search, the router and the inspector do not care which one is active.
+- **Tests.** `e2e/neo4j.spec.ts` (32 runs across the four widths) mocks the API with the payload built from `data/`. It covers counts by label, the concept, source and website inspectors, hover, drag-to-pin, wheel and pinch, the label and relationship filters, search flight, the fallback, and axe in both themes. Full suite: 202 passed, 26 skipped.
+
+Desktop, the overview with community outlines and the minimap, and a `:Website` node selected (its pages and the concepts citing them):
+
+![Neo4j graph on desktop](screenshots/v2/neo4j-desktop.webp)
+
+![A website node and its inspector](screenshots/v2/neo4j-desktop-website.webp)
+
+Phone, zoomed into RAG (white nodes are websites with their favicons, small grey ones are source pages):
+
+![Neo4j graph on a phone](screenshots/v2/neo4j-phone.webp)
+
+### Not at parity, or not done
+
+- **Live Neo4j is not switched on yet.** It needs an AuraDB instance, a Vercel deployment of `proxy/` and the `ATLAS_GRAPH_API` variable (steps in [`proxy/README.md`](../proxy/README.md)). Until then the live site keeps the canvas graph.
+- `RELATED_TO` is a solid line in the NVL view (NVL has no dashed edges), and relationship captions on the selected node are not drawn with WebGL.
+- `GET /api/path` (shortest path) is served, but there is no UI for it yet.

@@ -53,3 +53,24 @@
 @media (max-width:400px){.tools{bottom:calc(var(--bot) + 72px)}}
 @media (max-width:560px){.intro{padding:16px}.stats b{font-size:18px}.intro :global(.lead){display:none}}
 @media (max-height:640px) and (max-width:860px){.intro:not(.min){max-height:calc(100dvh - 260px);overflow:auto}}
+/* Neo4j (NVL) graph: NVL sizes its canvases to this box */
+.nvl{z-index:0;-webkit-user-select:none;user-select:none}
+.nvl[hidden]{display:none}
+.nvl:global(.onnode){cursor:pointer}.nvl:global(.grabbing){cursor:grabbing}
+.mini{position:absolute;z-index:5;inset-inline-end:var(--gap);top:calc(var(--bar-h) + 2*var(--gap));width:180px;height:120px;border-radius:16px;overflow:hidden}
+.mini[hidden]{display:none}
+@media (max-width:860px){.mini{display:none}}
+.loading{position:absolute;z-index:5;left:50%;top:50%;translate:-50% -50%;padding:10px 16px;border-radius:999px;font:600 12px var(--font-mono);color:var(--ink2)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.dSrc{background:var(--ink2)}.dSite{background:var(--ink);box-shadow:0 0 0 1px var(--rim)}
+.rbtn:disabled{opacity:.3;cursor:default}
+/* NVL node labels (src/graph/nvl.ts draws them under each node, with collision avoidance) */
+.view :global(.nvl-labels){position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict}
+.view :global(.nvl-labels) span{position:absolute;left:0;top:0;white-space:nowrap;font:600 11.5px/15px var(--font);color:var(--ink2);text-shadow:0 0 3px var(--bg),0 0 2px var(--bg),0 0 1px var(--bg);will-change:transform}
+.view :global(.nvl-labels) span:global(.h){font-weight:700;font-size:13px;color:var(--ink)}
+.view :global(.nvl-labels) span:global(.w){font:500 10.5px/15px var(--font-mono);color:var(--ink3)}
+.view :global(.nvl-labels) span:global(.s){font-size:10.5px;font-weight:600;color:var(--ink3)}
+.view :global(.nvl-labels) span:global(.d){opacity:.35}
+.mini[data-off]{display:none}
+.compactOnly{display:none}
+@media (max-width:860px){.legend :global(.pill).compactOnly{display:inline-flex}.legend :global(.pill).compactOnly:disabled{opacity:.3}}

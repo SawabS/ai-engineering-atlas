@@ -2,7 +2,7 @@
 
 244 AI engineering concepts in nine communities (Python, LLMs, RAG, System Design, Agents, Backend, Evals, Security, Deployment), presented three ways:
 
-- **Graph**: a Neo4j-style force graph. Category hubs, `PART_OF` and `RELATED_TO` relationships, a hover card, an inspector panel, drag-to-pin, pinch and wheel zoom, camera fling, community chips that filter (long-press one to focus it), and search that flies the camera to a node.
+- **Graph**: served from Neo4j and drawn with NVL when a graph API is configured: concepts, categories, the 744 pages they cite and the 208 websites those pages are on (1,205 nodes, 2,334 relationships), clustered by community, with a minimap and inspectors for every node type. Without the API it falls back to the built-in force graph. Category hubs, `PART_OF` and `RELATED_TO` relationships, a hover card, an inspector panel, drag-to-pin, pinch and wheel zoom, camera fling, community chips that filter (long-press one to focus it), and search that flies the camera to a node.
 - **Table**: every concept, sortable and filterable by category, level and text.
 - **Read**: a Medium/Notion-style chapter per category, with a table-of-contents rail, a liquid scroll-progress capsule you can drag to scrub the chapter, reading time per section, a remembered position per chapter and a navigator sheet on phones.
 
@@ -12,7 +12,7 @@ Designed and built by **Sawab Sarkavri** ([@SawabS](https://github.com/SawabS)).
 
 ## v2: Vite + TypeScript + React 19
 
-The app moved from a single HTML file to a framework. Runtime dependencies are React 19 and [Motion](https://motion.dev) (only its `spring` generator, about 2 KB). See [`docs/MIGRATION_V2.md`](docs/MIGRATION_V2.md) for decisions, parity results and open items. v1 is kept, unchanged, in `legacy/`, and the Pages deploy serves it at `/legacy/`.
+The app moved from a single HTML file to a framework. Runtime dependencies are React 19, [Motion](https://motion.dev) (only its `spring` generator, about 2 KB) and Neo4j's NVL (lazy-loaded for the Neo4j graph; its licence allows use with Neo4j Aura or Neo4j's commercial products, and telemetry is off). See [`docs/MIGRATION_V2.md`](docs/MIGRATION_V2.md) for decisions, parity results and open items. v1 is kept, unchanged, in `legacy/`, and the Pages deploy serves it at `/legacy/`.
 
 ```bash
 npm ci               # installs from package-lock.json
@@ -21,6 +21,10 @@ npm run build        # dist/, base /ai-engineering-atlas/ (override with ATLAS_B
 npm run typecheck
 npx playwright install chromium
 npm run test:e2e     # builds, then Playwright Test at 320/390/820/1440, dark/light/reduced motion, axe-core
+
+# Neo4j (optional): credentials in .env.neo4j (see .env.neo4j.example)
+npm run graph:load   # load data/ into Neo4j (AuraDB or any Neo4j 5)
+npm run graph:api    # local read-only graph API on :8787; npm run dev proxies /api to it
 ```
 
 ## Repository layout
@@ -32,7 +36,9 @@ src/
   data/                    schema (types.ts), derived model (model.ts), static JSON loading (load.ts)
   services/atlas.ts        data access for views and future AI features: getConcept, search, related
   state/                   UI store, hash router, atlas context, reading positions (progress.ts)
-  graph/engine.ts          canvas force graph: physics, camera, drawing, gestures (typed port of v1)
+  graph/engine.ts          canvas force graph: physics, camera, drawing, gestures (typed port of v1), the fallback
+  graph/nvl.ts             the Neo4j graph drawn with NVL: camera, gestures, label layer, filters
+  graph/neo4j.ts           client for the graph API; graph/types.ts the interface both renderers implement
   motion/                  Glass & Spring springs (on Motion's spring generator), camera, bottom sheet, liquid capsule, haptics, rim light, theme reveal
   components/              top bar, More menu, inspector, navigator, about, dock, shared bits
   views/                   GraphView, TableView, ReaderView (+ CSS Modules)
@@ -47,12 +53,14 @@ data/research/             original concept list (csv/json), Firecrawl search re
 scripts/load.py            validates authored content against the CSV and writes data/research/concepts.json
 scripts/finalize.py        merges search results and verification into data/concepts_final.json
 scripts/build.py           writes data/categories.json and the v1 single file legacy/index.html
+scripts/neo4j/             data/ as a Neo4j property graph: loader, local API server, parity check
+proxy/                     read-only Neo4j graph API (Vercel functions); see proxy/README.md
 legacy/                    v1: template.html and the built single-file index.html
 tests/                     v1 Playwright checks in Python (run against legacy/index.html)
 docs/UI_UX_Design_Guide.md the "Glass & Spring" design and motion system
 docs/AGENT_PROMPT.md       handoff brief: framework migration and next UI work
 docs/MIGRATION_V2.md       what changed in v2 and what is not at parity yet
-docs/GRAPH_RENDERER_EVAL.md canvas engine vs d3-force worker + Sigma.js: method, fps numbers, parity
+docs/GRAPH_RENDERER_EVAL.md canvas engine vs d3-force worker + Sigma.js, and NVL on Neo4j: method, fps numbers, parity
 ```
 
 ## Data pipeline

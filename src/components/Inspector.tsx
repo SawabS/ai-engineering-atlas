@@ -6,8 +6,8 @@ import { Sheet } from '../motion/sheet'
 import { still } from '../motion/spring'
 import { useAtlas } from '../state/atlas'
 import { showInGraph } from '../state/router'
-import { closePane, openConcept, useUI, type PaneState } from '../state/store'
-import { CatPill, LevelBadge, Rich, SourceList } from './bits'
+import { closePane, openConcept, openSite, useUI, type PaneState } from '../state/store'
+import { CatPill, Fav, LevelBadge, Rich, SourceLinks, SourceList } from './bits'
 import { Icon } from './Icon'
 import s from './Inspector.module.css'
 
@@ -85,6 +85,8 @@ export function Inspector() {
       <div className={s.body}>
         {shown?.kind === 'concept' && <ConceptBody c={shown.c} view={view} />}
         {shown?.kind === 'hub' && <HubBody k={shown.k} />}
+        {shown?.kind === 'source' && <SourceBody url={shown.url} />}
+        {shown?.kind === 'site' && <SiteBody host={shown.host} />}
       </div>
     </aside>
   )
@@ -203,6 +205,84 @@ function HubBody({ k }: { k: Category }) {
           Read the chapter
         </a>
       </div>
+    </>
+  )
+}
+
+function ConceptPills({ list }: { list: Concept[] }) {
+  return (
+    <div className="chips">
+      {list.map((c) => (
+        <button key={c.slug} className="pill" type="button" style={kvars(c.ci)} title={'Open ' + c.name} onClick={() => openConcept(c, 'graph')}>
+          <i />
+          {c.name}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** A cited page (Neo4j :Source node). */
+function SourceBody({ url }: { url: string }) {
+  const x = useAtlas().source(url)
+  if (!x) return null
+  return (
+    <>
+      <Head
+        chips={
+          <>
+            <span className="badge num">:Source</span>
+            {x.web ? <span className="badge" title="Surfaced by the live web search for a concept">web</span> : null}
+          </>
+        }
+        title={x.title}
+      />
+      <Props
+        rows={[
+          ['label', ':Source'],
+          ['host', x.host],
+          ['cited by', `${x.concepts.length} concept${x.concepts.length === 1 ? '' : 's'}`],
+          ['degree', String(x.concepts.length + 1)],
+        ]}
+      />
+      <p className="sh">Cited by</p>
+      <ConceptPills list={x.concepts} />
+      <p className="sh">Website</p>
+      <div className="chips">
+        <button className="pill" type="button" onClick={() => openSite(x.host)}>
+          <Fav url={x.url} size={14} />
+          {x.host}
+        </button>
+      </div>
+      <div className={s.foot}>
+        <a className="btn pri" href={x.url} target="_blank" rel="noopener noreferrer">
+          <Icon name="link" />
+          Open page
+        </a>
+      </div>
+    </>
+  )
+}
+
+/** A website (Neo4j :Website node): its cited pages and the concepts that cite them. */
+function SiteBody({ host }: { host: string }) {
+  const w = useAtlas().site(host)
+  if (!w) return null
+  return (
+    <>
+      <Head chips={<span className="badge num">:Website</span>} title={w.host} />
+      <Props
+        rows={[
+          ['label', ':Website'],
+          ['host', w.host],
+          ['pages', String(w.sources.length)],
+          ['concepts', String(w.concepts.length)],
+        ]}
+      />
+      <p className="sh">Cited pages</p>
+      <SourceLinks list={w.sources.map((x) => ({ t: x.title, u: x.url, w: x.web ? 1 : undefined }))} />
+      <p className="sh">Concepts citing it</p>
+      <ConceptPills list={w.concepts} />
     </>
   )
 }

@@ -9,6 +9,10 @@ export type PaneState =
   /** peek: opened from search over the graph; the phone sheet stops at its lower detent so the flight shows */
   | { kind: 'concept'; c: Concept; from: View; peek?: boolean }
   | { kind: 'hub'; k: Category }
+  /** a source page node (Neo4j graph) */
+  | { kind: 'source'; url: string }
+  /** a website node (Neo4j graph) */
+  | { kind: 'site'; host: string }
   | null
 
 export interface UIState {
@@ -93,6 +97,12 @@ export function openConcept(c: Concept, from?: View, peek = false) {
 }
 export function openHub(k: Category) {
   setState({ pane: { kind: 'hub', k } })
+}
+export function openSource(url: string) {
+  setState({ pane: { kind: 'source', url } })
+}
+export function openSite(host: string) {
+  setState({ pane: { kind: 'site', host } })
 }
 export function closePane() {
   setState({ pane: null })
