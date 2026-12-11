@@ -60,16 +60,19 @@ test.describe('graph', () => {
     test('springs settle at once and gestures still work', async ({ open, page, hasTouch }) => {
       test.skip(hasTouch, 'mouse gestures')
       await open('graph')
-      await page.locator('#zIn').click()
-      const z = await camZoom(page)
-      // no animation frames needed: the camera is already at its target
-      expect(await camZoom(page)).toBeCloseTo(z, 5)
       const [x, y] = await nodePos(page, 'Embeddings')
       await page.mouse.move(x, y)
       await page.mouse.down()
       await page.mouse.move(x + 80, y + 40, { steps: 6 })
       await page.mouse.up()
       expect(await pinned(page, 'Embeddings')).toBe(true)
+      // with reduced motion the camera jumps to its target in the same task, no animation frames
+      const z0 = await camZoom(page)
+      const z1 = await page.evaluate(() => {
+        document.getElementById('zIn')!.click()
+        return (window as unknown as { __atlas: { Graph: { cam: { z: number } } } }).__atlas.Graph.cam.z
+      })
+      expect(z1).toBeCloseTo(z0 * 1.35, 3)
     })
   })
 })
