@@ -1,7 +1,8 @@
 /* Phone tab bar: exactly three tabs, minimises to the leading corner on scroll down (iOS 26 pattern).
+   Gaps scale with 1 - --m so the minimised dock is a circle with the active tab centred.
    --m is a snappy spring from Dock.tsx: 0 open, 1 minimised. Nothing here transitions on a timer. */
-.dock{--m:0;position:fixed;z-index:38;bottom:var(--bot);left:0;transform:translateX(calc((50vw - 50%) * (1 - var(--m)) + var(--gap) * var(--m)));display:none;align-items:center;gap:2px;padding:5px;border-radius:999px}
-.dock :global(.btn){flex-direction:column;gap:2px;font-size:11px;width:76px;min-width:0;min-height:54px;padding:4px 6px;border-radius:26px;overflow:hidden;transition:background .25s var(--ease),color .25s var(--ease)}
+.dock{--m:0;position:fixed;z-index:38;bottom:var(--bot);left:0;transform:translateX(calc((50vw - 50%) * (1 - var(--m)) + var(--gap) * var(--m)));display:none;align-items:center;gap:calc(2px * (1 - var(--m)));padding:5px;border-radius:999px}
+.dock :global(.btn){flex-direction:column;gap:calc(2px * (1 - var(--m)));font-size:11px;width:76px;min-width:0;min-height:54px;padding:4px 6px;border-radius:26px;overflow:hidden;transition:background .25s var(--ease),color .25s var(--ease)}
 .dock :global(.btn):not([aria-pressed=true]){width:calc(76px * (1 - var(--m)));padding-inline:calc(6px * (1 - var(--m)));opacity:calc(1 - 2 * var(--m))}
 .dock :global(.btn)[aria-pressed=true]{width:calc(76px - 22px * var(--m))}
 .t{display:block;max-height:calc(16px * (1 - var(--m)));line-height:16px;opacity:calc(1 - 2 * var(--m))}

@@ -89,6 +89,20 @@ test.describe('reader and navigator', () => {
     // the minimise is a spring on --m that settles exactly at 1
     const m = () => dock.evaluate((el) => Number(getComputedStyle(el).getPropertyValue('--m')))
     await expect.poll(m).toBe(1)
+    // minimised, the dock is a circle with the active tab and its icon on its centre
+    const geo = await dock.evaluate((el) => {
+      const c = (x: Element) => {
+        const r = x.getBoundingClientRect()
+        return { cx: r.x + r.width / 2, cy: r.y + r.height / 2, w: r.width, h: r.height }
+      }
+      const btn = el.querySelector('.btn[aria-pressed=true]')!
+      return { nav: c(el), btn: c(btn), icon: c(btn.querySelector('svg')!) }
+    })
+    expect(Math.abs(geo.nav.w - geo.nav.h)).toBeLessThan(0.5)
+    for (const k of ['btn', 'icon'] as const) {
+      expect(Math.abs(geo[k].cx - geo.nav.cx)).toBeLessThan(0.5)
+      expect(Math.abs(geo[k].cy - geo.nav.cy)).toBeLessThan(0.5)
+    }
     await dock.locator('.btn[aria-pressed=true]').tap()
     await expect.poll(m).toBe(0)
     await expect(dock).not.toHaveAttribute('data-min', 'true')
