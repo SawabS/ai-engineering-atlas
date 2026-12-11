@@ -8,3 +8,7 @@ data/research/urls.txt
 playwright-report/
 test-results/
 e2e/__screens__/
+.env.neo4j
+.env*.local
+dist-neo4j/
+.vercel/

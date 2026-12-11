@@ -11,9 +11,13 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test:e2e": "vite build && playwright test",
-    "test:legacy": "python3 tests/t4.py && python3 tests/t8.py"
+    "test:legacy": "python3 tests/t4.py && python3 tests/t8.py",
+    "graph:load": "node scripts/neo4j/load.mjs",
+    "graph:api": "node scripts/neo4j/serve.mjs"
   },
   "dependencies": {
+    "@neo4j-nvl/base": "^2.1.2",
+    "@neo4j-nvl/interaction-handlers": "^2.1.2",
     "motion": "^15.0.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
@@ -25,6 +29,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "neo4j-driver": "^6.3.2",
     "typescript": "^5.9.2",
     "vite": "^7.1.0"
   },

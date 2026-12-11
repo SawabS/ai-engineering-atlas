@@ -1,0 +1,10 @@
+{
+  "name": "ai-engineering-atlas-graph-api",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Neo4j graph API for AI Engineering Atlas (Vercel functions).",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "neo4j-driver": "^6.3.2"
+  }
+}
