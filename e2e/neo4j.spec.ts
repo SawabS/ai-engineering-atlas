@@ -16,7 +16,15 @@ const byType = (t: string) => payload.rels.filter((r) => r.t === t).length
 const core = { nodes: byLabel('Category') + byLabel('Concept'), rels: byType('PART_OF') + byType('RELATED_TO') }
 const noSites = { nodes: counts.nodes - byLabel('Website'), rels: counts.rels - byType('HOSTED_ON') }
 
-async function withNeo4j(page: Page, status = 200) {
+/** What Neo4j's shortestPath returned for this pair (checked against Aura). */
+const PATH = {
+  from: 'c-context-rot',
+  to: 'c-bm25-keyword-search',
+  nodes: ['c-context-rot', 'k:agents', 'c-conversation-history-search', 'c-hybrid-search', 'c-bm25-keyword-search'],
+  types: ['PART_OF', 'PART_OF', 'RELATED_TO', 'RELATED_TO'],
+}
+
+async function withNeo4j(page: Page, status = 200, pathStatus = 200) {
   await page.addInitScript((api) => {
     try {
       localStorage.setItem('atlas-graph-api', api)
@@ -24,6 +32,11 @@ async function withNeo4j(page: Page, status = 200) {
       /* blocked storage */
     }
   }, API)
+  await page.route(API + '/path*', (r) =>
+    pathStatus === 200
+      ? r.fulfill({ json: PATH, headers: { 'access-control-allow-origin': '*' } })
+      : r.fulfill({ status: pathStatus, body: '{}', headers: { 'access-control-allow-origin': '*' } }),
+  )
   // registered after the fixture's catch-all, so it wins for the API host
   await page.route(API + '/graph', (r) =>
     status === 200 ? r.fulfill({ json: payload, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status, body: '{}' }),
@@ -196,3 +209,78 @@ for (const theme of ['dark', 'light'] as const)
       expect(r.violations.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([])
     })
   })
+
+test.describe('Neo4j shortest path', () => {
+  type G = { nodes: { label: string; x: number; y: number }[]; cam: { to(x: number, y: number, z: number, now: boolean): void }; pathIds: string[] | null }
+  const graph = (page: Page) => page.evaluate(() => (window as unknown as { __atlas: { Graph: G } }).__atlas.Graph.pathIds)
+  /** centre a node at a readable zoom, then click or tap it */
+  const hit = async (page: Page, label: string, touch: boolean) => {
+    await page.evaluate((l) => {
+      const g = (window as unknown as { __atlas: { Graph: G } }).__atlas.Graph
+      const n = g.nodes.find((k) => k.label === l)!
+      g.cam.to(n.x, n.y, 1.2, true)
+    }, label)
+    const [x, y] = await nodePos(page, label)
+    if (touch) await page.touchscreen.tap(x, y)
+    else await page.mouse.click(x, y)
+  }
+  const begin = async (page: Page, touch: boolean) => {
+    await hit(page, 'Context Rot', touch)
+    await expect(page.locator('#pane h2')).toHaveText('Context Rot')
+    const start = page.locator('#pathStart')
+    await (touch ? start.tap() : start.click())
+    await expect(page.locator('#pathCard')).toContainText('Context Rot')
+    await expect.poll(() => paneOpen(page)).toBe(false)
+  }
+
+  test('from the inspector to a clicked node, through Neo4j', async ({ open, page, hasTouch }) => {
+    await withNeo4j(page)
+    await open('graph')
+    await settled(page)
+    await begin(page, hasTouch)
+    await hit(page, 'BM25 Keyword Search', hasTouch)
+    await expect(page.locator('#pathList li')).toHaveCount(5)
+    await expect(page.locator('#pathMeta')).toContainText('4 steps')
+    await expect(page.locator('#pathMeta')).toContainText('Neo4j shortestPath')
+    await expect(page.locator('#pathList')).toContainText('RELATED_TO')
+    await expect.poll(() => graph(page)).toEqual(PATH.nodes)
+    // the relationship types are labelled on the graph too
+    await expect(page.locator('.nvl-labels span.r').first()).toBeAttached()
+    if (!hasTouch) {
+      const r = await new AxeBuilder({ page }).include('#pathCard').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
+      expect(r.violations.map((v) => v.id)).toEqual([])
+    }
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#pathCard')).toHaveCount(0)
+    await expect.poll(() => graph(page)).toBe(null)
+  })
+
+  test('a search result can be the destination', async ({ open, page, hasTouch }) => {
+    await withNeo4j(page)
+    await open('graph')
+    await settled(page)
+    await begin(page, hasTouch)
+    await (hasTouch ? page.locator('#openSearch').tap() : page.locator('#openSearch').click())
+    await page.locator('#palq').fill('bm25')
+    await page.locator('#palq').press('Enter')
+    await expect(page.locator('#pathList li')).toHaveCount(5)
+    // the pick set the destination instead of opening the inspector
+    expect(await paneOpen(page)).toBe(false)
+  })
+
+  test('without the graph API the browser finds the path', async ({ open, page, hasTouch }) => {
+    await withNeo4j(page, 200, 503)
+    await open('graph')
+    await settled(page)
+    await begin(page, hasTouch)
+    await hit(page, 'BM25 Keyword Search', hasTouch)
+    await expect(page.locator('#pathMeta')).toContainText('found in the browser')
+    const ids = (await graph(page))!
+    expect(ids[0]).toBe(PATH.from)
+    expect(ids[ids.length - 1]).toBe(PATH.to)
+    // breadth-first search finds a path as short as Neo4j's
+    expect(ids.length).toBe(PATH.nodes.length)
+    await (hasTouch ? page.locator('#pathClose').tap() : page.locator('#pathClose').click())
+    await expect(page.locator('#pathCard')).toHaveCount(0)
+  })
+})

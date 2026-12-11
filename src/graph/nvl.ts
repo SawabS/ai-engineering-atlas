@@ -31,11 +31,20 @@ type Gesture =
   | { kind: 'node'; id: string; dx: number; dy: number; moved: boolean; x0: number; y0: number; t0: number }
   | { kind: 'pinch'; d0: number; z0: number; wx: number; wy: number }
 
+/** node radii, near-uniform per label as in Neo4j Browser, so a caption fits inside the circle */
 const SIZE: Record<NodeLabel, (n: ApiNode) => number> = {
-  Category: () => 34,
-  Concept: (n) => 11 + Math.min(9, n.degree * 0.45),
-  Source: (n) => 5 + Math.min(4, (n.p.cited ?? 1) - 1) * 1.2,
-  Website: (n) => 8 + Math.min(12, Math.sqrt(n.p.pages ?? 1) * 2.4),
+  Category: () => 40,
+  Concept: (n) => 22 + Math.min(6, n.degree * 0.3),
+  Source: (n) => 13 + Math.min(3, (n.p.cited ?? 1) - 1),
+  Website: (n) => 15 + Math.min(7, Math.sqrt(n.p.pages ?? 1) * 1.5),
+}
+/** relative luminance 0..1 of an rgb()/rgba() string, to pick a caption colour that reads on the node */
+const lum = (c: string) => {
+  const [r, g, b] = (c.match(/\d+(\.\d+)?/g) ?? ['0', '0', '0']).slice(0, 3).map((v) => {
+    const x = +v / 255
+    return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 const short = (s: string, n = 34) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s)
 
@@ -55,6 +64,8 @@ export class NvlGraph implements AtlasGraph {
   private relOn: Record<RelType, boolean> = { PART_OF: true, RELATED_TO: true, CITES: true, HOSTED_ON: true }
   private labels = false
   private sel: string | null = null
+  /** the shortest path on show: its nodes in order and the relationships between them */
+  private path: { nodes: string[]; rels: Set<string> } | null = null
   private pinned = new Set<string>()
   private favs: Record<string, string> = {}
   private C!: Colors
@@ -111,7 +122,7 @@ export class NvlGraph implements AtlasGraph {
       if (!n) return undefined
       return n.label === 'Concept' || n.label === 'Category' ? n.p.ci : n.label === 'Source' ? home.get(id) : undefined
     }
-    this.clusterOpts = { clustering: { clusterBy, drawOutline: true, drawHalo: true, crossClusterRelationshipMultiplier: 0.15 } }
+    this.clusterOpts = { clustering: { clusterBy, drawOutline: false, drawHalo: true, crossClusterRelationshipMultiplier: 0.15 } }
     const { nodes, rels } = this.desired()
     // headless test browsers have no GPU, and some devices lack WebGL2: CPU layout and no minimap there
     const gl = !navigator.webdriver && !!document.createElement('canvas').getContext('webgl2')
@@ -209,17 +220,26 @@ export class NvlGraph implements AtlasGraph {
       for (const r of this.rels) if (r.t === 'CITES' && v.has(r.a)) v.add(r.b)
       if (this.show.Website) for (const r of this.rels) if (r.t === 'HOSTED_ON' && v.has(r.a)) v.add(r.b)
     }
+    // a path stays whole even when a filter would hide some of its nodes
+    for (const id of this.path?.nodes ?? []) v.add(id)
     return v
   }
 
   private near(): Set<string> | null {
+    if (this.path) return new Set(this.path.nodes)
     if (!this.sel) return null
     return new Set([this.sel, ...(this.adj.get(this.sel) ?? [])])
+  }
+  /** relationships drawn highlighted and captioned: the path's, or the selected node's */
+  private lit(r: ApiRel & { id: string }) {
+    if (this.path) return this.path.rels.has(r.id)
+    return !!this.sel && (r.a === this.sel || r.b === this.sel)
   }
 
   private nodeOf(n: ApiNode, near: Set<string> | null): Node {
     const C = this.C
-    const base = { id: n.id, size: SIZE[n.label](n), selected: n.id === this.sel, disabled: !!near && !near.has(n.id), pinned: this.pinned.has(n.id) }
+    const ends = this.path ? [this.path.nodes[0], this.path.nodes[this.path.nodes.length - 1]] : []
+    const base = { id: n.id, size: SIZE[n.label](n), selected: n.id === this.sel || ends.includes(n.id), disabled: !!near && !near.has(n.id), pinned: this.pinned.has(n.id) }
     switch (n.label) {
       case 'Category':
         return { ...base, color: C.k[n.p.ci ?? 0] }
@@ -235,7 +255,8 @@ export class NvlGraph implements AtlasGraph {
   }
   private relOf(r: ApiRel & { id: string }): Relationship {
     const C = this.C
-    const on = !!this.sel && (r.a === this.sel || r.b === this.sel)
+    const on = this.lit(r)
+    const dimmed = (!!this.path || !!this.sel) && !on
     const a = this.byId.get(r.a)!
     const color =
       r.t === 'PART_OF' ? C.k[a.p.ci ?? 0] : r.t === 'RELATED_TO' ? C.rel : r.t === 'CITES' ? C.faint : C.faint
@@ -246,8 +267,7 @@ export class NvlGraph implements AtlasGraph {
       type: r.t,
       color: on ? C.focus : color,
       width: on ? 2.2 : r.t === 'RELATED_TO' ? 1.4 : 1,
-      caption: on ? r.t : '',
-      disabled: !!this.sel && !on,
+      disabled: dimmed,
     }
   }
   private desired() {
@@ -306,71 +326,146 @@ export class NvlGraph implements AtlasGraph {
     }
     return w ?? text.length * 7
   }
+  private colorOf(n: ApiNode) {
+    return n.label === 'Source' ? this.C.src : n.label === 'Website' ? this.C.site : this.C.k[n.p.ci ?? 0]
+  }
+  private captionOf(n: ApiNode) {
+    return (n.label === 'Category' || n.label === 'Concept' ? n.p.name : n.label === 'Website' ? n.p.host : n.p.title) ?? ''
+  }
+  /** greedy word wrap into at most `max` lines of `width` px; the last line ends in an ellipsis if cut */
+  private wrap(text: string, font: string, width: number, max: number) {
+    const words = text.split(/\s+/)
+    const lines: string[] = []
+    let cur = ''
+    for (let i = 0; i < words.length; i++) {
+      const t = cur ? cur + ' ' + words[i] : words[i]
+      if (this.textWidth(t, font) <= width || !cur) cur = t
+      else {
+        lines.push(cur)
+        cur = words[i]
+        if (lines.length === max) {
+          cur = ''
+          lines[max - 1] += ' ' + words.slice(i).join(' ')
+          break
+        }
+      }
+    }
+    if (cur) lines.push(cur)
+    return lines.map((l) => {
+      if (this.textWidth(l, font) <= width) return l
+      let t = l
+      while (t.length > 1 && this.textWidth(t + '…', font) > width) t = t.slice(0, -1)
+      return t.trimEnd() + '…'
+    })
+  }
+  /**
+   * Captions the way Neo4j Browser draws them: inside the circle once it is big enough on screen, under it
+   * while zoomed out (with greedy collision avoidance by priority), and each relationship's type written along
+   * the line in a gap. WebGL draws no text, so this layer does it for both renderers.
+   */
   private drawLabels() {
     const { W, H } = this
     const v = this.view()
     const z = v.z
     const near = this.near()
     const pts = this.positions()
-    type L = { id: string; text: string; x: number; y: number; up: number; side: number; w: number; pri: number; cls: string; dim: boolean }
+    type L = { id: string; text: string; x: number; y: number; up: number; side: number; w: number; h: number; pri: number; cls: string; dim: boolean; fs?: number; rot?: number }
+    const inside: L[] = []
     const cand: L[] = []
     const font = getComputedStyle(this.layer).fontFamily || 'sans-serif'
+    const at = new Map<string, { x: number; y: number; r: number }>()
     for (const p of pts) {
       const n = this.byId.get(p.id)!
       const r = (p.size ?? SIZE[n.label](n)) * z
       const sx = (p.x - v.x) * z + W / 2
       const sy = (p.y - v.y) * z + H / 2
+      at.set(p.id, { x: sx, y: sy, r })
       if (sx < -200 || sx > W + 200 || sy < -40 || sy > H + 40) continue
       const focus = !!near?.has(p.id)
+      const dim = !!near && !focus
+      const raw = this.captionOf(n)
+      // a website's favicon fills its circle, so its name stays underneath
+      const icon = n.label === 'Website' && !!this.favs[n.p.host ?? '']
+      // long page titles only go inside once a source circle is roomy enough to hold a readable phrase
+      if (r >= (n.label === 'Source' ? 20 : 14) && !icon) {
+        const fs = Math.min(15, Math.max(8.5, r * (n.label === 'Category' ? 0.3 : 0.32)))
+        const lh = Math.round(fs * 1.2)
+        const f = `${n.label === 'Category' ? 700 : 600} ${fs}px ${font}`
+        const max = Math.max(1, Math.min(n.label === 'Source' ? 3 : 4, Math.floor((r * 1.5) / lh)))
+        const lines = this.wrap(raw, f, r * (max > 2 ? 1.7 : 1.85), max)
+        const w = Math.max(...lines.map((l) => this.textWidth(l, f)))
+        const h = lines.length * lh
+        const dark = lum(this.colorOf(n)) > 0.45
+        inside.push({ id: p.id, text: lines.join('\n'), x: sx, y: sy - h / 2, up: 0, side: 0, w, h, pri: 0, cls: 'in' + (dark ? ' dk' : ''), dim, fs })
+        continue
+      }
       let pri: number
       let text: string
       let cls: string
       let size = 11.5
       if (n.label === 'Category') {
         pri = 1e6
-        text = n.p.name ?? ''
+        text = raw
         cls = 'h'
         size = 13
       } else if (n.label === 'Concept') {
-        if (!focus && !this.labels && r < 3.2) continue
+        if (!focus && !this.labels && r < 5) continue
         pri = 1e4 + n.degree
-        text = n.p.name ?? ''
+        text = raw
         cls = 'c'
       } else if (n.label === 'Website') {
         if (!focus && !this.labels && z < 0.55) continue
         pri = 5e3 + (n.p.pages ?? 0)
-        text = n.p.host ?? ''
+        text = raw
         cls = 'w'
         size = 10.5
       } else {
         if (!focus && !(this.labels && z > 0.5) && z < 1.3) continue
         pri = 1e3 + (n.p.cited ?? 0)
-        text = short(n.p.title ?? '', 40)
+        text = short(raw, 40)
         cls = 's'
         size = 10.5
       }
       if (focus) pri += 1e7
       const w = this.textWidth(text, `${cls === 'h' ? 700 : 600} ${size}px ${font}`)
-      cand.push({ id: p.id, text, x: sx, y: sy + r + 3, up: sy - r - 18, side: r + 6, w, pri, cls, dim: !!near && !focus })
+      cand.push({ id: p.id, text, x: sx, y: sy + r + 3, up: sy - r - 18, side: r + 6, w, h: 15, pri, cls, dim })
+    }
+    // relationship types along their lines: every one once zoomed in far enough to read, the lit ones always
+    let rcount = 0
+    for (const r of this.rels) {
+      if (!this.onGraphR.has(r.id)) continue
+      const on = this.lit(r)
+      if (!on && z < 0.75) continue
+      const a = at.get(r.a)
+      const b = at.get(r.b)
+      if (!a || !b) continue
+      const dx = b.x - a.x
+      const dy = b.y - a.y
+      const d = Math.hypot(dx, dy) || 1
+      const ux = dx / d
+      const uy = dy / d
+      // the stretch of line between the two circles
+      const x1 = a.x + ux * a.r
+      const y1 = a.y + uy * a.r
+      const x2 = b.x - ux * b.r
+      const y2 = b.y - uy * b.r
+      const mx = (x1 + x2) / 2
+      const my = (y1 + y2) / 2
+      if (mx < -100 || mx > W + 100 || my < -20 || my > H + 20) continue
+      const w = this.textWidth(r.t, `600 9.5px ${font}`) + 10
+      const room = d - a.r - b.r
+      if (room < w + 8 && !on) continue
+      if (!on && ++rcount > 220) continue
+      let rot = (Math.atan2(dy, dx) * 180) / Math.PI
+      if (rot > 90) rot -= 180
+      else if (rot < -90) rot += 180
+      const dimR = (!!this.path || !!this.sel) && !on
+      cand.push({ id: r.id, text: r.t, x: mx, y: my - 7.5, up: my - 7.5, side: 0, w, h: 15, pri: on ? (this.path ? 2e7 : 9e6) : 500, cls: on ? 'r' : 'rr', dim: dimR, rot: room >= w + 8 ? rot : 0 })
     }
     cand.sort((a, b) => b.pri - a.pri)
     const placed: [number, number, number, number][] = []
     const keep = new Set<string>()
-    for (const c of cand) {
-      // under the node, or above it when that spot is taken; community names also try either side
-      const fits = (x: number, y: number) => {
-        const box: [number, number, number, number] = [x - c.w / 2 - 3, y, x + c.w / 2 + 3, y + 15]
-        return placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) ? null : box
-      }
-      const mid = (c.y + c.up) / 2
-      const box =
-        fits(c.x, c.y) ??
-        fits(c.x, c.up) ??
-        (c.cls === 'h' ? (fits(c.x + c.side + c.w / 2, mid) ?? fits(c.x - c.side - c.w / 2, mid)) : null)
-      if (!box) continue
-      c.x = (box[0] + box[2]) / 2
-      c.y = box[1]
-      placed.push(box)
+    const put = (c: L) => {
       keep.add(c.id)
       let el = this.spans.get(c.id)
       if (!el) {
@@ -381,8 +476,36 @@ export class NvlGraph implements AtlasGraph {
       if (el.textContent !== c.text) el.textContent = c.text
       const cls = c.cls + (c.dim ? ' d' : '')
       if (el.className !== cls) el.className = cls
-      el.style.transform = `translate(${(c.x - c.w / 2).toFixed(1)}px,${c.y.toFixed(1)}px)`
-      if (placed.length > 260) break
+      const fs = c.fs ? `${c.fs.toFixed(1)}px` : ''
+      if (el.style.fontSize !== fs) el.style.fontSize = fs
+      el.style.transform = `translate(${(c.x - c.w / 2).toFixed(1)}px,${c.y.toFixed(1)}px)` + (c.rot ? ` rotate(${c.rot.toFixed(1)}deg)` : '')
+    }
+    // captions inside circles always show and keep outside labels off them
+    for (const c of inside) {
+      placed.push([c.x - c.w / 2, c.y, c.x + c.w / 2, c.y + c.h])
+      put(c)
+    }
+    for (const c of cand) {
+      // under the node, or above it when that spot is taken; community names also try either side
+      const fits = (x: number, y: number) => {
+        const half = c.rot ? (Math.abs(Math.cos((c.rot * Math.PI) / 180)) * c.w + Math.abs(Math.sin((c.rot * Math.PI) / 180)) * c.h) / 2 : c.w / 2
+        const tall = c.rot ? (Math.abs(Math.sin((c.rot * Math.PI) / 180)) * c.w + Math.abs(Math.cos((c.rot * Math.PI) / 180)) * c.h) / 2 : 7.5
+        const box: [number, number, number, number] = c.rot ? [x - half, y + 7.5 - tall, x + half, y + 7.5 + tall] : [x - c.w / 2 - 3, y, x + c.w / 2 + 3, y + 15]
+        return placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) ? null : box
+      }
+      const mid = (c.y + c.up) / 2
+      const box =
+        fits(c.x, c.y) ??
+        (c.rot !== undefined ? null : fits(c.x, c.up)) ??
+        (c.cls === 'h' ? (fits(c.x + c.side + c.w / 2, mid) ?? fits(c.x - c.side - c.w / 2, mid)) : null)
+      if (!box) continue
+      if (!c.rot) {
+        c.x = (box[0] + box[2]) / 2
+        c.y = box[1]
+      }
+      placed.push(box)
+      put(c)
+      if (placed.length > 420) break
     }
     for (const [id, el] of this.spans)
       if (!keep.has(id)) {
@@ -451,6 +574,8 @@ export class NvlGraph implements AtlasGraph {
       T = sh ? 112 : 128
       B = Math.max(sh ? 72 : 92, (cover.sheet ?? 0) + 12)
     }
+    if (cover.top) T = Math.max(T, cover.top + 12)
+    if (cover.bottom) B = Math.max(B, cover.bottom + 12)
     return { L, T, R, B }
   }
   /** zoom so `ids` fit the uncovered area, centred on their box or on one node (`on`) */
@@ -523,6 +648,66 @@ export class NvlGraph implements AtlasGraph {
     this.sel = id
     this.restyle()
   }
+  /* ---------- shortest path ---------- */
+
+  /** name and kind of a node, for the path card */
+  describe(id: string) {
+    const n = this.byId.get(id)
+    return n ? { id, label: this.labelOf(n), kind: n.label, ci: n.p.ci } : null
+  }
+  /**
+   * Breadth-first shortest path over every relationship, in either direction, as Neo4j's shortestPath
+   * would find it. Used when the graph API cannot be reached.
+   */
+  localPath(from: string, to: string, maxHops = 10): { nodes: string[]; types: string[] } {
+    if (!this.byId.has(from) || !this.byId.has(to)) return { nodes: [], types: [] }
+    const prev = new Map<string, string>([[from, '']])
+    let frontier = [from]
+    for (let hop = 0; hop < maxHops && frontier.length && !prev.has(to); hop++) {
+      const next: string[] = []
+      for (const id of frontier)
+        for (const o of this.adj.get(id) ?? [])
+          if (!prev.has(o)) {
+            prev.set(o, id)
+            next.push(o)
+          }
+      frontier = next
+    }
+    if (!prev.has(to)) return { nodes: [], types: [] }
+    const nodes = [to]
+    while (nodes[0] !== from) nodes.unshift(prev.get(nodes[0])!)
+    const types = nodes.slice(1).map((b, i) => this.relBetween(nodes[i], b)?.t ?? 'RELATED_TO')
+    return { nodes, types }
+  }
+  private relBetween(a: string, b: string, type?: string) {
+    const ok = (r: ApiRel) => ((r.a === a && r.b === b) || (r.a === b && r.b === a)) && (!type || r.t === type)
+    return this.rels.find(ok) ?? (type ? this.rels.find((r) => (r.a === a && r.b === b) || (r.a === b && r.b === a)) : undefined)
+  }
+  /** Highlight a path (node keys in order, relationship types between them) and frame it. */
+  showPath(nodes: string[], types: string[]) {
+    const known = nodes.filter((id) => this.byId.has(id))
+    if (known.length !== nodes.length || nodes.length < 2) return this.clearPath()
+    const rels = new Set<string>()
+    nodes.slice(1).forEach((b, i) => {
+      const r = this.relBetween(nodes[i], b, types[i])
+      if (r) rels.add((r as ApiRel & { id: string }).id)
+    })
+    this.path = { nodes, rels }
+    this.stopFollow()
+    this.sync()
+    // new nodes (from hidden filters) get a position on the next layout step
+    requestAnimationFrame(() => this.frame(new Set(nodes), (z) => Math.min(z, 1.6)))
+  }
+  clearPath() {
+    if (!this.path) return
+    this.path = null
+    this.sync()
+  }
+  /** node keys of the path on show, for tests */
+  get pathIds() {
+    return this.path?.nodes ?? null
+  }
+
   setHidden(hidden: Set<number>) {
     this.hidden = new Set(hidden)
     this.sync()
@@ -567,7 +752,7 @@ export class NvlGraph implements AtlasGraph {
     const ink3 = col('--ink3')
     this.C = {
       k: this.data.cats.map((_, i) => col(`--k${i + 1}`)),
-      src: col('--ink2'),
+      src: col('--ink3'),
       site: col('--ink'),
       rel: col('--edge-rel'),
       faint: alpha(ink3, 0.42),
@@ -598,7 +783,9 @@ export class NvlGraph implements AtlasGraph {
     const { nvlTargets } = this.nvl.getHits(e, ['node'], { hitNodeMarginWidth: e instanceof PointerEvent && e.pointerType === 'touch' ? 10 : 2 })
     return nvlTargets.nodes[0]?.data.id
   }
-  private open(id: string | undefined) {
+  /** what a click on a node does: the path picker can take it, otherwise its inspector opens */
+  open(id: string | undefined) {
+    if (id && this.hooks.onPick?.(id)) return
     const t = id ? this.target(id) : null
     if (!t) {
       this.hooks.onBackground()

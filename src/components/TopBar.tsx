@@ -215,7 +215,7 @@ function MoreMenu({
         aria-label={themeLabel}
         onClick={(e) => {
           const b = e.currentTarget
-          flipTheme(b, () => setTimeout(() => set(false), 420))
+          flipTheme(b, () => setTimeout(() => set(false), 900))
         }}
       >
         <ThemeIcon />

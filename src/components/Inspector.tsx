@@ -6,7 +6,8 @@ import { Sheet } from '../motion/sheet'
 import { still } from '../motion/spring'
 import { useAtlas } from '../state/atlas'
 import { showInGraph } from '../state/router'
-import { closePane, openConcept, openSite, useUI, type PaneState } from '../state/store'
+import { closePane, openConcept, openSite, startPath, useUI, type PaneState } from '../state/store'
+import type { NvlGraph } from '../graph/nvl'
 import { CatPill, Fav, LevelBadge, Rich, SourceLinks, SourceList } from './bits'
 import { Icon } from './Icon'
 import s from './Inspector.module.css'
@@ -92,6 +93,18 @@ export function Inspector() {
   )
 }
 
+/** Start a shortest path at this node (Neo4j graph only). */
+function PathButton({ id }: { id: string | null | undefined }) {
+  const view = useUI((st) => st.view)
+  if (view !== 'graph' || graphRef.current?.kind !== 'neo4j' || !id) return null
+  return (
+    <button className="btn soft" type="button" id="pathStart" onClick={() => startPath(id)}>
+      <Icon name="route" />
+      Shortest path
+    </button>
+  )
+}
+
 function Head({ chips, title }: { chips: ReactNode; title: ReactNode }) {
   return (
     <div className={s.ph}>
@@ -158,10 +171,13 @@ function ConceptBody({ c, view }: { c: Concept; view: string }) {
           Read in chapter
         </a>
         {view === 'graph' ? (
-          <button className="btn soft" type="button" onClick={() => graphRef.current?.focus(c, true)}>
-            <Icon name="focus" />
-            Focus
-          </button>
+          <>
+            <button className="btn soft" type="button" onClick={() => graphRef.current?.focus(c, true)}>
+              <Icon name="focus" />
+              Focus
+            </button>
+            <PathButton id={c.slug} />
+          </>
         ) : (
           <button className="btn soft" type="button" onClick={() => showInGraph(c)}>
             <Icon name="graph" />
@@ -204,6 +220,7 @@ function HubBody({ k }: { k: Category }) {
           <Icon name="book" />
           Read the chapter
         </a>
+        <PathButton id={'k:' + k.slug} />
       </div>
     </>
   )
@@ -259,6 +276,7 @@ function SourceBody({ url }: { url: string }) {
           <Icon name="link" />
           Open page
         </a>
+        <PathButton id={(graphRef.current as NvlGraph | null)?.idFor?.('source', x.url)} />
       </div>
     </>
   )
@@ -283,6 +301,9 @@ function SiteBody({ host }: { host: string }) {
       <SourceLinks list={w.sources.map((x) => ({ t: x.title, u: x.url, w: x.web ? 1 : undefined }))} />
       <p className="sh">Concepts citing it</p>
       <ConceptPills list={w.concepts} />
+      <div className={s.foot}>
+        <PathButton id={'w:' + w.host} />
+      </div>
     </>
   )
 }

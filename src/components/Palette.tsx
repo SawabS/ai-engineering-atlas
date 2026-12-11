@@ -6,7 +6,7 @@ import { project, rubber, still } from '../motion/spring'
 import { useAtlas } from '../state/atlas'
 import { useReadProgress } from '../state/progress'
 import { scrollToConcept } from '../state/router'
-import { closePalette, getState, openConcept, setState, useUI, type NavTab } from '../state/store'
+import { closePalette, getState, openConcept, pickPathEnd, setState, useUI, type NavTab } from '../state/store'
 import { Maker, Segmented } from './bits'
 import { Icon } from './Icon'
 import s from './Palette.module.css'
@@ -34,6 +34,11 @@ function pick(it: Item) {
     return
   }
   const c = it.c!
+  if (view === 'graph' && getState().path?.status === 'pick' && graphRef.current?.kind === 'neo4j') {
+    // picking a shortest path's destination: the search result is the destination
+    pickPathEnd(c.slug)
+    return
+  }
   if (view === 'graph') {
     // search-to-node flight: the camera springs to the node and a pulse ring marks it
     openConcept(c, 'graph', true)

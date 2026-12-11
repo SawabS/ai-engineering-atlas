@@ -1,15 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-import { CatPill, Fav, FavStack, LevelBadge } from '../components/bits'
 import { Icon } from '../components/Icon'
 import { kvars } from '../data/model'
+import { LEVELS } from '../data/types'
 import { GraphEngine } from '../graph/engine'
-import { fetchGraph, graphApi, type RelType } from '../graph/neo4j'
+import { fetchGraph, fetchPath, graphApi, type RelType } from '../graph/neo4j'
 import type { NvlGraph } from '../graph/nvl'
 import { graphRef, type AtlasGraph, type GraphHooks, type Target } from '../graph/types'
 import { buzz } from '../motion/haptics'
 import { SPRING, SpringValue, still } from '../motion/spring'
 import { useAtlas } from '../state/atlas'
-import { closePane, getState, openConcept, openHub, openSite, openSource, setIntroMin, toast, useUI } from '../state/store'
+import { clearPath, closePane, getState, openConcept, openHub, openSite, openSource, pickPathEnd, setIntroMin, setPathResult, toast, useUI } from '../state/store'
 import s from './GraphView.module.css'
 
 /** chips for node labels (not communities) use a neutral tone */
@@ -31,6 +31,76 @@ function Count({ value, className }: { value: number; className?: string }) {
   }, [])
   useEffect(() => sp.current?.to(value), [value])
   return <span ref={el} className={className} />
+}
+
+/** One node of a path: a chip that opens its inspector. */
+function PathChip({ g, id }: { g: NvlGraph; id: string }) {
+  const d = g.describe(id)
+  if (!d) return null
+  const community = d.kind === 'Concept' || d.kind === 'Category'
+  return (
+    <button
+      className="pill"
+      type="button"
+      style={community ? kvars(d.ci ?? 0) : NEUTRAL}
+      title={`:${d.kind}`}
+      onClick={() => {
+        g.open(id)
+        g.focus(id, 'pan')
+      }}
+    >
+      <i />
+      {d.label}
+    </button>
+  )
+}
+
+/** The shortest-path card: picking the destination, then the path step by step. */
+function PathCard({ g }: { g: NvlGraph }) {
+  const path = useUI((st) => st.path)
+  if (!path) return null
+  const hops = (path.nodes?.length ?? 1) - 1
+  return (
+    <section id="pathCard" className={cx(s.path, 'glass thick')} aria-label="Shortest path" aria-live="polite">
+      <div className={s.pathHead}>
+        <p className="eyebrow">Shortest path</p>
+        {path.status === 'done' && (
+          <span className="note" id="pathMeta">
+            {hops} {hops === 1 ? 'step' : 'steps'} · {path.via === 'browser' ? 'found in the browser, Neo4j unreachable' : 'Neo4j shortestPath'}
+          </span>
+        )}
+        <button className={cx('btn', s.pathX)} type="button" id="pathClose" aria-label="Close path" onClick={() => clearPath()}>
+          <Icon name="close" />
+        </button>
+      </div>
+      {path.status === 'pick' && (
+        <div className={s.pathMsg}>
+          <span>From</span>
+          <PathChip g={g} id={path.from} />
+          <span>to a node you click, or one you search for.</span>
+        </div>
+      )}
+      {path.status === 'loading' && <p className={s.pathMsg}>Asking Neo4j for the shortest path</p>}
+      {path.status === 'none' && (
+        <div className={s.pathMsg}>
+          <span>No path within 10 steps between</span>
+          <PathChip g={g} id={path.from} />
+          <span>and</span>
+          {path.to && <PathChip g={g} id={path.to} />}
+        </div>
+      )}
+      {path.status === 'done' && path.nodes && path.types && (
+        <ol className={s.pathList} id="pathList">
+          {path.nodes.map((id, i) => (
+            <li key={id}>
+              {i > 0 && <span className={s.relType}>{path.types![i - 1]}</span>}
+              <PathChip g={g} id={id} />
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  )
 }
 
 /** Long-press (480 ms, as in the design guide) without stealing the tap that follows. */
@@ -55,6 +125,31 @@ export function GraphView() {
   const [showSite, setShowSite] = useState(true)
   const [relX, setRelX] = useState<Record<'CITES' | 'HOSTED_ON', boolean>>({ CITES: true, HOSTED_ON: true })
   const nvlg = mode === 'neo4j' ? (engine as NvlGraph | null) : null
+  const path = useUI((st) => st.path)
+
+  // shortest path: Neo4j answers through the graph API; if it cannot, the browser searches the same graph
+  useEffect(() => {
+    if (!nvlg) return
+    if (!path) return nvlg.clearPath()
+    if (path.status === 'loading' && path.to) {
+      const { from, to } = path
+      let live = true
+      fetchPath(from, to)
+        .then((r) => {
+          if (!Array.isArray(r.nodes) || !Array.isArray(r.types)) throw new Error('unexpected path payload')
+          return { nodes: r.nodes, types: r.types, via: 'neo4j' as const }
+        })
+        .catch(() => ({ ...nvlg.localPath(from, to), via: 'browser' as const }))
+        .then((r) => {
+          if (live) setPathResult({ from, to, ...r, status: r.nodes.length > 1 ? 'done' : 'none' })
+        })
+      return () => {
+        live = false
+      }
+    }
+    if (path.status === 'done' && path.nodes && path.types) nvlg.showPath(path.nodes, path.types)
+    else nvlg.clearPath()
+  }, [nvlg, path])
   const [hidden, setHidden] = useState<Set<number>>(() => new Set())
   const [labels, setLabels] = useState(false)
   const [showM, setShowM] = useState(true)
@@ -71,8 +166,13 @@ export function GraphView() {
     const { x, y } = pos.current
     const w = el.offsetWidth
     const h = el.offsetHeight
-    el.style.left = `${Math.max(8, x + 18 + w > innerWidth - 8 ? x - w - 16 : x + 18)}px`
-    el.style.top = `${Math.max(70, y + 18 + h > innerHeight - 8 ? y - h - 14 : y + 18)}px`
+    // centred above the pointer like a heading for the node; below it when the top bar is in the way
+    el.style.left = `${Math.min(innerWidth - w - 8, Math.max(8, x - w / 2))}px`
+    el.style.top = `${y - h - 22 < 70 ? y + 24 : y - h - 22}px`
+  }
+  const unhover = () => {
+    hovRef.current = null
+    setHov(null)
   }
   useLayoutEffect(() => {
     if (hov) place()
@@ -89,12 +189,15 @@ export function GraphView() {
         const p = getState().pane
         // a search pick on a phone opens the sheet at its 46% detent: frame the node above it
         const sheet = innerWidth <= 680 && p?.kind === 'concept' && p.peek ? Math.round(innerHeight * 0.46) : 0
-        return { intro: !getState().introMin, pane: !!p, sheet }
+        const card = document.getElementById('pathCard')?.getBoundingClientRect()
+        const legend = innerWidth > 860 ? document.getElementById('legend')?.getBoundingClientRect() : undefined
+        return { intro: !getState().introMin, pane: !!p, sheet, top: card?.bottom, bottom: legend ? innerHeight - legend.top : undefined }
       },
-      onConcept: (n) => n.c && openConcept(n.c, 'graph'),
-      onHub: (n) => n.k && openHub(n.k),
-      onSource: (n) => n.src && openSource(n.src.url),
-      onSite: (n) => n.site && openSite(n.site),
+      // a click opens the inspector, so the hover header steps aside
+      onConcept: (n) => (unhover(), n.c && openConcept(n.c, 'graph')),
+      onHub: (n) => (unhover(), n.k && openHub(n.k)),
+      onSource: (n) => (unhover(), n.src && openSource(n.src.url)),
+      onSite: (n) => (unhover(), n.site && openSite(n.site)),
       onBackground: () => closePane(),
       onHover: (n, x, y) => {
         pos.current = { x, y }
@@ -107,6 +210,12 @@ export function GraphView() {
         if (zRead.current) zRead.current.textContent = Math.round(z * 100) + '%'
       },
       onReveal: (ci) => reveal.current(ci),
+      onPick: (id) => {
+        const p = getState().path
+        if (p?.status !== 'pick') return false
+        if (id !== p.from) pickPathEnd(id)
+        return true
+      },
     }
     const mount = (x: AtlasGraph) => {
       g = x
@@ -144,6 +253,7 @@ export function GraphView() {
       if (e.key === 'Escape') {
         hovRef.current = null
         setHov(null)
+        if (getState().path) clearPath()
       }
     }
     addEventListener('keydown', esc)
@@ -332,6 +442,7 @@ export function GraphView() {
           </a>
         </div>
       </div>
+      {nvlg && path && <PathCard g={nvlg} />}
       <div className={cx(s.legend, 'glass thick')} id="legend" aria-label="Communities" role="group">
         <div className="chips" id="legendChips">
           {data.cats.map((k) => (
@@ -462,61 +573,34 @@ export function GraphView() {
           <Icon name="spark" />
         </button>
       </div>
+      {/* hover: a node header (its label and name), not a card; the inspector holds the details */}
       <div ref={card} className={cx(s.gcard, !!hov && s.on)} id="gcard" role="tooltip" aria-hidden="true">
         {hov?.hub && hov.k && (
           <>
-            <div className={s.meta}>
-              <CatPill cat={hov.k} />
-              <span className="note">{hov.k.items.length} concepts</span>
-            </div>
+            <span className={s.lab} style={kvars(hov.k.i) as CSSProperties}>:Category</span>
             <h3>{hov.k.head}</h3>
-            <p>{hov.k.dim}</p>
-            <p className={s.hint}>Click to explore this community</p>
+            <span className={s.sub}>{hov.k.items.length} concepts</span>
           </>
         )}
         {hov && !hov.hub && hov.c && (
           <>
-            <div className={s.meta}>
-              <CatPill cat={data.cats[hov.c.ci]} />
-              <LevelBadge level={hov.c.level} />
-            </div>
+            <span className={s.lab} style={kvars(hov.c.ci) as CSSProperties}>:{data.cats[hov.c.ci].name.replace(/\s/g, '')}</span>
             <h3>{hov.c.name}</h3>
-            <p>{hov.c.summary}</p>
-            <div className={s.meta}>
-              <FavStack c={hov.c} />
-              <span className="note">
-                {hov.c.sources.length} sources · {hov.c.rel.length} links
-              </span>
-            </div>
-            <p className={s.hint}>Click to open · Double-click to focus · Drag to pin</p>
+            <span className={s.sub}>{LEVELS[hov.c.level]}</span>
           </>
         )}
         {hov?.src && (
           <>
-            <div className={s.meta}>
-              <span className="badge num">:Source</span>
-              {hov.src.web && <span className="badge">web</span>}
-            </div>
+            <span className={s.lab} style={NEUTRAL}>:Source</span>
             <h3>{hov.src.title}</h3>
-            <div className={s.meta}>
-              <Fav url={hov.src.url} size={14} />
-              <span className="note">
-                {hov.src.host} · cited by {svc.source(hov.src.url)?.concepts.length ?? 0}
-              </span>
-            </div>
-            <p className={s.hint}>Click for details · Drag to pin</p>
+            <span className={s.sub}>{hov.src.host}</span>
           </>
         )}
         {hov?.site && (
           <>
-            <div className={s.meta}>
-              <span className="badge num">:Website</span>
-            </div>
+            <span className={s.lab} style={NEUTRAL}>:Website</span>
             <h3>{hov.site}</h3>
-            <p className="note">
-              {svc.site(hov.site)?.sources.length ?? 0} cited pages · {svc.site(hov.site)?.concepts.length ?? 0} concepts
-            </p>
-            <p className={s.hint}>Click for details · Drag to pin</p>
+            <span className={s.sub}>{svc.site(hov.site)?.sources.length ?? 0} pages</span>
           </>
         )}
       </div>

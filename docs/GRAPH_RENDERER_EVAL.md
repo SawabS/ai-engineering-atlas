@@ -95,7 +95,7 @@ The graph now includes every cited page (`:Source`, 744) and the website each pa
 
 **Licence and privacy.** NVL's licence allows use only with Neo4j Aura or Neo4j's commercial products. The site only draws what the Neo4j graph API returns, and NVL runs with `disableTelemetry: true`, so it sends nothing to Segment.
 
-**Setup.** The layout is NVL's `forceDirected` on the GPU (WebGL2), clustered by community, and the renderer is NVL's WebGL renderer. Without WebGL2, NVL falls back to its CPU layout and canvas renderer, and the minimap is hidden. Node labels are a DOM layer drawn by the app (priority order and box collision, as in the canvas engine), so WebGL's lack of captions costs nothing. The camera is the app's spring camera driving `setZoomAndPan`. NVL's zoom is in device pixels, so the camera converts at that boundary. One pointer layer handles click, double-click or double-tap, drag-to-pin, pan with fling, wheel and pinch for mouse, pen and touch. NVL's own handlers are mouse only, so only `HoverInteraction` and `KeyboardInteraction` are used from them.
+**Setup.** The layout is NVL's `forceDirected` on the GPU (WebGL2), clustered by community, and the renderer is NVL's WebGL renderer. Without WebGL2, NVL falls back to its CPU layout and canvas renderer, and the minimap is hidden. Captions are a DOM layer drawn by the app, so WebGL's lack of text costs nothing. Like Neo4j Browser, a node's caption sits inside its circle once the circle is big enough on screen (wrapped, ellipsised, dark text on light colours), and each relationship's type is written along its line in a gap once zoomed in; zoomed out, names sit under the nodes with priority order and box collision, as in the canvas engine. The camera is the app's spring camera driving `setZoomAndPan`. NVL's zoom is in device pixels, so the camera converts at that boundary. One pointer layer handles click, double-click or double-tap, drag-to-pin, pan with fling, wheel and pinch for mouse, pen and touch. NVL's own handlers are mouse only, so only `HoverInteraction` and `KeyboardInteraction` are used from them.
 
 **Numbers.** Same method as above (`bench/measure.mjs`, adapted to wait for the NVL layout). 390 × 844 at DPR 3, touch, the CPU throttled 4x, Intel iGPU, all 1,205 nodes, medians of 3 runs:
 
@@ -111,7 +111,7 @@ Two changes got there. With NVL's canvas renderer at 4x, drag ran at 17 fps, pin
 
 | Interaction | NVL view |
 |---|---|
-| Hover card | Yes, for concepts, hubs, source pages and websites |
+| Hover header | Yes: a label chip and the name for concepts, hubs, source pages and websites (the inspector holds the details) |
 | Inspector on click | Yes, plus new `:Source` and `:Website` inspectors |
 | Hub inspector | Yes |
 | Drag-to-pin | Yes. The first pin turns clustering off, because NVL's cluster forces move pinned nodes. "Release pinned nodes" turns it back on. |
@@ -122,7 +122,8 @@ Two changes got there. With NVL's canvas renderer at 4x, drag ran at 17 fps, pin
 | Fit around floating UI | Yes, the same safe area as the canvas engine |
 | Labels toggle | Yes, every concept, plus source titles when zoomed in |
 | `RELATED_TO` dashed edges | No. NVL draws solid lines, so `RELATED_TO` gets its own colour and width, and the legend shows a solid line in this view. |
-| Relationship captions on the selected node | Partial. The selected node's relationships are highlighted, but WebGL draws no captions. |
+| Relationship captions | Yes. Every relationship type is written along its line once zoomed in, and the selected node's or the shortest path's always. |
+| Shortest path | Yes. "Shortest path" in any inspector, then click a node or pick one in search: Neo4j `shortestPath` (up to 10 hops), or a breadth-first search in the browser if the API is unreachable. |
 | Keys `+`, `-`, `0` | Yes, on the focused graph. Arrow keys and Tab move between nodes (NVL `KeyboardInteraction`), and Enter opens one. |
 | Minimap | New (NVL), on wide screens with WebGL2 |
 | Search flight with pulse | Yes. NVL's `activated` ring pulses the node. |

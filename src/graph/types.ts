@@ -22,7 +22,16 @@ export interface GraphHooks {
   /** draw only while the graph view is showing */
   isActive(): boolean
   /** areas covered by floating UI, used to fit and focus */
-  covers(): { intro: boolean; pane: boolean; /** px of a phone sheet over the bottom */ sheet?: number }
+  covers(): {
+    intro: boolean
+    pane: boolean
+    /** px of a phone sheet over the bottom */
+    sheet?: number
+    /** px from the top that floating UI covers (the path card) */
+    top?: number
+    /** px from the bottom that floating UI covers (the legend on wide screens) */
+    bottom?: number
+  }
   onConcept(n: Target): void
   onHub(n: Target): void
   onSource?(n: Target): void
@@ -32,6 +41,8 @@ export interface GraphHooks {
   onZoom(z: number): void
   /** a hidden community has to be shown again (search picked one of its concepts) */
   onReveal?(ci: number): void
+  /** a node was clicked; return true to take the click (picking a path's destination) */
+  onPick?(id: string): boolean
 }
 
 /** What the views need from a graph renderer: the canvas engine and the Neo4j (NVL) view both implement it. */

@@ -15,6 +15,17 @@ export type PaneState =
   | { kind: 'site'; host: string }
   | null
 
+/** Shortest path in the Neo4j graph: pick a start, pick a destination, then the result. */
+export interface PathState {
+  from: string
+  to?: string
+  status: 'pick' | 'loading' | 'done' | 'none'
+  nodes?: string[]
+  types?: string[]
+  /** "browser" when Neo4j could not be reached and the path was found locally */
+  via?: 'neo4j' | 'browser'
+}
+
 export interface UIState {
   view: View
   /** chapter open in the reader (kept when leaving the reader) */
@@ -22,6 +33,7 @@ export interface UIState {
   /** index of the section being read, -1 for the chapter hero */
   active: number
   pane: PaneState
+  path: PathState | null
   palette: { open: boolean; tab: NavTab; focus?: boolean; nonce: number }
   aboutOpen: boolean
   moreOpen: boolean
@@ -52,6 +64,7 @@ let state: UIState = {
   chapter: null,
   active: -1,
   pane: null,
+  path: null,
   palette: { open: false, tab: 'chap', nonce: 0 },
   aboutOpen: false,
   moreOpen: false,
@@ -103,6 +116,19 @@ export function openSource(url: string) {
 }
 export function openSite(host: string) {
   setState({ pane: { kind: 'site', host } })
+}
+/** Start a path at a node key; the inspector closes so the graph is free to pick from. */
+export function startPath(from: string) {
+  setState({ path: { from, status: 'pick' }, pane: null })
+}
+export function pickPathEnd(to: string) {
+  setState((s) => (s.path && to !== s.path.from ? { path: { from: s.path.from, to, status: 'loading' } } : {}))
+}
+export function setPathResult(r: Omit<PathState, 'status'> & { status: 'done' | 'none' }) {
+  setState((s) => (s.path?.from === r.from && s.path.to === r.to ? { path: r } : {}))
+}
+export function clearPath() {
+  setState({ path: null })
 }
 export function closePane() {
   setState({ pane: null })

@@ -77,3 +77,6 @@
 :global(html:not([data-view=graph])[data-scrolled]) .edgefx.top{opacity:1}
 @media (max-width:860px){:global(html:not([data-view=graph])) .edgefx.bot{opacity:1}}
 @media (max-width:680px){:global(html[data-pane]) .edgefx.bot{display:none}}
+/* the sun/moon morph keeps pace with the unhurried theme reveal (src/motion/theme.ts) */
+.themeBtn :global(.sunmoon) :global(.disc),.themeBtn :global(.sunmoon) :global(.cut),.mi :global(.sunmoon) :global(.disc),.mi :global(.sunmoon) :global(.cut){transition-duration:.95s;transition-timing-function:cubic-bezier(.45,0,.15,1)}
+.themeBtn :global(.sunmoon) :global(.rays),.mi :global(.sunmoon) :global(.rays){transition-duration:.95s,.7s;transition-timing-function:cubic-bezier(.45,0,.15,1)}
