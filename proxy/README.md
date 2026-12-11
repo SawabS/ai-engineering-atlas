@@ -18,8 +18,10 @@ Set `ATLAS_ORIGINS` (comma separated) to change that.
 1. Create a free AuraDB instance at https://console.neo4j.io and save the credentials file.
 2. In the repository root, copy `.env.neo4j.example` to `.env.neo4j` (gitignored) and fill it in.
 3. `npm run graph:load` loads `data/` into Aura (idempotent; run it again after `data/` changes).
-4. Deploy this folder: `cd proxy && npx vercel deploy --prod`, with the environment variables
-   `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD` set in the Vercel project.
+4. Run `npx vercel login` once, then `bash scripts/neo4j/deploy-proxy.sh`. The script links this
+   folder to a Vercel project, sets `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE`
+   from `.env.neo4j` (each value goes in on stdin and is never printed), deploys to production, checks
+   `/api/health` and prints the API address.
 5. Set the repository variable `ATLAS_GRAPH_API` to `https://<project>.vercel.app/api`. The Pages build
    passes it to the site as `VITE_GRAPH_API`.
 
