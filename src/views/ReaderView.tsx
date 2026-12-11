@@ -206,7 +206,9 @@ function ConceptSection({ c, cats }: { c: Concept; cats: Category[] }) {
           </span>
         </a>
       </h2>
-      <p className={s.sum}>{c.summary}</p>
+      <p className={s.sum} data-card>
+        {c.summary}
+      </p>
       <p className={s.body}>
         <Rich text={c.body} />
       </p>

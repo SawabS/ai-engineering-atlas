@@ -91,7 +91,7 @@ export function App() {
     return () => removeEventListener('keydown', onKey)
   }, [])
 
-  useEffect(() => startLight({ cards: '.card', glass: '.glass' }), [])
+  useEffect(() => startLight({ cards: '.card,[data-card]', glass: '.glass' }), [])
 
   // test and console hooks, same names as v1
   useEffect(() => {

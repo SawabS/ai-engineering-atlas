@@ -25,7 +25,44 @@
 .concept h2 a{color:inherit;text-decoration:none}
 .anchor{opacity:0;margin-inline-start:6px;color:var(--ink3);font-weight:400;transition:opacity .2s var(--ease)}
 .concept:hover h2 .anchor,.concept h2 a:focus-visible .anchor{opacity:1}
-.sum{font-size:19px;line-height:1.55;color:var(--ink);font-weight:500;letter-spacing:-.005em;padding-inline-start:16px;border-inline-start:3px solid var(--k)}
+/* The call-out: a raised card in the chapter's colour. Depth comes from a bevel (light top edge,
+   dark bottom edge), a coloured shadow and a glowing spine. It tilts up into place as it scrolls in
+   (a scroll-driven animation, run by the compositor) and catches the pointer's rim light. */
+.sum{position:relative;isolation:isolate;font-size:19px;line-height:1.55;color:var(--ink);font-weight:500;letter-spacing:-.005em;
+  margin-block:4px 6px;padding:18px 20px 18px 26px;border-radius:18px;
+  border:1px solid color-mix(in srgb,var(--k) 26%,var(--rim));
+  background:
+    linear-gradient(180deg,color-mix(in srgb,#fff 7%,transparent),transparent 42%),
+    linear-gradient(160deg,color-mix(in srgb,var(--k) 16%,var(--cA)),color-mix(in srgb,var(--k) 7%,var(--cB)));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb,#fff 16%,transparent),
+    inset 0 -1px 0 color-mix(in srgb,var(--ink) 7%,transparent),
+    0 1px 2px var(--sh-lift),
+    0 14px 30px -12px color-mix(in srgb,var(--k) 38%,transparent),
+    0 28px 56px -28px var(--sh-lift);
+  transform-origin:50% 100%;
+  transition:translate .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease)}
+.sum::before{content:"";position:absolute;inset-inline-start:11px;top:14px;bottom:14px;width:4px;border-radius:4px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--k) 70%,#fff),var(--k));
+  box-shadow:0 0 12px color-mix(in srgb,var(--k) 55%,transparent)}
+.sum::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--k) 22%,transparent),transparent 60%);
+  transition:opacity .42s var(--ease)}
+.sum:global(.lit)::after{opacity:1}
+@media (hover:hover) and (pointer:fine){
+  .sum:global(.lit){translate:0 -2px;border-color:color-mix(in srgb,var(--k) 45%,var(--rim));
+    box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 20%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--ink) 7%,transparent),
+      0 2px 4px var(--sh-lift),0 20px 40px -12px color-mix(in srgb,var(--k) 45%,transparent),0 36px 70px -30px var(--sh-lift)}
+}
+@keyframes sumIn{from{transform:perspective(900px) rotateX(18deg) translateY(16px) scale(.965)}to{transform:none}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .sum{animation:sumIn linear both;animation-timeline:view();animation-range:entry 5% cover 35%}
+  }
+}
+@media (prefers-reduced-motion:reduce){.sum{transition:none}}
+@media (prefers-contrast:more){.sum::after{display:none}.sum{border-color:var(--ink3)}}
+@media (forced-colors:active){.sum::before{background:CanvasText;box-shadow:none}}
 .body{font-size:17.5px;line-height:1.75;color:var(--ink2)}
 .lbl{margin-top:6px}
 .actions{display:flex;gap:6px;flex-wrap:wrap}

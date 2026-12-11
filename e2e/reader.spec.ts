@@ -369,3 +369,41 @@ test.describe('reading time, position and progress', () => {
     await expect(page.locator('#palres [role=option]').filter({ hasText: 'Python' })).not.toContainText('% read')
   })
 })
+
+test.describe('call-out cards', () => {
+  test('the summary is a raised card that tilts in on scroll and lights under the pointer', async ({ open, page, hasTouch }) => {
+    await open('read-agents')
+    const card = page.locator('#c-the-agent-loop [data-card]')
+    await card.scrollIntoViewIfNeeded()
+    const st = await card.evaluate((el) => {
+      const cs = getComputedStyle(el)
+      const anim = el.getAnimations()[0] as CSSAnimation | undefined
+      return {
+        radius: parseFloat(cs.borderTopLeftRadius),
+        shadows: cs.boxShadow.split(/,(?![^(]*\))/).length,
+        timeline: anim?.timeline?.constructor.name ?? null,
+        viewTimelines: 'ViewTimeline' in window,
+      }
+    })
+    expect(st.radius).toBeGreaterThanOrEqual(12)
+    expect(st.shadows).toBeGreaterThanOrEqual(4)
+    // the entrance tilt is a scroll-driven animation where the browser has view timelines
+    if (st.viewTimelines) expect(st.timeline).toBe('ViewTimeline')
+    // a pointer (or a tap on touch) lights the card
+    const b = (await card.boundingBox())!
+    if (hasTouch) await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2)
+    else await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2)
+    await expect(card).toHaveClass(/\blit\b/)
+  })
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' })
+    test('the card stays still', async ({ open, page }) => {
+      await open('read-agents')
+      const card = page.locator('#c-the-agent-loop [data-card]')
+      await card.scrollIntoViewIfNeeded()
+      expect(await card.evaluate((el) => el.getAnimations().length)).toBe(0)
+      expect(await card.evaluate((el) => getComputedStyle(el).transform)).toBe('none')
+    })
+  })
+})
