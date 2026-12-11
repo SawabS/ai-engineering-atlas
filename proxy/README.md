@@ -24,6 +24,10 @@ deployment protection.
    folder to a Vercel project, sets `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE`
    from `.env.neo4j` (each value goes in on stdin and is never printed), deploys to production, checks
    `/api/health` and prints the API address.
+   Deploying with the CLI from inside this repository also connects the GitHub repo to the Vercel
+   project, and Vercel would then build the repository root (the site, which has no `api/`) as the
+   API's production on every push. The root `vercel.json` turns those git deployments off, so the API
+   only changes when this script runs.
 5. Set the repository variable `ATLAS_GRAPH_API` to `https://<project>.vercel.app/api`. The Pages build
    passes it to the site as `VITE_GRAPH_API`.
 
