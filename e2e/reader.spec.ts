@@ -37,7 +37,7 @@ test.describe('reader and navigator', () => {
     await expect(page.locator('#ctxS')).toHaveText('Chapter overview')
     await page.evaluate(() => document.getElementById('c-llm-as-a-judge')!.scrollIntoView())
     await expect(page.locator('#ctxS')).toHaveText('LLM as a Judge')
-    await expect(page.locator('#openSearch')).toHaveAttribute('aria-label', /Reading Evals, LLM as a Judge/)
+    await expect(page.locator('#openSearch')).toHaveAccessibleName(/^Search and jump\. Reading 07 · Evals LLM as a Judge/)
   })
 
   test('phone navigator: Reading marker, tabs, picks and drag to dismiss', async ({ open, page }) => {

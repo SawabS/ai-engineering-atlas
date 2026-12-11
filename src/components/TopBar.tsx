@@ -113,7 +113,7 @@ export function TopBar() {
   return (
     <>
       <header className={s.topbar}>
-        <a className={cx(s.isle, s.brand, 'glass thick')} href="#graph" aria-label="AI Engineering Atlas, home">
+        <a className={cx(s.isle, s.brand, 'glass thick')} href="#graph">
           <svg viewBox="0 0 26 26" aria-hidden="true">
             <circle cx="13" cy="13" r="5.2" fill="var(--k1)" />
             <circle cx="4.2" cy="6" r="2.6" fill="var(--k4)" />
@@ -156,7 +156,6 @@ export function TopBar() {
             type="button"
             id="openSearch"
             aria-haspopup="dialog"
-            aria-label={view === 'read' && cat ? `Search and jump. Reading ${cat.name}${active >= 0 ? ', ' + big : ''}` : undefined}
             onClick={() => openPalette()}
           >
             <Icon name="search" />
@@ -165,8 +164,10 @@ export function TopBar() {
               <span className={s.sm}>Search concepts</span>
               <span className={s.xs}>Search</span>
             </span>
-            <span className={s.ctx} aria-hidden="true">
-              <small id="ctxK">{cat ? `${cat.num} · ${cat.name}` : ''}</small>
+            {/* the accessible name is the visible text, so speech users can say what they see */}
+            {view === 'read' && cat && <span className="vh">Search and jump. Reading </span>}
+            <span className={s.ctx}>
+              <small id="ctxK">{cat ? `${cat.num} · ${cat.name}` : ''}</small>{' '}
               <b id="ctxS" ref={ctxS}>
                 {cat ? big : ''}
               </b>

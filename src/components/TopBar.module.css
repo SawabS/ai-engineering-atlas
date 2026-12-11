@@ -37,7 +37,7 @@
   .infoBtn,.themeBtn{display:none}.morebtn{display:inline-flex}
 }
 @media (prefers-reduced-transparency:reduce) and (max-width:860px){.topbar{background:var(--glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media (max-width:520px){.brand>span{display:none}.brand{padding-inline:12px}.sbtn kbd{display:none}.sbtn{gap:8px;padding-inline:10px;font-size:14px}.sbtn .lbl .lg{display:none}.sbtn .lbl .sm{display:inline}}
+@media (max-width:520px){.brand>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.brand{padding-inline:12px}.sbtn kbd{display:none}.sbtn{gap:8px;padding-inline:10px;font-size:14px}.sbtn .lbl .lg{display:none}.sbtn .lbl .sm{display:inline}}
 @media (max-width:400px){.sbtn .lbl .sm{display:none}.sbtn .lbl .xs{display:inline}}
 
 /* More menu */

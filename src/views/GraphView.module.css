@@ -18,7 +18,7 @@
 .legend{position:absolute;z-index:5;inset-inline-start:var(--gap);bottom:var(--gap);max-width:min(560px,calc(100vw - 2*var(--gap) - 210px));padding:12px;border-radius:22px;display:grid;gap:8px}
 .legend :global(.chips){gap:6px}.legend :global(.chips)>*{flex:none}
 .legend :global(.pill)[aria-pressed=false]{opacity:.45;background:transparent;filter:saturate(.3)}
-.cnt{opacity:.7;font-weight:500}
+.cnt{font-weight:500}
 .rel{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .relLabel{margin-inline-end:4px}
 .rbtn{display:inline-flex;align-items:center;gap:7px;min-height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--rim);background:var(--card);font:600 11px var(--font-mono);letter-spacing:.04em;color:var(--ink2);cursor:pointer}
