@@ -1,11 +1,11 @@
-/* Phone tab bar: exactly three tabs, minimises to the leading corner on scroll down (iOS 26 pattern). */
-.dock{position:fixed;z-index:38;bottom:var(--bot);left:0;transform:translateX(calc(50vw - 50%));display:none;align-items:center;gap:2px;padding:5px;border-radius:999px;transition:transform .55s var(--ease)}
-.dock :global(.btn){flex-direction:column;gap:2px;font-size:11px;width:76px;min-width:0;min-height:54px;padding:4px 6px;border-radius:26px;overflow:hidden;transition:width .5s var(--ease),padding .5s var(--ease),opacity .25s var(--ease),background .25s var(--ease),color .25s var(--ease)}
-.t{display:block;max-height:16px;line-height:16px;transition:max-height .4s var(--ease),opacity .2s var(--ease)}
-.dock.min{transform:translateX(var(--gap))}
-.dock.min :global(.btn):not([aria-pressed=true]){width:0;padding-inline:0;opacity:0;pointer-events:none}
-.dock.min :global(.btn)[aria-pressed=true]{width:54px}
-.dock.min .t{max-height:0;opacity:0}
-.dock :global(.btn) :global(.i){transition:transform .5s var(--ease)}.dock.min :global(.btn) :global(.i){transform:scale(1.12)}
+/* Phone tab bar: exactly three tabs, minimises to the leading corner on scroll down (iOS 26 pattern).
+   --m is a snappy spring from Dock.tsx: 0 open, 1 minimised. Nothing here transitions on a timer. */
+.dock{--m:0;position:fixed;z-index:38;bottom:var(--bot);left:0;transform:translateX(calc((50vw - 50%) * (1 - var(--m)) + var(--gap) * var(--m)));display:none;align-items:center;gap:2px;padding:5px;border-radius:999px}
+.dock :global(.btn){flex-direction:column;gap:2px;font-size:11px;width:76px;min-width:0;min-height:54px;padding:4px 6px;border-radius:26px;overflow:hidden;transition:background .25s var(--ease),color .25s var(--ease)}
+.dock :global(.btn):not([aria-pressed=true]){width:calc(76px * (1 - var(--m)));padding-inline:calc(6px * (1 - var(--m)));opacity:calc(1 - 2 * var(--m))}
+.dock :global(.btn)[aria-pressed=true]{width:calc(76px - 22px * var(--m))}
+.t{display:block;max-height:calc(16px * (1 - var(--m)));line-height:16px;opacity:calc(1 - 2 * var(--m))}
+.dock.min :global(.btn):not([aria-pressed=true]){pointer-events:none}
+.dock :global(.btn) :global(.i){transform:scale(calc(1 + .12 * var(--m)))}
 @media (max-width:860px){.dock{display:flex}}
 @media (max-width:680px){:global(html[data-pane]) .dock{display:none}}

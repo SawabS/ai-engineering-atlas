@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { SPRING, SpringValue } from '../motion/spring'
 import { go } from '../state/router'
 import { useUI, type View } from '../state/store'
 import { Icon, type IconName } from './Icon'
@@ -13,12 +14,25 @@ const TABS: [View, IconName, string][] = [
 /**
  * Tab bar on phones. It minimises to the leading corner while scrolling down and returns on
  * scroll up, near the top, at the end, on tap, or when it receives focus.
+ * The minimise is one snappy spring (0 open, 1 minimised) written to --m; CSS maps it to
+ * position, tab widths and label fade, so a reversal mid-flight keeps its velocity.
  */
 export function Dock() {
   const view = useUI((st) => st.view)
   const [min, setMin] = useState(false)
   const minRef = useRef(false)
   minRef.current = min
+  const nav = useRef<HTMLElement>(null)
+  const spring = useRef<SpringValue | null>(null)
+
+  useLayoutEffect(() => {
+    const el = nav.current
+    if (!el) return
+    const sv = new SpringValue(0, (m) => el.style.setProperty('--m', m.toFixed(4)), SPRING.snappy)
+    spring.current = sv
+    return () => sv.stop()
+  }, [])
+  useEffect(() => spring.current?.to(min ? 1 : 0), [min])
 
   useEffect(() => setMin(false), [view])
 
@@ -46,6 +60,7 @@ export function Dock() {
 
   return (
     <nav
+      ref={nav}
       className={`${s.dock} ${min ? s.min : ''} glass thick`}
       aria-label="Views"
       data-min={min || undefined}

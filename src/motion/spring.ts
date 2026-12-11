@@ -1,9 +1,15 @@
+import { spring, type KeyframeGenerator } from 'motion'
+
 /**
- * Glass & Spring physics, typed port of v1 motion.js.
+ * Glass & Spring physics.
  *
  * Presets are [stiffness, damping] with unit mass. Everything that follows a finger
  * (sheets, dock, camera, progress fill) runs on these springs, never on fixed-duration tweens.
- * The integrator sub-steps at 8 ms so results match v1 at any frame rate.
+ *
+ * Single values (sheet height, dock state) follow Motion's (motion.dev) analytic spring: see SpringValue.
+ * Coupled systems keep a hand-written integrator with fixed 8 ms sub-steps (springStep):
+ * the graph camera (screen-space pan plus log-zoom, handing off to a fling glide) and the
+ * liquid capsule (level plus a travelling wave, in one rAF loop). See docs/MIGRATION_V2.md.
  */
 export type SpringPreset = readonly [stiffness: number, damping: number]
 
@@ -12,6 +18,15 @@ export const SPRING = {
   snappy: [260, 26],
   dots: [70, 13.5],
 } as const satisfies Record<string, SpringPreset>
+
+/** A preset as a Motion transition: same stiffness and damping, mass 1. */
+export const springTransition = ([stiffness, damping]: SpringPreset, velocity?: number) => ({
+  type: 'spring' as const,
+  stiffness,
+  damping,
+  mass: 1,
+  ...(velocity != null && { velocity }),
+})
 
 const reduceMq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null
 /** true when the user prefers reduced motion: springs jump straight to their target */
@@ -43,51 +58,70 @@ export function springStep<T extends Record<string, number>>(
   return moving
 }
 
-/** One animated number with its own rAF loop that stops when settled. */
+/**
+ * One animated number on Motion's spring (the analytic solution behind `animate`'s type: "spring").
+ * Only the generator is used, about 2 KB, driven by one rAF loop that stops when it settles.
+ * An interrupted spring hands its exact velocity to the next one. Reduced motion jumps to the target.
+ */
 export class SpringValue {
-  private s = { p: 0, v: 0, t: 0 }
+  private p: number
+  private t: number
+  private gen: KeyframeGenerator<number> | null = null
+  private t0 = 0
   private frame = 0
   constructor(
     value: number,
     private apply: (v: number) => void,
     public preset: SpringPreset = SPRING.snappy,
   ) {
-    this.s = { p: value, v: 0, t: value }
+    this.p = this.t = value
     apply(value)
   }
   get value() {
-    return this.s.p
+    return this.p
   }
   get target() {
-    return this.s.t
+    return this.t
+  }
+  /** true while the spring is moving */
+  get running() {
+    return this.frame !== 0
+  }
+  /** current velocity in units per second */
+  get velocity() {
+    return this.gen?.velocity?.(performance.now() - this.t0) ?? 0
   }
   to(t: number, { velocity, now = false }: { velocity?: number; now?: boolean } = {}) {
-    this.s.t = t
-    if (velocity != null) this.s.v = velocity
+    this.t = t
     if (now || still()) return this.set(t)
-    this.run()
+    const v = velocity ?? this.velocity
+    if (t === this.p && !v) return this.stop()
+    const [stiffness, damping] = this.preset
+    const d = Math.abs(t - this.p)
+    this.gen = spring({ keyframes: [this.p, t], stiffness, damping, mass: 1, velocity: v, restDelta: Math.max(0.0005, d * 0.0005), restSpeed: Math.max(0.005, d * 0.005) })
+    this.t0 = performance.now()
+    if (!this.frame) this.frame = requestAnimationFrame(this.tick)
   }
   set(v: number) {
     this.stop()
-    this.s.p = this.s.t = v
-    this.s.v = 0
+    this.p = this.t = v
     this.apply(v)
   }
   stop() {
     cancelAnimationFrame(this.frame)
     this.frame = 0
+    this.gen = null
   }
-  private run() {
-    if (this.frame) return
-    let last = performance.now()
-    const tick = (t: number) => {
-      const dt = Math.min(0.05, (t - last) / 1000)
-      last = t
-      const on = springStep(this.s, [['p', 'v', 't']], this.preset, dt)
-      this.apply(this.s.p)
-      this.frame = on ? requestAnimationFrame(tick) : 0
-    }
-    this.frame = requestAnimationFrame(tick)
+  private tick = (now: number) => {
+    const g = this.gen
+    if (!g) return void (this.frame = 0)
+    const { value, done } = g.next(Math.max(0, now - this.t0))
+    this.p = done ? this.t : value
+    this.apply(this.p)
+    if (done) {
+      this.gen = null
+      this.frame = 0
+    } else this.frame = requestAnimationFrame(this.tick)
   }
 }
 
@@ -102,6 +136,10 @@ export const nearest = (stops: number[], aim: number) =>
 
 /**
  * Graph camera: spring toward a target (x, y and log-zoom on `gentle`), or a decaying glide after a fling.
+ *
+ * This stays a hand-written integrator rather than three Motion values: the pan spring runs in
+ * screen space (x·z), so its units change with the zoom spring on every sub-step, and a fling
+ * hands its velocity to the glide and back. Separate Motion animations cannot share that state.
  */
 export class Camera {
   x = 0

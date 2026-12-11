@@ -14,6 +14,7 @@
     "test:legacy": "python3 tests/t4.py && python3 tests/t8.py"
   },
   "dependencies": {
+    "motion": "^15.0.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
