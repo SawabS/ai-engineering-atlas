@@ -10,31 +10,54 @@ Every concept has a summary, an explanation, cross-links and 3 to 4 official sou
 
 Designed and built by **Sawab Sarkavri** ([@SawabS](https://github.com/SawabS)).
 
+## v2: Vite + TypeScript + React 19
+
+The app moved from a single HTML file to a framework (see [`docs/MIGRATION_V2.md`](docs/MIGRATION_V2.md) for decisions, parity results and open items). v1 is kept, unchanged, in `legacy/`.
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npm run build        # dist/, base /ai-engineering-atlas/ (override with ATLAS_BASE=/)
+npm run typecheck
+npx playwright install chromium
+npm run test:e2e     # builds, then Playwright Test at 320/390/820/1440, dark/light/reduced motion, axe-core
+```
+
 ## Repository layout
 
 ```
-index.html                 built single-file app (open directly in a browser)
-src/template.html          app source: CSS, markup and JS, with a /*__DATA__*/ placeholder
+index.html                 Vite entry
+src/
+  main.tsx, App.tsx        bootstrap, routing, keys, document state
+  data/                    schema (types.ts), derived model (model.ts), static JSON loading (load.ts)
+  services/atlas.ts        data access for views and future AI features: getConcept, search, related
+  state/                   UI store, hash router, atlas context
+  graph/engine.ts          canvas force graph: physics, camera, drawing, gestures (typed port of v1)
+  motion/                  Glass & Spring springs, camera, bottom sheet, rim light, theme reveal
+  components/              top bar, More menu, inspector, navigator, about, dock, shared bits
+  views/                   GraphView, TableView, ReaderView (+ CSS Modules)
+  styles/                  tokens.css and components.css, ported verbatim from v1
+e2e/                       Playwright Test specs and fixtures
 data/concepts_final.json   final knowledge base (concepts, levels, bodies, sources, related)
+data/categories.json       chapter meta, generated from data/content/meta.py
 data/favs.json             base64 favicons keyed by host
 data/hosts.json            source domains
-data/content/*.py          authored concept content (common.py, c01_03.py, c04_05.py, c06_09.py) and chapter meta (meta.py)
+data/content/*.py          authored concept content and chapter meta (meta.py)
 data/research/             original concept list (csv/json), Firecrawl search results, link verification
 scripts/load.py            validates authored content against the CSV and writes data/research/concepts.json
 scripts/finalize.py        merges search results and verification into data/concepts_final.json
-scripts/build.py           inlines the data into src/template.html and writes index.html
-tests/                     Playwright checks (phone, tablet, desktop, themes, reduced motion, interactions)
+scripts/build.py           writes data/categories.json and the v1 single file legacy/index.html
+legacy/                    v1: template.html and the built single-file index.html
+tests/                     v1 Playwright checks in Python (run against legacy/index.html)
 docs/UI_UX_Design_Guide.md the "Glass & Spring" design and motion system
-docs/AGENT_PROMPT.md       handoff brief for migrating to a framework and next UI work
+docs/AGENT_PROMPT.md       handoff brief: framework migration and next UI work
+docs/MIGRATION_V2.md       what changed in v2 and what is not at parity yet
 ```
 
-## Build and test
+## Data pipeline
 
-```bash
-python3 scripts/build.py                       # regenerates index.html
-pip install playwright && playwright install chromium
-python3 tests/t4.py                            # desktop + phone regression
-python3 tests/t8.py                            # navigator, theme, dock, light mode
-```
+`data/` is the source of truth. After editing content: `python3 scripts/load.py`, `python3 scripts/finalize.py`, then `python3 scripts/build.py` (or `npm run data`). The Vite app reads `data/*.json` directly at build time.
 
-The next step is described in [`docs/AGENT_PROMPT.md`](docs/AGENT_PROMPT.md): move the app to a proper framework while keeping the data pipeline and design system.
+## Deploy
+
+`.github/workflows/pages.yml` builds on every push to `main` and deploys to GitHub Pages once the repository variable `PAGES_ENABLED` is `true` and Pages is set to "GitHub Actions". Pages on a free plan needs a public repository.

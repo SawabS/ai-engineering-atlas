@@ -1,0 +1,126 @@
+import { useSyncExternalStore } from 'react'
+import type { Category, Concept } from '../data/types'
+
+export type View = 'graph' | 'table' | 'read'
+export type Theme = 'dark' | 'light'
+export type NavTab = 'page' | 'chap'
+
+export type PaneState =
+  | { kind: 'concept'; c: Concept; from: View }
+  | { kind: 'hub'; k: Category }
+  | null
+
+export interface UIState {
+  view: View
+  /** chapter open in the reader (kept when leaving the reader) */
+  chapter: number | null
+  /** index of the section being read, -1 for the chapter hero */
+  active: number
+  pane: PaneState
+  palette: { open: boolean; tab: NavTab; focus?: boolean; nonce: number }
+  aboutOpen: boolean
+  moreOpen: boolean
+  theme: Theme
+  introMin: boolean
+  toasts: { id: number; text: string }[]
+  /** scroll the document after the next render (route changes) */
+  scroll: ({ to: 'top' } | { to: 'concept'; slug: string }) & { n: number } | null
+}
+
+const readTheme = (): Theme => {
+  try {
+    return (document.documentElement.dataset.theme as Theme) || (localStorage.getItem('atlas-theme') as Theme) || 'dark'
+  } catch {
+    return 'dark'
+  }
+}
+const readIntro = () => {
+  try {
+    return localStorage.getItem('atlas-intro') === 'min' || innerWidth <= 860
+  } catch {
+    return innerWidth <= 860
+  }
+}
+
+let state: UIState = {
+  view: 'graph',
+  chapter: null,
+  active: -1,
+  pane: null,
+  palette: { open: false, tab: 'chap', nonce: 0 },
+  aboutOpen: false,
+  moreOpen: false,
+  theme: readTheme() === 'light' ? 'light' : 'dark',
+  introMin: readIntro(),
+  toasts: [],
+  scroll: null,
+}
+const listeners = new Set<() => void>()
+
+export const getState = () => state
+export function setState(patch: Partial<UIState> | ((s: UIState) => Partial<UIState>)) {
+  const p = typeof patch === 'function' ? patch(state) : patch
+  let changed = false
+  for (const k in p) if ((p as Record<string, unknown>)[k] !== (state as unknown as Record<string, unknown>)[k]) changed = true
+  if (!changed) return
+  state = { ...state, ...p }
+  listeners.forEach((f) => f())
+}
+export function subscribe(f: () => void) {
+  listeners.add(f)
+  return () => {
+    listeners.delete(f)
+  }
+}
+export function useUI<T>(select: (s: UIState) => T): T {
+  return useSyncExternalStore(subscribe, () => select(state))
+}
+
+/* ---------- actions ---------- */
+
+let toastId = 0
+export function toast(text: string, ms = 3200) {
+  const id = ++toastId
+  setState((s) => ({ toasts: [...s.toasts, { id, text }] }))
+  setTimeout(() => setState((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), ms)
+}
+
+export function openConcept(c: Concept, from?: View) {
+  setState((s) => ({
+    pane: { kind: 'concept', c, from: from ?? (s.pane?.kind === 'concept' ? s.pane.from : s.view) },
+  }))
+}
+export function openHub(k: Category) {
+  setState({ pane: { kind: 'hub', k } })
+}
+export function closePane() {
+  setState({ pane: null })
+}
+
+export function openPalette(o: { tab?: NavTab; focus?: boolean } = {}) {
+  setState((s) => ({
+    palette: { open: true, tab: o.tab ?? (s.view === 'read' ? 'page' : 'chap'), focus: o.focus, nonce: s.palette.nonce + 1 },
+  }))
+}
+export function closePalette() {
+  setState((s) => ({ palette: { ...s.palette, open: false } }))
+}
+
+export function setTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme
+  try {
+    localStorage.setItem('atlas-theme', theme)
+  } catch {
+    /* storage can be blocked */
+  }
+  setState({ theme })
+}
+
+export function setIntroMin(min: boolean) {
+  try {
+    localStorage.setItem('atlas-intro', min ? 'min' : '')
+  } catch {
+    /* storage can be blocked */
+  }
+  setState({ introMin: min })
+}

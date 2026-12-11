@@ -1,10 +1,10 @@
 # Agent brief: AI Engineering Atlas, v2
 
-You are continuing work on **AI Engineering Atlas** (this repository). Read `README.md`, `docs/UI_UX_Design_Guide.md` and `src/template.html` before writing code. Credit line on every page: "Designed and built by Sawab Sarkavri", with a GitHub icon linking to https://github.com/SawabS.
+You are continuing work on **AI Engineering Atlas** (this repository). Read `README.md`, `docs/UI_UX_Design_Guide.md` and `legacy/template.html` (v1) before writing code. v2 source is in `src/`. Credit line on every page: "Designed and built by Sawab Sarkavri", with a GitHub icon linking to https://github.com/SawabS.
 
 ## Where things stand
 
-v1 is a single self-contained HTML file (`index.html`, ~550 KB) built from `src/template.html` plus inlined JSON (`scripts/build.py`). It works and is tested, but the single file now limits iteration: there are no components, no module boundaries, no hot reload, and the data is embedded in the page. The data pipeline in `data/` and `scripts/` is the source of truth and must be preserved. `data/concepts_final.json` holds 244 concepts and 854 verified sources; `data/favs.json` holds 200 favicons.
+v1 is a single self-contained HTML file (now `legacy/index.html`, ~550 KB) built from `legacy/template.html` plus inlined JSON (`scripts/build.py`). It works and is tested, but the single file now limits iteration: there are no components, no module boundaries, no hot reload, and the data is embedded in the page. The data pipeline in `data/` and `scripts/` is the source of truth and must be preserved. `data/concepts_final.json` holds 244 concepts and 854 verified sources; `data/favs.json` holds 200 favicons.
 
 v1 features you must keep (behaviour parity first, then improve):
 
@@ -16,6 +16,8 @@ v1 features you must keep (behaviour parity first, then improve):
 6. **Design system.** Glass & Spring tokens (`light-dark()`), IBM Plex Sans/Mono, spring presets `gentle [120,20]` and `snappy [260,26]`, View Transition theme reveal, pointer rim light, `prefers-reduced-motion`, `prefers-reduced-transparency` and `forced-colors` support.
 
 ## Task 1: migrate to a framework
+
+> Status, 11 December 2026: landed on `main` (Vite + TypeScript + React 19, CSS Modules). Open items are listed in [`MIGRATION_V2.md`](MIGRATION_V2.md): Motion is not adopted yet, there is no lockfile, the graph renderer evaluation is still to do, and Pages deploy waits for a visibility decision.
 
 - Stack: **Vite + TypeScript + React 19** (or SvelteKit if you can justify it in one paragraph in the PR). Use CSS Modules or vanilla-extract with the existing tokens ported verbatim. Do not use Tailwind defaults that override the token system.
 - Motion: **Motion (motion.dev)** springs mapped to the two presets. Keep physics-based gestures (sheet, dock, camera) as springs, never fixed-duration tweens.

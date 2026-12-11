@@ -1,0 +1,60 @@
+/* Top bar: islands on desktop, one glass capsule on phones. Ported from v1. */
+.topbar{position:fixed;z-index:40;inset:var(--top) var(--gap) auto;display:flex;gap:10px;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.isle{display:flex;align-items:center;gap:4px;height:var(--bar-h);padding:0 7px;border-radius:calc(var(--bar-h)/2);flex:none}
+.isle.grow{flex:1;min-width:0;isolation:isolate}
+.brand{display:flex;align-items:center;gap:10px;padding-inline:12px 14px;font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand svg{width:26px;height:26px;flex:none}.brand small{display:block;font:500 11px var(--font-mono);color:var(--ink3);letter-spacing:.02em}
+.sbtn{all:unset;box-sizing:border-box;flex:1;min-width:0;position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:12px;color:var(--ink3);cursor:pointer;font-size:14.5px;font-weight:500;border-radius:999px;transition:color .3s var(--ease)}
+.sbtn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.sbtn svg{flex:none}.sbtn .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbtn .lbl .sm,.sbtn .lbl .xs{display:none}
+:global(html[data-view=read]) .sbtn,:global(html[data-view=table]) .sbtn{color:var(--ink2)}
+/* scroll progress: the whole search island fills with colour, driven by a spring */
+.fillWrap{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;--p:0;opacity:0;transition:opacity .45s var(--ease)}
+:global(html[data-view=read]) .fillWrap,:global(html[data-view=table]) .fillWrap{opacity:1}
+.fill{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 26%,transparent),color-mix(in srgb,var(--c3) 40%,transparent));clip-path:inset(0 calc((1 - var(--p))*100%) 0 0)}
+.edge{position:absolute;top:6px;bottom:6px;width:3px;border-radius:3px;left:calc(var(--p)*100% - 5px);opacity:min(1,calc(var(--p)*14));background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c3) 90%,#fff 10%),transparent);box-shadow:0 0 10px color-mix(in srgb,var(--c3) 70%,transparent)}
+:global(html[data-view=read]) .fill{background:linear-gradient(90deg,color-mix(in srgb,var(--fk,var(--c1)) 20%,transparent),color-mix(in srgb,var(--fk,var(--c3)) 46%,transparent))}
+:global(html[data-view=read]) .edge{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--fk,var(--c3)) 85%,#fff 15%),transparent);box-shadow:0 0 10px color-mix(in srgb,var(--fk,var(--c3)) 70%,transparent)}
+/* reader context: "chapter · current section" replaces the search label */
+.morebtn{display:none}.morebtn[aria-expanded=true]{background:var(--glass-press)}
+.sbtn .ctx,.sbtn .chev{display:none}
+.ctx{min-width:0;line-height:1.18}
+.ctx small{display:block;font:600 10.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx b{display:block;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;will-change:transform}
+:global(html[data-view=read]) .sbtn .ctx{display:block;flex:1}
+:global(html[data-view=read]) .sbtn .lbl,:global(html[data-view=read]) .sbtn kbd{display:none}
+:global(html[data-view=read]) .sbtn .chev{display:flex;color:var(--ink3);transition:transform .42s var(--ease)}
+:global(html[data-view=read]) .sbtn:active .chev{transform:translateY(2px)}
+@media (max-width:860px){
+  .views{display:none}.brand small{display:none}
+  /* compact: one glass capsule (brand, search, more) instead of separate islands */
+  .topbar{gap:0;padding:4px;border-radius:calc(var(--bar-h)/2 + 4px);pointer-events:auto;background:var(--glass-thick);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(180%);backdrop-filter:blur(var(--glass-blur)) saturate(180%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),0 12px 34px var(--glass-shade),0 1px 3px var(--glass-shade)}
+  .topbar .isle{height:calc(var(--bar-h) - 8px);background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 2px}
+  .topbar .isle::before,.topbar .isle::after{display:none}
+  .topbar .isle.grow{background:var(--glass-press);margin-inline:2px;padding:0}
+  .topbar .brand{padding-inline:8px 10px}
+  .infoBtn,.themeBtn{display:none}.morebtn{display:inline-flex}
+}
+@media (prefers-reduced-transparency:reduce) and (max-width:860px){.topbar{background:var(--glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:520px){.brand>span{display:none}.brand{padding-inline:12px}.sbtn kbd{display:none}.sbtn{gap:8px;padding-inline:10px;font-size:14px}.sbtn .lbl .lg{display:none}.sbtn .lbl .sm{display:inline}}
+@media (max-width:400px){.sbtn .lbl .sm{display:none}.sbtn .lbl .xs{display:inline}}
+
+/* More menu */
+.menu{position:fixed;z-index:80;top:calc(var(--top) + var(--bar-h) + 10px);inset-inline-end:var(--gap);width:min(280px,calc(100vw - 2*var(--gap)));padding:8px;border-radius:24px;display:grid;gap:2px;background:var(--glass-solid);border:1px solid var(--glass-edge);box-shadow:0 24px 60px var(--glass-shade),0 2px 6px var(--glass-shade);transform-origin:calc(100% - 24px) -8px}
+.menu:not([hidden]){animation:pop .36s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.9)}}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:16px;background:none;color:var(--ink);font-weight:600;font-size:15px;text-align:start;cursor:pointer}
+.mi:hover,.mi:focus-visible{background:var(--glass-press)}.mi .mt{flex:1}.mi .mv{font-weight:500;color:var(--ink3);font-size:14px}
+.mi :global(.i),.mi :global(.sunmoon){width:20px;height:20px;color:var(--ink2)}
+:global(html:not([data-view=graph])) .introMi{display:none}
+.msep{height:1px;background:var(--sep);margin:6px 10px}
+.menu :global(.maker){padding:6px 10px 4px;font-size:12.5px}
+
+/* scroll edge effect: content softens under the floating bars instead of colliding with them */
+.edgefx{position:fixed;inset-inline:0;z-index:34;pointer-events:none;opacity:0;transition:opacity .35s var(--ease)}
+.edgefx.top{top:0;height:calc(var(--top) + var(--bar-h) + 22px);background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 92%,transparent) 30%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.edgefx.bot{bottom:0;height:calc(var(--bot) + 84px);background:linear-gradient(to top,color-mix(in srgb,var(--bg) 88%,transparent) 20%,transparent)}
+:global(html:not([data-view=graph])[data-scrolled]) .edgefx.top{opacity:1}
+@media (max-width:860px){:global(html:not([data-view=graph])) .edgefx.bot{opacity:1}}
+@media (max-width:680px){:global(html[data-pane]) .edgefx.bot{display:none}}

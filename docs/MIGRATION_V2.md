@@ -1,0 +1,47 @@
+# v2: framework migration (Task 1)
+
+This note stands in for the pull request the brief asks for; the work was pushed straight to `main` at Sawab's request.
+
+## Stack
+
+Vite + TypeScript + React 19, CSS Modules. No Tailwind.
+
+- **Tokens** are ported verbatim into `src/styles/tokens.css` and the shared Glass & Spring components (`.glass`, `.card`, `.btn`, `.pill`, `.badge`, `.switch`, sources, credit line, dialogs) into `src/styles/components.css`. Those two files are global on purpose: they are the design system. Everything view-specific lives in a `*.module.css` next to its component, ported from v1 rule by rule.
+- **Data** is loaded as static JSON straight from `data/` with dynamic imports, so it is code-split: `concepts_final.json` and `categories.json` load first, `favs.json` (about 230 KB) arrives in its own chunk and sources show monograms until it lands. Types: `src/data/types.ts` (`Concept`, `Source`, `Category`, `Atlas`).
+- **`atlas` service** (`src/services/atlas.ts`): `getConcept`, `getCategory`, `related`, `search`. The navigator already uses it, so an assistant panel or MCP-backed features can be added without touching views (Task 3 hook).
+- **Graph**: the custom canvas renderer is a typed module, `src/graph/engine.ts`. Same forces, constants, camera, drawing, label collision and gestures as v1. React owns everything around it (intro, legend, tools, hover card).
+- **Routing**: v1 hash routes are unchanged (`#graph`, `#table`, `#read-<chapter>`, `#c-<concept>`). Clean paths were not added because GitHub Pages has no SPA fallback.
+- **Pipeline**: `scripts/build.py` now also writes `data/categories.json` (from `data/content/meta.py`) for the app, and still writes v1 to `legacy/index.html`. That output is byte-identical to the old root `index.html`.
+
+## Behaviour parity
+
+The flows of `tests/t3.py`, `t4.py` and `t8.py` were run against the v2 bundle and v1 side by side. All of them returned the same results, with no console errors: palette, pin by drag, wheel zoom, legend toggles, keys 1, 2 and 3, the deep link landing at 92 px, the phone inspector sheet at 86%, the hover card, the community inspector, table filter and sort (5 rows, ascending), the navigator jump, the theme from the More menu, the dock minimising and restoring, the phone navigator's Reading marker and picks, chapter switching, and drag to dismiss.
+
+Each image shows v1 on the left and v2 on the right.
+
+Desktop reader:
+
+![Desktop reader, v1 left, v2 right](screenshots/compare/desktop-read-v1-v2.webp)
+
+Phone graph:
+
+![Phone graph, v1 left, v2 right](screenshots/compare/phone-graph-v1-v2.webp)
+
+Phone reader:
+
+![Phone reader, v1 left, v2 right](screenshots/compare/phone-read-v1-v2.webp)
+
+More v2 screens are in `docs/screenshots/v2/`. The graph layout differs between runs because the simulation seeds node positions randomly, as v1 does.
+
+## Not at parity, or not done yet
+
+1. **Motion (motion.dev) is not adopted yet.** The package could not be installed in the environment this was built in (no registry access). The springs are v1's own physics, ported to typed modules (`src/motion/spring.ts`, `sheet.ts`): the same `gentle [120,20]` and `snappy [260,26]` presets, with every gesture (sheet, dock, camera, progress fill) still on springs and never on fixed-duration tweens. Swapping in Motion is a contained change behind those modules.
+2. **No lockfile.** For the same reason there is no `package-lock.json`; CI uses `npm install`. Commit the lockfile from the first local install.
+3. **Graph renderer evaluation** (d3-force in a Web Worker plus Sigma.js or NVL) is not done. Notes so far: d3-force (ISC) and Sigma.js (MIT) are permissive. NVL (`@neo4j-nvl/base`) ships under its own `LICENSE.txt` rather than an open-source licence and collects usage telemetry unless `disableTelemetry` is set, so it needs a licence review before adoption. 60 fps on a mid-range phone has not been measured.
+4. **Phone chapter drawer and "On this page" sheet** (`.side.open`, `.rtools`, `.sheetlist`) were not ported. They were already hidden in v1 by `display:none!important`, and the navigator replaced them.
+5. **Deploy**: `.github/workflows/pages.yml` builds on every push. Its deploy job waits for the repository variable `PAGES_ENABLED=true`, because Pages on a free plan needs a public repository and visibility is Sawab's decision.
+6. **Verification gap**: Vite, `@types/react`, `@playwright/test` and `@axe-core/playwright` were not installable while building. The app was bundled and tested with esbuild and Python Playwright (the same source, CSS Modules and JSON chunks), and the TypeScript outside React was type-checked. The first real `vite build`, `tsc` and Playwright Test plus axe run happens in `.github/workflows/ci.yml`.
+
+## Tests
+
+`e2e/*.spec.ts` (Playwright Test) runs at 320, 390, 820 and 1440 px, in dark and light themes and with reduced motion, and fails on any console error. It covers views, routing, the graph, table, reader, navigator, chrome, touch-target sizes and axe-core (WCAG 2.2 AA tags). The Python checks in `tests/` still run against `legacy/index.html`.

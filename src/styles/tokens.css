@@ -1,0 +1,45 @@
+/* Glass & Spring tokens and base, ported verbatim from v1 (legacy/template.html). */
+/* VOICE: calm, precise, Apple-grade glass over a dark field; a study atlas, not a dashboard.
+   IDEA: a Neo4j browser for knowledge: nodes, communities and relationships you can grab, plus a reading room.
+   PICTURE: the live force graph fills the first screen; nine community hubs with 244 concept nodes.
+   COLOUR and TYPE: Glass & Spring tokens, Neo4j's node palette for the nine communities, IBM Plex Sans and Mono.
+   LAYOUT: fixed glass top bar of islands; graph full-bleed; table and reader in a 1180px column with sidebars. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F5F6F8,#070709);--bg2:light-dark(#FFFFFF,#0B0B0E);--card:light-dark(#FFFFFF,#111115);
+  --cA:light-dark(#FFFFFF,#17171C);--cB:light-dark(#FFFFFF,#111115);--well:light-dark(#EEF1F6,#0C0C10);
+  --ink:light-dark(#111114,#FFFFFF);--ink2:light-dark(#44474F,#C4C6CE);--ink3:light-dark(#5F636D,#9A9CA6);
+  --rim:light-dark(rgba(10,26,46,.12),rgba(255,255,255,.09));--sep:light-dark(rgba(10,26,46,.10),rgba(255,255,255,.08));
+  --shc:light-dark(rgba(0,0,0,.05),transparent);--shc2:light-dark(rgba(0,0,0,.07),transparent);
+  --sh-lift:light-dark(rgba(0,0,0,.10),rgba(0,0,0,.6));--sh-float:rgba(0,0,0,.25);
+  --accent:#1A66DB;--on-accent:#FFFFFF;--accent-glow:rgba(26,102,219,.6);--focus:light-dark(#0A5BC4,#6AA8FF);
+  --c1:light-dark(#1A66DB,#3D8BFF);--c2:light-dark(#C2410C,#FF7A45);--c3:light-dark(#00805A,#2EE6A8);--warn:light-dark(#8A5A00,#F7C843);
+  --glass:light-dark(rgba(255,255,255,.64),rgba(18,18,24,.58));--glass-thick:light-dark(rgba(255,255,255,.84),rgba(18,18,24,.80));
+  --glass-solid:light-dark(#FBFCFE,#15151B);--glass-edge:light-dark(rgba(10,26,46,.11),rgba(255,255,255,.14));
+  --glass-hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.10));--glass-spec:light-dark(rgba(255,255,255,1),rgba(255,255,255,.34));
+  --glass-spec2:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));--glass-shade:light-dark(rgba(0,0,0,.08),rgba(0,0,0,.45));
+  --glass-press:light-dark(rgba(26,102,219,.09),rgba(255,255,255,.09));--glass-blur:24px;
+  --beam:light-dark(rgba(26,102,219,.13),rgba(120,180,255,.18));--beam-rim:light-dark(rgba(26,102,219,.6),rgba(255,255,255,.85));
+  --shine:light-dark(rgba(26,102,219,.55),rgba(255,255,255,.95));--shineT:light-dark(rgba(0,128,90,.35),rgba(61,139,255,.45));
+  --glow:light-dark(rgba(26,102,219,.06),rgba(255,255,255,.07));--scrim:light-dark(rgba(0,0,0,.28),rgba(0,0,0,.6));
+  /* Neo4j node palette: fill (both themes) and a text-safe tone */
+  --k1:#4C8EDA;--k2:#C990C0;--k3:#57C7E3;--k4:#F79767;--k5:#8DCC93;--k6:#569480;--k7:#FFC454;--k8:#F16667;--k9:#DA7194;
+  --t1:light-dark(#1F5FAD,#7FB0EE);--t2:light-dark(#86487E,#E0B5D8);--t3:light-dark(#16728A,#8ADCF0);--t4:light-dark(#A84A1C,#FFB48F);
+  --t5:light-dark(#2D7434,#A9DDAD);--t6:light-dark(#2E6B58,#86C7B0);--t7:light-dark(#835C00,#FFD480);--t8:light-dark(#B02223,#FF9A9B);--t9:light-dark(#A1365F,#F0A3BE);
+  --edge-rel:light-dark(rgba(60,64,80,.34),rgba(200,205,220,.30));
+  --ease:cubic-bezier(.16,1,.3,1);
+  --r:22px;--r-sm:14px;--r-lg:28px;--gap:12px;--max:1180px;--bar-h:52px;--top:max(var(--gap),env(safe-area-inset-top));--bot:max(var(--gap),env(safe-area-inset-bottom));
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mesh:16%;
+}
+:root[data-theme=light]{color-scheme:light;--mesh:9%}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 40px)}
+body{margin:0;min-height:100dvh;font-size:15px;line-height:1.5;overflow-x:clip;
+  background:radial-gradient(60% 50% at 30% 15%,color-mix(in srgb,var(--c1) var(--mesh),transparent),transparent 60%),radial-gradient(50% 45% at 85% 30%,color-mix(in srgb,var(--c3) calc(var(--mesh)*.75),transparent),transparent 60%),radial-gradient(45% 45% at 60% 90%,color-mix(in srgb,var(--c2) calc(var(--mesh)*.75),transparent),transparent 60%),var(--bg);background-attachment:fixed}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}code,kbd{font-family:var(--font-mono)}[hidden]{display:none!important}
+::selection{background:color-mix(in srgb,var(--focus) 30%,transparent)}
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+a{color:var(--focus)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

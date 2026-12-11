@@ -1,14 +1,21 @@
-"""Inline data/concepts_final.json and data/favs.json into src/template.html -> index.html."""
+"""Build outputs from data/.
+
+1. data/categories.json: chapter meta from data/content/meta.py, read by the Vite app (src/data/load.ts).
+2. legacy/index.html: the v1 single-file app, legacy/template.html with the data inlined.
+"""
 import json,sys,pathlib
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'data/content'))
 from meta import CATS
 C=json.load(open(ROOT/'data/concepts_final.json'))
 F=json.load(open(ROOT/'data/favs.json'))
+(ROOT/'data/categories.json').write_text(json.dumps(CATS,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+print(len(CATS),'categories ->',ROOT/'data/categories.json')
 data={'cats':CATS,'concepts':[{k:c[k] for k in ('cat','name','level','summary','body','sources','related')} for c in C]}
 js=('window.ATLAS='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';window.FAVS='+json.dumps(F,separators=(',',':'))+';').replace('</','<\\/')
-t=(ROOT/'src/template.html').read_text(encoding='utf-8')
+t=(ROOT/'legacy/template.html').read_text(encoding='utf-8')
 assert '/*__DATA__*/' in t
 out=t.replace('/*__DATA__*/',js)
-(ROOT/'index.html').write_text(out,encoding='utf-8')
-print(len(out)//1024,'KB ->',ROOT/'index.html')
+(ROOT/'legacy').mkdir(exist_ok=True)
+(ROOT/'legacy/index.html').write_text(out,encoding='utf-8')
+print(len(out)//1024,'KB ->',ROOT/'legacy/index.html')

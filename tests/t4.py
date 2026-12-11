@@ -1,6 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
-URL="file://"+str(__import__("pathlib").Path(__file__).resolve().parents[1]/"index.html")
+URL="file://"+str(__import__("pathlib").Path(__file__).resolve().parents[1]/"legacy"/"index.html")
 errs=[]
 async def mk(b,w,h,theme='dark',hash='',rm='no-preference',mobile=False):
   ctx=await b.new_context(viewport={'width':w,'height':h},reduced_motion=rm,is_mobile=mobile,has_touch=mobile)

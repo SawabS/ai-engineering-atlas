@@ -1,6 +1,6 @@
 import asyncio,sys
 from playwright.async_api import async_playwright
-URL="file://"+str(__import__("pathlib").Path(__file__).resolve().parents[1]/"index.html")
+URL="file://"+str(__import__("pathlib").Path(__file__).resolve().parents[1]/"legacy"/"index.html")
 W=int(sys.argv[1]) if len(sys.argv)>1 else 390;H=int(sys.argv[2]) if len(sys.argv)>2 else 844
 async def main():
     async with async_playwright() as p:

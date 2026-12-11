@@ -1,6 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
-URL="file://"+str(__import__("pathlib").Path(__file__).resolve().parents[1]/"index.html")
+URL="file://"+str(__import__("pathlib").Path(__file__).resolve().parents[1]/"legacy"/"index.html")
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch();errs=[]

@@ -1,6 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
-URL="file://"+str(__import__("pathlib").Path(__file__).resolve().parents[1]/"index.html")
+URL="file://"+str(__import__("pathlib").Path(__file__).resolve().parents[1]/"legacy"/"index.html")
 AUD="""()=>{const out=[];const els=[...document.querySelectorAll('a,button,input,[role=option]')].filter(e=>{const r=e.getBoundingClientRect();const cs=getComputedStyle(e);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.opacity!=='0'&&cs.pointerEvents!=='none'&&r.bottom>0&&r.top<innerHeight&&!e.closest('[hidden],[aria-hidden=true]')&&!e.closest('p')});
  for(const e of els){const r=e.getBoundingClientRect();if(r.width<24||r.height<24)out.push((e.id||e.className||e.tagName)+':'+Math.round(r.width)+'x'+Math.round(r.height)+':'+(e.textContent||'').trim().slice(0,20))}return [els.length,out.slice(0,12)]}"""
 async def main():
