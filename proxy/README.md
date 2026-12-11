@@ -10,8 +10,10 @@ database credentials server side. It only runs the fixed, parameterised queries 
 | `GET /api/health` | `{ ok: true }` when the database answers |
 
 Responses are cached at the edge for an hour, and the last good copy is served for up to a week when
-Aura is paused or unreachable (`stale-if-error`). CORS allows https://sawabs.github.io and localhost.
-Set `ATLAS_ORIGINS` (comma separated) to change that.
+Aura is paused or unreachable (`stale-if-error`). The data is public and read-only, so CORS allows any
+origin (`*`). A per-origin header would not work with the edge cache, because Vercel's CDN ignores
+`Vary: Origin`. The address to use is the production domain; per-deployment URLs sit behind Vercel's
+deployment protection.
 
 ## Set up
 

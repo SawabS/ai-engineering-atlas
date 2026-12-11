@@ -3,7 +3,6 @@
 // Credentials stay server side (NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE).
 import neo4j from 'neo4j-driver'
 
-const DEFAULT_ORIGINS = 'https://sawabs.github.io,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173'
 const KEY = /^(k:|c-|s:|w:)[a-z0-9.:-]{1,120}$/
 const LABEL = { 'k:': 'Category', 'c-': 'Concept', 's:': 'Source', 'w:': 'Website' }
 
@@ -64,13 +63,16 @@ async function path(env, from, to) {
   return { from, to, nodes: rec ? rec.get('nodes') : [], types: rec ? rec.get('types') : [] }
 }
 
+// The graph is public, read-only and sent without cookies, so any origin may read it. A single `*` also
+// keeps the edge cache correct: Vercel's CDN ignores `Vary: Origin`, so a per-origin header would be
+// cached for whichever origin asked first and then served to every other one.
+// Set ATLAS_ORIGINS (comma separated) to allow only some origins; then disable edge caching for them.
 function cors(env, req, res) {
-  const allowed = (env.ATLAS_ORIGINS || DEFAULT_ORIGINS).split(',').map((s) => s.trim())
-  const o = req.headers.origin
-  if (o && allowed.includes(o)) {
-    res.setHeader('Access-Control-Allow-Origin', o)
+  if (env.ATLAS_ORIGINS) {
+    const o = req.headers.origin
+    if (o && env.ATLAS_ORIGINS.split(',').map((s) => s.trim()).includes(o)) res.setHeader('Access-Control-Allow-Origin', o)
     res.setHeader('Vary', 'Origin')
-  }
+  } else res.setHeader('Access-Control-Allow-Origin', '*')
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS')
   res.setHeader('Access-Control-Max-Age', '86400')
 }
