@@ -386,6 +386,13 @@ test.describe('call-out cards', () => {
       }
     })
     expect(st.radius).toBeGreaterThanOrEqual(12)
+    // no vertical line: no side border, and no drawn bar beside the text
+    const line = await card.evaluate((el) => {
+      const cs = getComputedStyle(el)
+      const before = getComputedStyle(el, '::before')
+      return { side: cs.borderLeftWidth !== cs.borderTopWidth, bar: before.content !== 'none' && before.content !== 'normal' }
+    })
+    expect(line).toEqual({ side: false, bar: false })
     expect(st.shadows).toBeGreaterThanOrEqual(4)
     // the entrance tilt is a scroll-driven animation where the browser has view timelines
     if (st.viewTimelines) expect(st.timeline).toBe('ViewTimeline')
