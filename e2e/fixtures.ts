@@ -20,8 +20,13 @@ interface AtlasWindow {
 export const test = base.extend<{ theme: Theme; errors: string[]; open: (hash?: string) => Promise<Page> }>({
   theme: ['dark', { option: true }],
   errors: [
-    async ({ page }, use) => {
+    async ({ page, baseURL }, use) => {
       const errors: string[] = []
+      // blocked third-party requests log "Failed to load resource"; our own files must never fail
+      const origin = new URL(baseURL!).origin
+      page.on('response', (r) => {
+        if (r.url().startsWith(origin) && r.status() >= 400) errors.push(`${r.status()} ${r.url()}`)
+      })
       page.on('console', (m) => {
         if (m.type() === 'error' && !m.text().includes('Failed to load resource')) errors.push(m.text())
       })
