@@ -25,7 +25,7 @@ export function ReaderView() {
   const art = useRef<HTMLElement>(null)
   const k = chapter != null ? data.cats[chapter] : null
 
-  // the section being read: the last one whose top has passed 32% of the viewport
+  // the section being read: the last one whose top has passed 32% of the viewport (or the last, at the end)
   useEffect(() => {
     if (view !== 'read') return
     const onScroll = () => {
@@ -34,6 +34,9 @@ export function ReaderView() {
       secs.forEach((el, n) => {
         if (el.getBoundingClientRect().top < innerHeight * 0.32) best = n
       })
+      // at the very end the last section is the one being read, even if its top cannot reach the line
+      const end = document.documentElement.scrollHeight - innerHeight
+      if (secs.length && end > 0 && scrollY >= end - 2) best = secs.length - 1
       if (best !== getState().active) setState({ active: best })
     }
     addEventListener('scroll', onScroll, { passive: true })

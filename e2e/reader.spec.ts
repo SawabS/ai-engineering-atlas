@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test'
 import { expect, isCompact, isPhone, test } from './fixtures'
 
 test.describe('reader and navigator', () => {
@@ -106,6 +107,111 @@ test.describe('reader and navigator', () => {
       }
       await expect(dock).toHaveAttribute('data-min', 'true')
       expect(await dock.evaluate((el) => getComputedStyle(el).getPropertyValue('--m'))).toBe('1.0000')
+    })
+  })
+})
+
+test.describe('liquid capsule', () => {
+  /** Press on the capsule, move horizontally in small paced steps, release. */
+  async function drag(page: Page, dx: number, { step = 4, pause = 12 } = {}) {
+    const box = (await page.locator('#openSearch').boundingBox())!
+    const x = box.x + box.width / 2
+    const y = box.y + box.height / 2
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    const n = Math.max(1, Math.round(Math.abs(dx) / step))
+    for (let i = 1; i <= n; i++) {
+      await page.mouse.move(x + (dx * i) / n, y)
+      await page.waitForTimeout(pause)
+    }
+    await page.mouse.up()
+  }
+  const pageY = (page: Page) => page.evaluate(() => scrollY)
+
+  test('scrubbing moves the page and the section label', async ({ open, page }) => {
+    await open('read-evals')
+    await expect(page.locator('#ctxS')).toHaveText('Chapter overview')
+    await drag(page, 90)
+    await expect.poll(() => pageY(page)).toBeGreaterThan(300)
+    await expect(page.locator('#ctxS')).not.toHaveText('Chapter overview')
+    await expect(page.locator('#pal')).not.toHaveAttribute('open', '')
+    // the slider and the label agree
+    const label = await page.locator('#ctxS').textContent()
+    await expect(page.locator('#scrub')).toHaveAttribute('aria-valuetext', label!)
+    expect(Number(await page.locator('#scrub').getAttribute('aria-valuenow'))).toBeGreaterThan(0)
+  })
+
+  test('tap vs drag: a 5 px move opens the navigator, a 20 px drag scrubs', async ({ open, page }) => {
+    await open('read-evals')
+    await drag(page, 5, { step: 5 })
+    await expect(page.locator('#pal')).toHaveAttribute('open', '')
+    expect(await pageY(page)).toBe(0)
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#pal')).not.toHaveAttribute('open', '')
+    await drag(page, 20)
+    await expect.poll(() => pageY(page)).toBeGreaterThan(0)
+    await page.waitForTimeout(400)
+    await expect(page.locator('#pal')).not.toHaveAttribute('open', '')
+  })
+
+  test('the slider steps by section with arrows, Home and End', async ({ open, page }) => {
+    await open('read-evals')
+    const slider = page.locator('#scrub')
+    await expect(slider).toHaveAttribute('role', 'slider')
+    await expect(slider).toHaveAttribute('aria-valuenow', '0')
+    await expect(slider).toHaveAttribute('aria-valuetext', 'Chapter overview')
+    const max = await slider.getAttribute('aria-valuemax')
+    await slider.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(slider).toHaveAttribute('aria-valuenow', '1')
+    await expect(slider).toHaveAttribute('aria-valuetext', (await page.locator('#ctxS').textContent())!)
+    await expect(page.locator('#ctxS')).not.toHaveText('Chapter overview')
+    expect(await pageY(page)).toBeGreaterThan(200)
+    await page.keyboard.press('ArrowRight')
+    await expect(slider).toHaveAttribute('aria-valuenow', '2')
+    await page.keyboard.press('ArrowLeft')
+    await expect(slider).toHaveAttribute('aria-valuenow', '1')
+    await page.keyboard.press('End')
+    await expect(slider).toHaveAttribute('aria-valuenow', max!)
+    await page.keyboard.press('Home')
+    await expect(slider).toHaveAttribute('aria-valuenow', '0')
+    await expect(slider).toHaveAttribute('aria-valuetext', 'Chapter overview')
+    await expect.poll(() => pageY(page)).toBe(0)
+    await expect(slider).toBeFocused()
+  })
+
+  test('the graph shows no fill and the table fills with progress', async ({ open, page }) => {
+    await open('table')
+    const p = () => page.locator('#fillwrap').evaluate((el) => Number(el.style.getPropertyValue('--p')))
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+    await expect.poll(p).toBeGreaterThan(0.99)
+    await expect(page.locator('#scrub')).toHaveCount(0)
+    await page.evaluate(() => (location.hash = 'graph'))
+    await expect.poll(p).toBe(0)
+    await expect.poll(() => page.locator('#fillwrap').evaluate((el) => getComputedStyle(el).opacity)).toBe('0')
+  })
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' })
+    test('a flat fill with no wave and no animation', async ({ open, page }) => {
+      await open('read-evals')
+      await expect(page.locator('#fillwrap [data-lq=flat]')).toHaveCount(1)
+      await expect(page.locator('#fillwrap [data-wave]')).toHaveCount(0)
+      await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2))
+      // no spring: the level is already at the scroll position
+      const [lvl, want] = await page.evaluate(
+        () =>
+          new Promise<[number, number]>((r) =>
+            requestAnimationFrame(() =>
+              r([
+                Number(document.getElementById('fillwrap')!.style.getPropertyValue('--p')),
+                scrollY / (document.documentElement.scrollHeight - innerHeight),
+              ]),
+            ),
+          ),
+      )
+      expect(Math.abs(lvl - want)).toBeLessThan(0.002)
+      expect(await page.locator('#fillwrap').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0)
     })
   })
 })

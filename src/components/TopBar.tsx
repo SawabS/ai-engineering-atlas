@@ -1,73 +1,15 @@
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react'
 import { useAtlas } from '../state/atlas'
 import { go } from '../state/router'
 import { openPalette, setIntroMin, setState, setTheme, useUI, type View } from '../state/store'
-import { SPRING, still } from '../motion/spring'
+import { still } from '../motion/spring'
 import { spreadTheme } from '../motion/theme'
 import { Maker, Segmented, ThemeIcon } from './bits'
 import { Icon } from './Icon'
+import { LiquidFill } from './LiquidFill'
 import s from './TopBar.module.css'
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ')
-
-/** The search island fills with scroll progress; a critically damped spring trails the scroll position. */
-function useScrollFill(ref: RefObject<HTMLSpanElement | null>, view: View) {
-  useEffect(() => {
-    const w = ref.current
-    if (!w) return
-    const [K, C] = SPRING.gentle
-    let cur = 0, vel = 0, tgt = 0, raf = 0, last = 0
-    const paint = () => w.style.setProperty('--p', Math.min(1, Math.max(0, cur)).toFixed(4))
-    const want = () => {
-      if (view === 'graph') return 0
-      const h = document.documentElement.scrollHeight - innerHeight
-      return h > 8 ? Math.min(1, Math.max(0, scrollY / h)) : 0
-    }
-    const step = (t: number) => {
-      const dt = Math.min(0.034, (t - last) / 1000 || 0.016)
-      last = t
-      const n = Math.ceil(dt / 0.008)
-      const h = dt / n
-      for (let i = 0; i < n; i++) {
-        vel += (K * (tgt - cur) - C * vel) * h
-        cur += vel * h
-      }
-      if (Math.abs(tgt - cur) < 0.0004 && Math.abs(vel) < 0.002) {
-        cur = tgt
-        vel = 0
-        paint()
-        raf = 0
-        return
-      }
-      paint()
-      raf = requestAnimationFrame(step)
-    }
-    const update = () => {
-      tgt = want()
-      if (still()) {
-        cur = tgt
-        vel = 0
-        paint()
-        return
-      }
-      if (!raf) {
-        last = performance.now()
-        raf = requestAnimationFrame(step)
-      }
-    }
-    addEventListener('scroll', update, { passive: true })
-    addEventListener('resize', update)
-    const ro = new ResizeObserver(update)
-    ro.observe(document.body)
-    update()
-    return () => {
-      cancelAnimationFrame(raf)
-      removeEventListener('scroll', update)
-      removeEventListener('resize', update)
-      ro.disconnect()
-    }
-  }, [ref, view])
-}
 
 export function TopBar() {
   const { data } = useAtlas()
@@ -76,11 +18,10 @@ export function TopBar() {
   const active = useUI((st) => st.active)
   const theme = useUI((st) => st.theme)
   const moreOpen = useUI((st) => st.moreOpen)
-  const fill = useRef<HTMLSpanElement>(null)
+  const capsule = useRef<HTMLDivElement>(null)
   const ctxS = useRef<HTMLElement>(null)
   const lastCtx = useRef({ label: '', j: -1 })
   const themeBtn = useRef<HTMLButtonElement>(null)
-  useScrollFill(fill, view)
 
   const cat = chapter != null ? data.cats[chapter] : null
   const big = cat && active >= 0 && cat.items[active] ? cat.items[active].name : 'Chapter overview'
@@ -148,6 +89,7 @@ export function TopBar() {
           />
         </div>
         <div
+          ref={capsule}
           className={cx(s.isle, s.grow, 'glass thick')}
           style={cat ? ({ '--fk': `var(--k${cat.i + 1})` } as CSSProperties) : undefined}
         >
@@ -177,10 +119,7 @@ export function TopBar() {
             </span>
             <kbd>/</kbd>
           </button>
-          <span className={s.fillWrap} ref={fill} id="fillwrap" aria-hidden="true">
-            <i className={s.fill} />
-            <i className={s.edge} />
-          </span>
+          <LiquidFill capsule={capsule} view={view} cat={cat} active={active} />
         </div>
         <div className={cx(s.isle, 'glass thick')}>
           <button
