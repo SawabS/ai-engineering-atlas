@@ -195,6 +195,65 @@ test.describe('liquid capsule', () => {
     await expect(slider).toBeFocused()
   })
 
+  test('the surface moves with the scroll and settles back to its meniscus', async ({ open, page }) => {
+    await open('read-agents')
+    const body = page.locator('#fillwrap [data-lq=body]')
+    // the surface: x of every point down the edge, from the path's segment ends
+    const xs = (d: string | null) => [...(d ?? '').matchAll(/[LC](?:[-\d.]+ ){0,4}(-?[\d.]+) (-?[\d.]+)/g)].slice(0, -1).map((m) => +m[1])
+    await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * 0.35))
+    let rest = ''
+    await expect
+      .poll(async () => {
+        const d = await body.getAttribute('d')
+        const same = d === rest
+        rest = d ?? ''
+        await page.waitForTimeout(150)
+        return same
+      })
+      .toBe(true)
+    const restX = xs(rest)
+    expect(restX.length).toBeGreaterThan(5)
+    // a momentum fling, one scroll per frame, sampling the surface as it goes
+    const ds = await page.evaluate(
+      () =>
+        new Promise<string[]>((res) => {
+          const out: string[] = []
+          const el = document.querySelector('#fillwrap [data-lq=body]')!
+          let v = 2600
+          let y = scrollY
+          let last = performance.now()
+          const step = (t: number) => {
+            y += (v * (t - last)) / 1000
+            v *= Math.pow(0.998, t - last)
+            last = t
+            scrollTo(0, y)
+            out.push(el.getAttribute('d') ?? '')
+            if (v > 300) requestAnimationFrame(step)
+            else res(out)
+          }
+          requestAnimationFrame(step)
+        }),
+    )
+    const bend = Math.max(...ds.map((d) => Math.max(...xs(d).map((x, i) => Math.abs(x - restX[i])))))
+    expect(bend).toBeGreaterThan(1.5)
+    // once the page stops, the surface sloshes back to exactly its rest shape and the loop ends
+    await expect.poll(() => body.getAttribute('d'), { timeout: 4000 }).toBe(rest)
+    const moved = await page.evaluate(
+      () =>
+        new Promise<boolean>((res) => {
+          const el = document.querySelector('#fillwrap [data-lq=body]')!
+          const d0 = el.getAttribute('d')
+          setTimeout(() => res(el.getAttribute('d') !== d0), 300)
+        }),
+    )
+    expect(moved).toBe(false)
+    const [lvl, want] = await page.evaluate(() => [
+      Number(document.getElementById('fillwrap')!.style.getPropertyValue('--p')),
+      scrollY / (document.documentElement.scrollHeight - innerHeight),
+    ])
+    expect(Math.abs(lvl - want)).toBeLessThan(0.002)
+  })
+
   test('the graph shows no fill and the table fills with progress', async ({ open, page }) => {
     await open('table')
     const p = () => page.locator('#fillwrap').evaluate((el) => Number(el.style.getPropertyValue('--p')))

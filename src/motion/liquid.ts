@@ -1,16 +1,24 @@
 import { SPRING, springStep } from './spring'
 
 /**
- * Liquid fill for the search capsule (Task 2).
+ * Liquid fill for the search capsule.
  *
- * State is coupled, so it runs on springStep in one rAF loop that stops when everything settles:
- * - level `l` (0..1) springs on `gentle` toward scroll progress. Fast scrolls hand the level some
- *   of their velocity, so a flick overshoots slightly and settles in about 600 ms.
- * - wave `a` (px, signed) springs on `dots` toward a target set by the level's velocity, so the
- *   surface ripples while the level moves and sloshes once as it stops. Its sign follows the
- *   direction of travel: reversing sends the wave back.
+ * The level `l` (0..1) follows scroll progress on the `gentle` spring. The surface is a chain of
+ * N points down the liquid's edge, the usual model for a 2D water surface: each point springs
+ * toward a target shape, is damped, and is pulled by its neighbours, so a disturbance spreads
+ * along the edge and dies out instead of moving as one rigid line.
  *
- * Painting writes only SVG transforms and opacity (plus `--p` for tests); sizes are read on resize.
+ * The target shape is driven by the reader's scroll speed in page pixels (not by the edge's own
+ * speed, which on a long chapter is a few px per flick):
+ * - a meniscus bow at rest;
+ * - while scrolling, a ripple that travels in the direction of the scroll, growing with speed,
+ *   and a bulge that leans the middle of the surface the way the level is moving;
+ * - when the scroll stops the targets fall back to the bow, and the under-damped chain overshoots
+ *   and sloshes back a few times before it settles.
+ * Ripple and bulge fade out near empty and full, so nothing pokes past the capsule's ends.
+ *
+ * One rAF loop runs while anything moves and stops when everything settles. One layer: painting
+ * writes the surface's path `d` and its rim, one transform and opacity (plus `--p` for tests); sizes are read on resize.
  */
 export interface LiquidEls {
   /** container that carries `--p` */
@@ -21,32 +29,51 @@ export interface LiquidEls {
 }
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x))
-const frac = (x: number) => ((x % 1) + 1) % 1
-/** meniscus bow: the surface bulges this many px at the middle */
+/** speed response: an ease-out from 0 to 1, so a slow read-scroll still stirs the surface a little */
+const stir = (u: number) => Math.sign(u) * ((1 - Math.exp(-3 * Math.abs(u))) / (1 - Math.exp(-3)))
+/** surface points down the edge */
+const N = 9
+/** meniscus: the middle of the surface bulges this many px ahead of its ends */
 const BOW = 2.5
+/** ripple amplitude (px) at full agitation */
+const AMP = 3.2
+/** bulge of the middle (px) at full speed */
+const LEAD = 4.5
+/** scroll speed (page px/s) that counts as full agitation: a brisk flick */
+const FAST = 2400
+/** surface chain: spring to target, damping (under-damped, so it sloshes), neighbour coupling */
+const K = 150
+const C = 8
+const S = 1400
 
 export class Liquid {
-  private o = { l: 0, vl: 0, tl: 0, a: 0, va: 0, ta: 0 }
+  private o = { l: 0, vl: 0, tl: 0 }
+  /** surface displacement, velocity and target per point, px */
+  private d = new Float64Array(N)
+  private v = new Float64Array(N)
+  private t = new Float64Array(N)
+  /** smoothed page scroll speed (px/s), agitation 0..1, ripple phase, direction of travel */
+  private vs = 0
+  private agi = 0
   private phase = 0
   private dir = 1
+  private sample = { y: 0, t: 0 }
   private W = 0
   private H = 0
-  private lambda = 1
+  private ys = new Float64Array(N)
+  private bow = new Float64Array(N)
+  private far = -24
   private frame = 0
   private last = 0
-  private lastTarget = { p: 0, t: 0 }
   private q: Record<string, SVGGraphicsElement | null>
 
   constructor(
     private els: LiquidEls,
-    /** reduced motion: a flat fill that jumps to the target, no wave */
+    /** reduced motion: a flat fill that jumps to the target, no surface */
     private flat: boolean,
   ) {
     const $ = (k: string) => els.svg.querySelector<SVGGraphicsElement>(`[data-lq=${k}]`)
-    this.q = {
-      root: $('root'), front: $('front'), back: $('back'), bodyF: $('bodyF'),
-      waveF: $('waveF'), waveB: $('waveB'), rim: $('rim'), flat: $('flat'), grad: $('grad'),
-    }
+    this.q = { root: $('root'), front: $('front'), body: $('body'), rim: $('rim'), flat: $('flat'), grad: $('grad') }
   }
 
   get level() {
@@ -60,18 +87,13 @@ export class Liquid {
     if (!W || !H || (W === this.W && H === this.H)) return
     this.W = W
     this.H = H
-    this.lambda = H * 0.9
-    const far = -W - 24
-    const { bodyF, waveF, waveB, flat, grad, rim } = this.q
-    bodyF?.setAttribute('d', `M${far} 0H${-BOW}Q${BOW * 3} ${H / 2} ${-BOW} ${H}H${far}Z`)
-    rim?.setAttribute('d', `M${-BOW - 1} 5Q${BOW * 3 - 1} ${H / 2} ${-BOW - 1} ${H - 5}`)
-    // one unit of amplitude, a little more than one wavelength above and below so it can travel
-    const L = this.lambda
-    let w = `M-1 ${-L}`
-    for (let y = -L; y <= H + L + 0.01; y += L / 10) w += `L${Math.sin((2 * Math.PI * y) / L).toFixed(4)} ${y.toFixed(2)}`
-    w += `L-1 ${H + L}Z`
-    waveF?.firstElementChild?.setAttribute('d', w)
-    waveB?.firstElementChild?.setAttribute('d', w)
+    this.far = -W - 24
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1)
+      this.ys[i] = u * H
+      this.bow[i] = BOW * (8 * u * (1 - u) - 1)
+    }
+    const { flat, grad } = this.q
     if (flat) {
       flat.setAttribute('x', String(-W))
       flat.setAttribute('width', String(W))
@@ -81,23 +103,23 @@ export class Liquid {
     this.paint()
   }
 
-  /** Spring toward progress p (0..1). */
-  to(p: number) {
+  /** Spring toward progress p (0..1). `y` is the page scroll position, which stirs the surface. */
+  to(p: number, y?: number) {
     const o = this.o
     const now = performance.now()
-    const dt = (now - this.lastTarget.t) / 1000
     if (this.flat) {
       o.l = o.tl = p
-      o.vl = o.a = o.va = o.ta = 0
-      this.lastTarget = { p, t: now }
+      o.vl = 0
       return this.paint()
     }
-    // a fast scroll gives the level some of its velocity: momentum, then a slight overshoot
-    if (dt > 0 && dt < 0.1) {
-      const sv = (p - this.lastTarget.p) / dt
-      if (Math.abs(sv) > Math.abs(o.vl)) o.vl += (sv - o.vl) * 0.4
+    if (y != null) {
+      const dt = (now - this.sample.t) / 1000
+      if (dt > 0 && dt < 0.12) {
+        const v = (y - this.sample.y) / dt
+        this.vs += (v - this.vs) * 0.35
+      }
+      this.sample = { y, t: now }
     }
-    this.lastTarget = { p, t: now }
     o.tl = p
     this.run()
   }
@@ -106,8 +128,11 @@ export class Liquid {
   jump(p: number) {
     const o = this.o
     o.l = o.tl = p
-    o.vl = o.a = o.va = o.ta = 0
-    this.lastTarget = { p, t: performance.now() }
+    o.vl = 0
+    this.vs = this.agi = 0
+    this.d.fill(0)
+    this.v.fill(0)
+    this.sample = { y: scrollY, t: performance.now() }
     this.stop()
     this.paint()
   }
@@ -123,27 +148,76 @@ export class Liquid {
     this.frame = requestAnimationFrame(this.tick)
   }
 
-  private tick = (t: number) => {
-    const dt = Math.min(0.05, Math.max(0, (t - this.last) / 1000))
-    this.last = t
+  /** ripple and bulge fade near empty and full */
+  private env() {
+    const x = this.o.l * this.W
+    return clamp(Math.min(x, this.W - x) / 16, 0, 1)
+  }
+
+  private tick = (now: number) => {
+    const dt = Math.min(0.05, Math.max(0, (now - this.last) / 1000))
+    this.last = now
     const o = this.o
-    const edgeV = o.vl * this.W
-    if (Math.abs(edgeV) > 4) this.dir = Math.sign(edgeV)
-    o.ta = clamp(edgeV * 0.03, -5, 5)
-    const m1 = springStep(o, [['l', 'vl', 'tl']], SPRING.gentle, dt)
-    let m2 = springStep(o, [['a', 'va', 'ta']], SPRING.dots, dt)
-    // the wave is in px: under a twentieth of a pixel it is still, so the loop can stop in about 600 ms
-    if (m2 && !o.ta && Math.abs(o.a) < 0.05 && Math.abs(o.va) < 0.5) {
-      o.a = o.va = 0
-      m2 = false
+    // no scroll event for a moment means the page stopped: the speed falls away quickly
+    if (now - this.sample.t > 70) this.vs *= Math.exp(-dt * 14)
+    if (Math.abs(this.vs) < 4) this.vs = 0
+    const u = stir(clamp(this.vs / FAST, -1, 1))
+    if (Math.abs(this.vs) > 30) this.dir = Math.sign(this.vs)
+    // agitation rises fast and settles a little slower, so the ripple outlives the flick briefly
+    const ak = Math.abs(u) > this.agi ? 10 : 4
+    this.agi += (Math.abs(u) - this.agi) * (1 - Math.exp(-dt * ak))
+    if (this.agi < 0.002 && !u) this.agi = 0
+    this.phase += this.dir * dt * (0.8 + 2.6 * this.agi)
+
+    const moving = springStep(o, [['l', 'vl', 'tl']], SPRING.gentle, dt)
+
+    // target shape, relative to the bow
+    const e = this.env()
+    const lam = this.H * 1.15
+    const { d, v, t, ys } = this
+    for (let i = 0; i < N; i++) {
+      const g = Math.sin((Math.PI * i) / (N - 1))
+      t[i] = e * (u * LEAD * g + this.agi * AMP * Math.sin(2 * Math.PI * (ys[i] / lam - this.phase)))
     }
-    this.phase += this.dir * dt * (0.9 + Math.min(2.4, Math.abs(edgeV) / 80))
+    // the chain, in fixed 8 ms sub-steps
+    const n = Math.max(1, Math.ceil(dt / 0.008))
+    const h = dt / n
+    for (let s = 0; s < n; s++) {
+      for (let i = 0; i < N; i++) {
+        const lap = (i > 0 ? d[i - 1] - d[i] : 0) + (i < N - 1 ? d[i + 1] - d[i] : 0)
+        v[i] += (K * (t[i] - d[i]) - C * v[i] + S * lap) * h
+      }
+      for (let i = 0; i < N; i++) d[i] += v[i] * h
+    }
+    let still = !moving && !this.agi && !u
+    for (let i = 0; i < N && still; i++) if (Math.abs(d[i] - t[i]) > 0.03 || Math.abs(v[i]) > 0.3) still = false
+    if (still) {
+      d.fill(0)
+      v.fill(0)
+    }
     this.paint()
-    this.frame = m1 || m2 ? requestAnimationFrame(this.tick) : 0
+    this.frame = still ? 0 : requestAnimationFrame(this.tick)
+  }
+
+  /** a smooth curve down the edge through x[i], as cubic Béziers (Catmull-Rom) */
+  private curve(x: ArrayLike<number>) {
+    const { ys } = this
+    let s = `L${x[0].toFixed(2)} 0`
+    for (let i = 0; i < N - 1; i++) {
+      const a = Math.max(0, i - 1)
+      const b = Math.min(N - 1, i + 2)
+      const c1x = x[i] + (x[i + 1] - x[a]) / 6
+      const c1y = ys[i] + (ys[i + 1] - ys[a]) / 6
+      const c2x = x[i + 1] - (x[b] - x[i]) / 6
+      const c2y = ys[i + 1] - (ys[b] - ys[i]) / 6
+      s += `C${c1x.toFixed(2)} ${c1y.toFixed(2)} ${c2x.toFixed(2)} ${c2y.toFixed(2)} ${x[i + 1].toFixed(2)} ${ys[i + 1].toFixed(2)}`
+    }
+    return s
   }
 
   private paint() {
     const { W, H, o, q } = this
+    if (!W || !H) return
     const p = clamp(o.l, -0.04, 1.04)
     const x = p * W
     this.els.wrap.style.setProperty('--p', clamp(o.l, 0, 1).toFixed(4))
@@ -155,17 +229,13 @@ export class Liquid {
       q.flat?.setAttribute('transform', `translate(${x.toFixed(2)} 0)`)
       return
     }
-    const A = Math.abs(o.a)
-    // surface tilts with the slosh; the back layer lags behind the front in proportion to speed
-    const tilt = clamp(-o.a * 1.4, -8, 8)
-    const lean = (dx: number, k: number) => `translate(${(x + dx).toFixed(2)} ${H / 2}) skewX(${(tilt * k).toFixed(2)}) translate(0 ${-H / 2})`
-    q.front?.setAttribute('transform', lean(0, 1))
-    q.back?.setAttribute('transform', lean(clamp(-o.vl * W * 0.025, -6, 6), 0.7))
-    q.bodyF?.setAttribute('transform', `translate(${(-A).toFixed(2)} 0)`)
-    const ph = this.phase + (o.a < 0 ? 0.5 : 0)
-    const L = this.lambda
-    q.waveF?.setAttribute('transform', `translate(0 ${(frac(ph) * L - L).toFixed(2)}) scale(${A.toFixed(3)} 1)`)
-    q.waveB?.setAttribute('transform', `translate(0 ${(frac(ph + 0.35) * L - L).toFixed(2)}) scale(${(A * 0.8).toFixed(3)} 1)`)
-    q.rim?.setAttribute('opacity', clamp(1 - A / 3, 0, 1).toFixed(3))
+    const front = new Float64Array(N)
+    for (let i = 0; i < N; i++) front[i] = this.bow[i] + this.d[i]
+    const far = this.far
+    const edge = this.curve(front)
+    q.front?.setAttribute('transform', `translate(${x.toFixed(2)} 0)`)
+    q.body?.setAttribute('d', `M${far} 0${edge}L${far} ${H}Z`)
+    q.rim?.setAttribute('d', 'M' + edge.slice(1))
+    q.rim?.setAttribute('opacity', (1 - this.agi * 0.5).toFixed(3))
   }
 }

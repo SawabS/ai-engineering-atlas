@@ -65,8 +65,8 @@ The canvas engine stays. `d3-force` in a Web Worker with Sigma.js (WebGL) was pr
 
 `src/motion/liquid.ts` and `src/components/LiquidFill.tsx` replace the flat fill (`useScrollFill`, `.fill`, `.edge`).
 
-- **Look**: an SVG liquid clipped to the capsule's rounded rectangle. A meniscus bow with a bright rim and a specular glint, depth tints from `--k{n}` at 20% (top) to 46% (bottom), and a 24% band behind the meniscus. The table view keeps its neutral tint, and the graph shows no fill (progress 0).
-- **Physics**: one rAF loop on `springStep`, which stops when settled (about 750 ms after a flick). The level springs on `gentle` toward scroll progress and takes some of a fast scroll's velocity, so flicks overshoot slightly. The wave amplitude springs on `dots` from the level's velocity, so it ripples while moving and sloshes once on stopping. It travels in the direction of motion, so reversing sends it back. The surface tilts with the slosh. Only SVG transforms and opacity change per frame; sizes are read on resize.
+- **Look**: an SVG liquid clipped to the capsule's rounded rectangle, in one layer: a curved surface with a soft rim, and depth tints from `--k{n}` at 20% (top) to 46% (bottom). The table view keeps its neutral tint, and the graph shows no fill (progress 0).
+- **Physics** (revised in v2.2): the level springs on `gentle` toward scroll progress, with no velocity kick, so it never overshoots. The surface is a chain of 9 points down the edge, the usual model for a 2D water surface: each point springs toward a target shape, is damped, and is pulled by its neighbours, so a disturbance spreads along the edge and dies out. The target is the meniscus bow plus a ripple and a bulge driven by the reader's scroll speed in page pixels. The first version drove the surface from the edge's own speed, which on a long chapter is a few px per flick, so the edge read as a rigid line. The ripple travels in the direction of the scroll, and the bulge leans the way the level moves. When the page stops, the under-damped chain sloshes back to the bow. An ease-out on speed keeps a slow read-scroll lively, and the motion fades near empty and full. One rAF loop runs while anything moves and stops about 0.95 s after the page does. Per frame it writes one path, one transform and opacity; at 4x CPU throttle on a phone, its callbacks cost 0.7 ms at the 95th percentile, the same as before, at 59 to 60 fps.
 - **Scrubbing**: drag horizontally anywhere on the capsule. Past an 8 px threshold the page scrolls to match and the section label updates live. A release with velocity glides to `project()`'s landing point on `gentle`. Under 8 px, the tap opens the navigator as before. A drag never opens it, because the click that follows is swallowed. `touch-action: pan-y` keeps vertical swipes on the capsule scrolling the page. Crossing a section boundary while scrubbing or gliding calls `navigator.vibrate(5)` (feature-detected).
 - **Accessibility**: `#openSearch` stays the button. A separate `role="slider"` thumb (`#scrub`, "Reading position") rides the liquid's edge, with `aria-valuenow` from 0 (overview) to the section count and `aria-valuetext` set to the section name. Arrow keys step one section, Page Up and Page Down step five, and Home and End jump to the overview and the last section. The thumb lets pointers through, so it never covers the button. Reduced motion shows a flat fill with no wave elements and no animation. Reduced transparency mixes the tints with the solid glass colour, and forced colours hide the fill. axe stays clean.
 - The reader now marks the last section as current when the page is scrolled to the end, so End and the progress ring reach it.
@@ -104,10 +104,14 @@ Desktop graph after a search pick:
 
 ![Desktop graph search pick, before left, after right](screenshots/compare/desktop-graph-search-before-after.webp)
 
+Liquid surface during a phone fling, one frame every 128 ms (v2.1 left, v2.2 right). The frames come from a frozen clock stepped 16 ms at a time, so both sides see the same scroll:
+
+![Liquid surface during a fling, v2.1 left, v2.2 right](screenshots/compare/phone-liquid-fling-before-after.webp)
+
 ### Not at parity, or not done
 
 - **NVL** was not evaluated: its licence and telemetry need Sawab's approval first.
 - **Long-press has no keyboard equivalent.** Keyboard users can still filter with the chips (Enter or Space). Focusing a single community from the keyboard takes eight toggles.
 - **Haptics** only work where `navigator.vibrate` exists (Android browsers). iOS Safari has no web haptics API.
-- The liquid settles in about 750 ms rather than 600 ms, because the level spring uses the shared `gentle` preset and its 0.0005 settle threshold.
+- The liquid settles about 0.95 s after the page stops: the surface sloshes back to its meniscus, and the level uses the shared `gentle` preset and its 0.0005 settle threshold.
 - **Tests**: 12 new e2e tests, each run at all four widths (158 passed and 22 skipped, up from 110 passed), covering scrubbing, the keyboard slider, tap vs drag, reduced motion, chip counts, long-press, search flight, reading time, resume, blocked storage and progress rings.

@@ -26,7 +26,6 @@
 /* depth tints: chapter colour from 20% at the top to 46% at the bottom; a 24% wave behind the front one while moving */
 .tintTop{stop-color:color-mix(in srgb,var(--lq) 20%,var(--lq-base))}
 .tintDeep{stop-color:color-mix(in srgb,var(--lq) 46%,var(--lq-base))}
-.back{fill:color-mix(in srgb,var(--lq) 24%,var(--lq-base))}
 .flat{fill:color-mix(in srgb,var(--lq) 34%,var(--lq-base))}
 /* specular: one soft highlight along the meniscus, no other lines inside the bar */
 .rim{stroke:color-mix(in srgb,var(--lq) 55%,#fff 45%);stroke-opacity:.6;stroke-width:1.1;stroke-linecap:round}

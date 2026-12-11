@@ -60,7 +60,7 @@ export function LiquidFill({
     liquid.current = lq
     let H = maxScroll()
     const want = () => (view === 'graph' ? 0 : H > 8 ? clamp01(scrollY / H) : 0)
-    const onScroll = () => lq.to(want())
+    const onScroll = () => lq.to(want(), scrollY)
     const ro = new ResizeObserver(() => {
       const r = w.getBoundingClientRect()
       lq.size(r.width, r.height)
@@ -211,20 +211,10 @@ export function LiquidFill({
             {reduced ? (
               <rect data-lq="flat" className={s.flat} x="0" y="0" width="0" height="0" />
             ) : (
-              <>
-                <g data-lq="back">
-                  <g data-lq="waveB" data-wave="">
-                    <path className={s.back} />
-                  </g>
-                </g>
-                <g data-lq="front">
-                  <path data-lq="bodyF" fill={`url(#${gid})`} />
-                  <g data-lq="waveF" data-wave="">
-                    <path fill={`url(#${gid})`} />
-                  </g>
-                  <path data-lq="rim" className={s.rim} fill="none" />
-                </g>
-              </>
+              <g data-lq="front">
+                <path data-lq="body" data-wave="" fill={`url(#${gid})`} />
+                <path data-lq="rim" className={s.rim} fill="none" />
+              </g>
             )}
           </g>
         </svg>
