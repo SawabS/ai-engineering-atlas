@@ -1,13 +1,14 @@
 /* Graph view in the manner of Neo4j Browser and Bloom: a query panel on the left, properties on the right, the scene in between. */
 .view{
-  --map-bg:light-dark(#F4F5F7,#0B0C0E);
-  --halo-sel:light-dark(rgba(87,199,227,.55),rgba(87,199,227,.6));
-  --rel-text:light-dark(#4D5157,#B9BEC6);
-  --ink-on-node:#1D1D1F;
-  --link-ink:light-dark(#0071A4,#5BDCFF);
-  --hero-ink:light-dark(#1A8A3A,#B4FF2E);
-  --n1:#F79767;--n2:#8DCC93;--n3:#57C7E3;--n4:#FFC454;--n5:#C990C0;--n6:#F16667;
-  --n7:#D9C8AE;--n8:#4C8EDA;--n9:#DA7194;--n10:#569480;--n11:#ECB5C9;--n12:#A5ABB6;
+  --map-bg:light-dark(#F0E6D0,#0F120D);
+  --halo-sel:light-dark(rgba(94,130,72,.45),rgba(170,210,140,.5));
+  --rel-text:light-dark(#5A4A36,#C9C2AC);
+  --ink-on-node:#2A2116;
+  --link-ink:light-dark(#2F6A57,#9CCFBF);
+  --hero-ink:light-dark(#4A6E32,#B9DA8F);
+  /* the node palette in pastel earth tones (in Neo4j's order of use) */
+  --n1:#E3A77F;--n2:#A9C98F;--n3:#8CC2B5;--n4:#E8C987;--n5:#C3A6C4;--n6:#D98F80;
+  --n7:#D6C3A0;--n8:#8FB3C9;--n9:#D4A5A0;--n10:#7FA58F;--n11:#E6C3C8;--n12:#B3AC9C;
   --sbw:340px;--ibw:340px;--below:calc(var(--top) + var(--bar-h) + var(--gap));--dockh:0px;
   position:fixed;inset:0;overflow:hidden;background:var(--map-bg)
 }
@@ -34,7 +35,11 @@
 .sfield svg{width:17px;height:17px;color:var(--ink3);flex:none}
 .sfield input{all:unset;flex:1;min-width:0;font-size:16px;color:var(--ink)}
 .sfield input::placeholder{color:var(--ink3)}
-.sfield:focus-within{box-shadow:0 0 0 2px var(--focus)}
+.sfield{transition:box-shadow .2s var(--ease),background .2s var(--ease)}
+.sfield input:focus,.sfield input:focus-visible{outline:none;box-shadow:none}
+/* one soft ring on the field, never a second box on the input */
+.sfield:focus-within{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--focus) 70%,transparent),0 0 0 5px color-mix(in srgb,var(--focus) 16%,transparent)}
+.sfield input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .sugg{display:grid;gap:2px;margin-top:6px}
 .sugg:empty{display:none}
 .opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 8px;border:0;border-radius:12px;background:transparent;color:var(--ink);text-align:start;cursor:pointer;font:inherit;width:100%}
