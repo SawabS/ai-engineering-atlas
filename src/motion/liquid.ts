@@ -4,9 +4,10 @@ import { springStep, type SpringPreset } from './spring'
  * Scroll-progress fill for the search capsule.
  *
  * The level `l` (0..1) follows scroll progress on a critically damped spring, so it glides and never
- * overshoots or wobbles. Its edge is a soft line of light. While the page moves, a glow is pushed out
- * ahead of the edge in the direction of travel: longer and brighter the faster you scroll. When the
- * page stops, the glow draws back into the edge and the loop ends.
+ * overshoots or wobbles. It has no edge line: the fill fades out over a few pixels (a mask). Scrolling
+ * down pushes a glow out ahead of that fade, longer and brighter the faster you go; scrolling back up
+ * only lets the fade draw in, so nothing flashes or flips at the edge. When the page stops, the glow
+ * draws back and the loop ends.
  *
  * One rAF loop runs while anything moves. Painting writes one transform, the glow's width and opacity,
  * and `--p` (for tests); sizes are read on resize.
@@ -24,8 +25,10 @@ const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x))
 const GLIDE: SpringPreset = [120, 22]
 /** scroll speed (page px/s) that counts as full momentum: a brisk flick */
 const FAST = 2400
+/** the soft edge, in px */
+const FEATHER = 14
 /** glow ahead of the edge: length in px at rest and at full momentum, and its opacity */
-const REACH = [0, 46] as const
+const REACH = [0, 56] as const
 const SHINE = [0, 0.85] as const
 
 export class Liquid {
@@ -47,7 +50,7 @@ export class Liquid {
     private flat: boolean,
   ) {
     const $ = (k: string) => els.svg.querySelector<SVGGraphicsElement>(`[data-lq=${k}]`)
-    this.q = { root: $('root'), front: $('front'), body: $('body'), rim: $('rim'), glow: $('glow'), ahead: $('ahead'), behind: $('behind'), flat: $('flat'), grad: $('grad') }
+    this.q = { root: $('root'), front: $('front'), body: $('body'), glow: $('glow'), feather: $('feather'), flat: $('flat'), grad: $('grad') }
   }
 
   get level() {
@@ -65,14 +68,13 @@ export class Liquid {
     if (!W || !H || (W === this.W && H === this.H)) return
     this.W = W
     this.H = H
-    const { flat, grad, body, glow, rim } = this.q
+    const { flat, grad, body, glow } = this.q
     for (const el of [flat, body]) {
       el?.setAttribute('x', String(-W - 24))
       el?.setAttribute('width', String(W + 24))
       el?.setAttribute('height', String(H))
     }
     glow?.setAttribute('height', String(H))
-    rim?.setAttribute('y2', String(H))
     grad?.setAttribute('y2', String(H))
     this.paint()
   }
@@ -152,17 +154,17 @@ export class Liquid {
       return
     }
     q.front?.setAttribute('transform', `translate(${x.toFixed(2)} 0)`)
-    // the glow leads in the direction of travel and fades near the ends of the capsule
-    const room = this.dir > 0 ? W - x : x
-    const reach = Math.min(room, REACH[0] + (REACH[1] - REACH[0]) * this.mo)
+    // only forward travel pushes light out; the soft edge itself is the same either way
+    const reach = this.dir > 0 ? Math.min(W - x + FEATHER, REACH[0] + (REACH[1] - REACH[0]) * this.mo) : 0
+    // the body runs on under the glow, and the mask fades both out from the edge to the glow's tip
+    q.body?.setAttribute('width', (W + 24 + reach).toFixed(2))
+    q.feather?.setAttribute('x1', (-FEATHER).toFixed(2))
+    q.feather?.setAttribute('x2', reach.toFixed(2))
     const g = q.glow
     if (g) {
-      g.setAttribute('width', Math.max(0, reach).toFixed(2))
-      g.setAttribute('x', this.dir > 0 ? '0' : (-reach).toFixed(2))
-      const lead = this.dir > 0 ? q.ahead : q.behind
-      if (lead) g.setAttribute('fill', `url(#${lead.id})`)
+      g.setAttribute('x', (-FEATHER - 18).toFixed(2))
+      g.setAttribute('width', (FEATHER + 18 + reach).toFixed(2))
       g.setAttribute('opacity', (SHINE[0] + (SHINE[1] - SHINE[0]) * this.mo).toFixed(3))
     }
-    q.rim?.setAttribute('opacity', (0.55 + 0.45 * this.mo).toFixed(3))
   }
 }

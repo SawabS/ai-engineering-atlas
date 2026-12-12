@@ -206,24 +206,27 @@ export function LiquidFill({
               <stop offset="0" className={s.tintTop} />
               <stop offset="1" className={s.tintDeep} />
             </linearGradient>
-            {/* the glow pushed out ahead of the edge: one per direction of travel */}
-            <linearGradient id={gid + 'a'} data-lq="ahead" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" className={s.glowHot} />
-              <stop offset="1" className={s.glowCold} />
+            {/* the edge: no line, the fill fades out over a few pixels; a glow stretches that fade forward */}
+            <linearGradient id={gid + 'f'} data-lq="feather" gradientUnits="userSpaceOnUse" x1="-14" y1="0" x2="0" y2="0">
+              <stop offset="0" stopColor="#fff" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
-            <linearGradient id={gid + 'b'} data-lq="behind" x1="1" y1="0" x2="0" y2="0">
-              <stop offset="0" className={s.glowHot} />
-              <stop offset="1" className={s.glowCold} />
+            <mask id={gid + 'm'} maskUnits="userSpaceOnUse" x="-9999" y="-50" width="20000" height="200">
+              <rect x="-9999" y="-50" width="20000" height="200" fill={`url(#${gid}f)`} />
+            </mask>
+            <linearGradient id={gid + 'a'} data-lq="ahead" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" className={s.glowCold} />
+              <stop offset=".55" className={s.glowHot} />
+              <stop offset="1" className={s.glowHot} />
             </linearGradient>
           </defs>
           <g data-lq="root" opacity="0">
             {reduced ? (
               <rect data-lq="flat" className={s.flat} x="0" y="0" width="0" height="0" />
             ) : (
-              <g data-lq="front">
+              <g data-lq="front" mask={`url(#${gid}m)`}>
                 <rect data-lq="body" x="0" y="0" width="0" height="0" fill={`url(#${gid})`} />
                 <rect data-lq="glow" x="0" y="0" width="0" height="0" opacity="0" fill={`url(#${gid}a)`} />
-                <line data-lq="rim" className={s.rim} x1="0" y1="0" x2="0" y2="0" />
               </g>
             )}
           </g>

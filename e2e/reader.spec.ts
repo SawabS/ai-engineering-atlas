@@ -223,12 +223,17 @@ test.describe('liquid capsule', () => {
           requestAnimationFrame(step)
         }),
     )
-    expect(Math.max(...frames.map((f) => f.w))).toBeGreaterThan(20)
+    // the glow reaches out past the soft edge (32 px of fade at rest)
+    expect(Math.max(...frames.map((f) => f.w))).toBeGreaterThan(32 + 20)
     expect(Math.max(...frames.map((f) => f.o))).toBeGreaterThan(0.4)
     // the level only ever moves forward while the page does: no slosh
     for (let i = 1; i < frames.length; i++) expect(frames[i].p).toBeGreaterThanOrEqual(frames[i - 1].p - 1e-4)
     // once the page stops, the glow draws back and the level lands on the scroll position
     await expect.poll(() => glow.getAttribute('opacity'), { timeout: 4000 }).toBe('0.000')
+    // scrolling back up never pushes light backwards: the edge stays a plain fade
+    await page.evaluate(() => scrollBy(0, -900))
+    await page.waitForTimeout(120)
+    expect(await glow.getAttribute('width')).toBe('32.00')
     await expect
       .poll(() =>
         page.evaluate(() =>

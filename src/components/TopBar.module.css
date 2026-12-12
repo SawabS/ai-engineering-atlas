@@ -27,9 +27,8 @@
 .tintTop{stop-color:color-mix(in srgb,var(--lq) 20%,var(--lq-base))}
 .tintDeep{stop-color:color-mix(in srgb,var(--lq) 46%,var(--lq-base))}
 .flat{fill:color-mix(in srgb,var(--lq) 34%,var(--lq-base))}
-/* specular: one soft highlight along the meniscus, no other lines inside the bar */
-.rim{stroke:color-mix(in srgb,var(--lq) 55%,#fff 45%);stroke-opacity:.7;stroke-width:1.5;stroke-linecap:round}
-.glowHot{stop-color:color-mix(in srgb,var(--lq) 60%,#fff 40%);stop-opacity:.55}
+/* the edge is a soft fade (a mask), never a line; the glow is a lighter tint pushed out ahead of it */
+.glowHot{stop-color:color-mix(in srgb,var(--lq) 55%,#fff 45%);stop-opacity:.6}
 .glowCold{stop-color:var(--lq);stop-opacity:0}
 @media (prefers-reduced-transparency:reduce){.grow{--lq-base:var(--glass-solid)}}
 @media (forced-colors:active){.fillWrap{display:none}}
