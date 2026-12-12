@@ -18,7 +18,12 @@ const scene = <T>(page: Page, f: (g: Scene, a: string) => T, a = '') =>
   page.evaluate(([src, arg]) => new Function('g', 'a', `return (${src})(g, a)`)((window as unknown as { __atlas: { Graph: Scene } }).__atlas.Graph, arg), [f.toString(), a] as const) as Promise<T>
 const settled = (page: Page) => expect.poll(() => scene(page, (g) => g.settled), { timeout: 20_000 }).toBe(true)
 const count = (page: Page) => scene(page, (g) => g.ids.size)
-const RAG = DATA.inChapter('RAG') + 1
+
+/** start from a small scene (the RAG chapter), so expanding has neighbours to add */
+async function chapter(page: Page) {
+  await page.locator('#gqueries [data-q=chapter]').evaluate((b: HTMLElement) => b.click())
+  await expect(page.locator('#gcount')).toHaveText(String(DATA.inChapter('RAG') + 1))
+}
 
 /** bring a node to the middle of the canvas at a readable zoom and return where it is */
 async function centre(page: Page, label: string) {
@@ -58,6 +63,7 @@ test.describe('graph', () => {
   test('double-click expands a node and again collapses it', async ({ open, page, hasTouch }) => {
     test.skip(hasTouch, 'double-click is a mouse gesture; touch uses the panel')
     await open('graph')
+    await chapter(page)
     const before = await count(page)
     const [x, y] = await centre(page, 'Hybrid Search')
     await page.mouse.dblclick(x, y)
@@ -70,6 +76,7 @@ test.describe('graph', () => {
 
   test('the panel expands, pins and dismisses; undo brings the node back', async ({ open, page, hasTouch }) => {
     await open('graph')
+    await chapter(page)
     const before = await count(page)
     const [x, y] = await centre(page, 'HyDE')
     if (hasTouch) await page.touchscreen.tap(x, y)
@@ -105,6 +112,7 @@ test.describe('graph', () => {
   test('right-click menus: dismiss a node, then undo from the canvas menu', async ({ open, page, hasTouch }) => {
     test.skip(hasTouch, 'long-press is covered below')
     await open('graph')
+    const RAG = await count(page)
     const [x, y] = await centre(page, 'HyDE')
     await page.mouse.click(x, y, { button: 'right' })
     const menu = page.locator('#gmenu')
@@ -135,6 +143,7 @@ test.describe('graph', () => {
 
   test('saved queries replace the scene', async ({ open, page }) => {
     await open('graph')
+    const all = await count(page)
     const q = page.locator('#gqueries [data-q=related]')
     const n = Number(await q.locator('b span').textContent())
     if (isPhone(page.viewportSize()!.width)) await page.locator('#gside [aria-expanded]').first().click()
@@ -143,7 +152,7 @@ test.describe('graph', () => {
     await expect(page.locator('#gcount')).toHaveText(String(n))
     await expect(page.locator('#gTypes')).toContainText(`RELATED_TO (${DATA.relPairs})`)
     await page.locator('#gUndo').click()
-    await expect(page.locator('#gcount')).toHaveText(String(RAG))
+    await expect(page.locator('#gcount')).toHaveText(String(all))
   })
 
   test('search adds a node next to a neighbour and selects it; the palette does the same', async ({ open, page, hasTouch }) => {
@@ -196,8 +205,7 @@ test.describe('graph', () => {
     test.use({ reducedMotion: 'reduce' })
     test('the layout settles at once and gestures still work', async ({ open, page, hasTouch }) => {
       await open('graph')
-      await settled(page)
-      const [x, y] = await nodePos(page, 'RAG')
+      const [x, y] = await centre(page, 'RAG')
       if (hasTouch) await page.touchscreen.tap(x, y)
       else await page.mouse.click(x, y)
       await expect(page.locator('#gpropsName')).toHaveText('RAG')

@@ -12,18 +12,18 @@ for (const theme of ['dark', 'light'] as const) {
       await expect(page.locator('html')).toHaveAttribute('data-view', 'graph')
       await expect(page.locator('#gcv')).toBeVisible()
       await expect(page.locator('#gqueries button')).toHaveCount(7)
-      await expect(page.locator('#gqueries [data-q=chapter]')).toHaveAttribute('aria-current', 'true')
-      // the RAG chapter and its concepts
-      await expect(page.locator('#gcount')).toHaveText(String(DATA.inChapter('RAG') + 1))
-      await expect(page.locator('#gLabels')).toContainText('Category (1)')
-      await expect(page.locator('#gLabels')).toContainText(`RAG (${DATA.inChapter('RAG')})`)
-      await expect(page.locator('#gTypes')).toContainText(`PART_OF (${DATA.inChapter('RAG')})`)
-      await expect(page.locator('#gstatus')).toContainText(`Displaying ${DATA.inChapter('RAG') + 1} nodes`)
-      // the whole graph: every concept, chapter, source page and website
-      await page.locator('#gqueries [data-q=all]').click()
+      // it opens on the whole graph: every concept, chapter, source page and website
+      await expect(page.locator('#gqueries [data-q=all]')).toHaveAttribute('aria-current', 'true')
+      await expect(page.locator('#gLabels')).toContainText('Category (9)')
       await expect(page.locator('#gLabels')).toContainText(`Concept (${DATA.concepts})`)
       await expect(page.locator('#gLabels')).toContainText(`Source (${DATA.sources})`)
       await expect(page.locator('#gTypes')).toContainText(`RELATED_TO (${DATA.relPairs})`)
+      // a smaller query replaces it
+      await page.locator('#gqueries [data-q=chapter]').evaluate((b: HTMLElement) => b.click())
+      await expect(page.locator('#gcount')).toHaveText(String(DATA.inChapter('RAG') + 1))
+      await expect(page.locator('#gLabels')).toContainText(`RAG (${DATA.inChapter('RAG')})`)
+      await expect(page.locator('#gTypes')).toContainText(`PART_OF (${DATA.inChapter('RAG')})`)
+      await expect(page.locator('#gstatus')).toContainText(`Displaying ${DATA.inChapter('RAG') + 1} nodes`)
     })
 
     test('table lists every concept', async ({ open }) => {

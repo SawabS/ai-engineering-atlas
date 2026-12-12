@@ -641,7 +641,7 @@ export function GraphView() {
         if (zRead.current) zRead.current.textContent = Math.round(k * 100) + '%'
       }
       scene.readColors()
-      scene.runQuery('chapter', false)
+      scene.runQuery('all', false)
       loadFavicons().then((f) => !dead && scene.setFavicons(f))
       setWait(false)
       setG(x)

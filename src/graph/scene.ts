@@ -231,6 +231,7 @@ function queries(m: Model, data: Atlas): Query[] {
     return [...s]
   }
   return [
+    { k: 'all', t: 'The whole graph', c: 'MATCH (n) RETURN n', ids: () => all.map((N) => N.id), exp: () => [] },
     {
       k: 'chapter',
       t: `The ${rag.name} chapter`,
@@ -273,7 +274,6 @@ function queries(m: Model, data: Atlas): Query[] {
       ids: sites,
       exp: () => [],
     },
-    { k: 'all', t: 'The whole graph', c: 'MATCH (n) RETURN n', ids: () => all.map((N) => N.id), exp: () => [] },
   ]
 }
 
@@ -359,25 +359,15 @@ export class Scene {
     this.probe.style.cssText = 'position:absolute;width:0;height:0;visibility:hidden'
     cv.parentElement!.append(this.probe)
 
-    const R = (N: GNode) => this.R(N)
+    this.anchors(data.cats)
     this.sim = forceSimulation<GNode, Link>()
       .velocityDecay(0.42)
       .alphaDecay(0.03)
-      .force(
-        'charge',
-        forceManyBody<GNode>()
-          .strength((N) => (N.labels[0] === 'Category' ? -1600 : N.labels[0] === 'Source' ? -160 : -320))
-          .distanceMax(1400),
-      )
-      .force(
-        'link',
-        forceLink<GNode, Link>()
-          .distance((l) => R(l.source) + R(l.target) + (l.r.type === 'PART_OF' ? 90 : 60))
-          .strength((l) => 1 / Math.min(this.degOf(l.source), this.degOf(l.target))),
-      )
-      .force('collide', forceCollide<GNode>().radius((N) => R(N) + 6).strength(0.85))
-      .force('x', forceX(0).strength(0.035))
-      .force('y', forceY(0).strength(0.035))
+      .force('charge', forceManyBody<GNode>())
+      .force('link', forceLink<GNode, Link>())
+      .force('collide', forceCollide<GNode>().strength(0.85))
+      .force('x', forceX<GNode>())
+      .force('y', forceY<GNode>())
       .on('tick', () => this.redraw())
       .on('end', () => {
         if (this.pendingFit) {
@@ -443,6 +433,60 @@ export class Scene {
     ;(this.sim.force('collide') as ReturnType<typeof forceCollide<GNode>>).radius((N) => this.R(N) + (this.simNodes.length > 300 ? 3 : 10))
   }
 
+  /**
+   * Where each node belongs in the overview: the chapters on a ring, each concept with its chapter,
+   * each source page between the concepts that cite it, each website just outside its pages.
+   */
+  private anchor = new Map<string, [number, number]>()
+  /** a big scene (the overview) is laid out by chapter; a small one is a free Neo4j-style layout */
+  private big = false
+  private anchors(cats: Category[]) {
+    const M = this.model
+    const RING = 1150
+    const at = (i: number): [number, number] => {
+      const a = (2 * Math.PI * i) / cats.length - Math.PI / 2
+      return [Math.cos(a) * RING, Math.sin(a) * RING]
+    }
+    const A = this.anchor
+    for (const N of M.nodes.values()) {
+      if (N.k) A.set(N.id, at(N.k.i))
+      else if (N.c) A.set(N.id, at(N.c.ci))
+    }
+    const mean = (ids: string[], out = 1): [number, number] | undefined => {
+      const ps = ids.map((id) => A.get(id)).filter(Boolean) as [number, number][]
+      if (!ps.length) return undefined
+      return [(ps.reduce((t, p) => t + p[0], 0) / ps.length) * out, (ps.reduce((t, p) => t + p[1], 0) / ps.length) * out]
+    }
+    for (const N of M.nodes.values())
+      if (N.labels[0] === 'Source') {
+        const p = mean(M.adj.get(N.id)!.filter((r) => r.type === 'CITES').map((r) => r.a), 1.12)
+        if (p) A.set(N.id, p)
+      }
+    for (const N of M.nodes.values())
+      if (N.labels[0] === 'Website') {
+        const p = mean(M.adj.get(N.id)!.filter((r) => r.type === 'HOSTED_ON').map((r) => r.a), 1.22)
+        if (p) A.set(N.id, p)
+      }
+  }
+  /** set the forces for the scene's size (d3 re-reads accessors only when they are set) */
+  private forces() {
+    const big = (this.big = this.ids.size > 150)
+    const R = (N: GNode) => this.R(N)
+    const kind = (N: GNode) => N.labels[0] === 'Category' ? 'k' : N.labels[0] === 'Source' ? 's' : N.labels[0] === 'Website' ? 'w' : 'c'
+    ;(this.sim.force('charge') as ReturnType<typeof forceManyBody<GNode>>)
+      .strength((N) => (big ? { k: -700, c: -150, s: -34, w: -80 } : { k: -1600, c: -320, s: -160, w: -320 })[kind(N)])
+      .distanceMax(big ? 520 : 1400)
+    ;(this.sim.force('link') as ReturnType<typeof forceLink<GNode, Link>>)
+      .distance((l) => R(l.source) + R(l.target) + (big ? { PART_OF: 46, RELATED_TO: 70, CITES: 18, HOSTED_ON: 14 }[l.r.type] ?? 30 : l.r.type === 'PART_OF' ? 90 : 60))
+      // in the overview the links across chapters are drawn but barely pull, so the chapters keep their places
+      .strength((l) => (big && l.r.type === 'RELATED_TO' ? 0.02 : 1 / Math.min(this.degOf(l.source), this.degOf(l.target))))
+    const ax = (N: GNode) => (big ? (this.anchor.get(N.id)?.[0] ?? 0) : 0)
+    const ay = (N: GNode) => (big ? (this.anchor.get(N.id)?.[1] ?? 0) : 0)
+    const st = (N: GNode) => (big ? (N.labels[0] === 'Category' ? 0.4 : N.labels[0] === 'Concept' || N.c ? 0.07 : 0.05) : 0.035)
+    ;(this.sim.force('x') as ReturnType<typeof forceX<GNode>>).x(ax).strength(st)
+    ;(this.sim.force('y') as ReturnType<typeof forceY<GNode>>).y(ay).strength(st)
+  }
+
   /* ---------- colours: canvas cannot read CSS variables ---------- */
   readColors() {
     const resolve = (v: string) => {
@@ -506,7 +550,7 @@ export class Scene {
   get canUndo() {
     return this.hist.length > 0
   }
-  private sync(alpha = 0.6) {
+  private sync(alpha = 0.6, warm = false) {
     const M = this.model
     this.simNodes = [...this.ids].map((id) => M.nodes.get(id)!)
     const rels = M.rels.filter((r) => this.ids.has(r.a) && this.ids.has(r.b))
@@ -518,14 +562,24 @@ export class Scene {
     this.simLinks = rels.map((r) => ({ source: M.nodes.get(r.a)!, target: M.nodes.get(r.b)!, r }))
     this.sim.nodes(this.simNodes)
     ;(this.sim.force('link') as ReturnType<typeof forceLink<GNode, Link>>).links(this.simLinks)
+    this.forces()
     this.collide()
     for (const id of [...this.sel]) if (!this.ids.has(id)) this.sel.delete(id)
     if (this.selRel && !(this.ids.has(this.selRel.a) && this.ids.has(this.selRel.b))) this.selRel = null
     if (this.path && !this.path.nodes.every((id) => this.ids.has(id))) this.path = null
-    if (RM.matches) {
+    if (RM.matches || warm) {
+      // reduced motion: the whole layout before the first frame; a big scene: most of it, then it settles live
       this.sim.stop()
       this.sim.alpha(1)
-      for (let i = 0; i < 260; i++) this.sim.tick()
+      for (let i = 0, n = RM.matches ? 260 : 110; i < n; i++) this.sim.tick()
+      if (!RM.matches) {
+        this.pendingFit = false
+        this.fit()
+        this.sim.alpha(0.25).restart()
+        this.pendingFit = true
+        this.hooks.change()
+        return
+      }
       if (this.pendingFit) {
         this.pendingFit = false
         this.fit()
@@ -681,9 +735,16 @@ export class Scene {
     this.selRel = null
     this.query = k
     this.path = null
+    const big = this.ids.size > 150
     for (const id of this.ids) {
       const N = this.model.nodes.get(id)!
-      if (N.fx == null) {
+      if (N.fx != null) continue
+      const a = big ? this.anchor.get(id) : undefined
+      if (a) {
+        // start each node where it belongs, so the overview forms without a burst
+        N.x = a[0] + (Math.random() - 0.5) * 160
+        N.y = a[1] + (Math.random() - 0.5) * 160
+      } else {
         const spread = 120 + Math.sqrt(this.ids.size) * 40
         N.x = (Math.random() - 0.5) * spread
         N.y = (Math.random() - 0.5) * spread
@@ -692,9 +753,10 @@ export class Scene {
           N.y *= 0.3
         }
       }
+      N.vx = N.vy = 0
     }
     this.pendingFit = true
-    this.sync(1)
+    this.sync(1, big)
     if (!RM.matches)
       setTimeout(() => {
         if (this.pendingFit) {
@@ -873,6 +935,9 @@ export class Scene {
     const inView = (N: GNode) => N.x > wx0 && N.x < wx1 && N.y > wy0 && N.y < wy1
     const relCaps = V.k >= 0.85 && this.simLinks.length < 1200
     const onPath = this.path?.rels
+    // zoomed out on the overview, citations recede so the chapters and their links read first
+    const z = Math.min(1, V.k * 1.8)
+    const far = (t: string) => (this.big && z < 1 ? (t === 'CITES' || t === 'HOSTED_ON' ? 0.12 + 0.88 * z * z : t === 'RELATED_TO' ? 0.3 + 0.7 * z : 0.55 + 0.45 * z) : 1)
     ctx.lineCap = 'round'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
@@ -898,7 +963,7 @@ export class Scene {
       const s = this.rst(r)
       const sel = this.selRel === r || !!onPath?.has(r.id)
       const hov = this.hoverRel === r
-      ctx.globalAlpha = this.qHi && !(this.hit(A) && this.hit(B)) ? 0.12 : 1
+      ctx.globalAlpha = (this.qHi && !(this.hit(A) && this.hit(B)) ? 0.12 : 1) * (sel || hov ? 1 : far(r.type))
       if (sel) {
         ctx.strokeStyle = onPath?.has(r.id) ? COL.path : COL.halo
         ctx.lineWidth = s.width + 7
@@ -932,6 +997,7 @@ export class Scene {
       }
       ctx.stroke()
       const ah = 6 + s.width * 1.5
+      if (V.k * ah < 1.5) continue
       ctx.beginPath()
       ctx.moveTo(x2, y2)
       ctx.lineTo(x2 - ux * ah - uy * ah * 0.55, y2 - uy * ah + ux * ah * 0.55)
@@ -1011,6 +1077,22 @@ export class Scene {
           const L = this.lines(txt, r, fs)
           L.forEach((t, i) => ctx.fillText(t, N.x, N.y + 0.5 + (i - (L.length - 1) / 2) * fs * 1.12))
         }
+      }
+    }
+    // the overview: chapter names stay readable at any zoom, on a soft halo of the background
+    if (!showCaps) {
+      const fs = 14 / V.k
+      ctx.font = `700 ${fs}px ${COL.font}`
+      ctx.lineJoin = 'round'
+      for (const N of this.simNodes) {
+        if (!N.k || !this.visN(N) || !inView(N)) continue
+        const y = N.y + this.R(N) + fs * 0.95
+        ctx.globalAlpha = this.hit(N) ? 1 : 0.2
+        ctx.lineWidth = 5 / V.k
+        ctx.strokeStyle = COL.bg
+        ctx.strokeText(N.k.name, N.x, y)
+        ctx.fillStyle = COL.ink
+        ctx.fillText(N.k.name, N.x, y)
       }
     }
     ctx.globalAlpha = 1

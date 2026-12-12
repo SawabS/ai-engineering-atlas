@@ -111,7 +111,7 @@ test.describe('Neo4j graph', () => {
     await withNeo4j(page, 503)
     await open('graph')
     await expect(page.locator('#gsource')).toHaveText('Built in the browser from data/')
-    await expect(page.locator('#gqueries [data-q=chapter]')).toHaveAttribute('aria-current', 'true')
+    await expect(page.locator('#gqueries [data-q=all]')).toHaveAttribute('aria-current', 'true')
     expect(await page.evaluate(() => (window as unknown as { __atlas: { Graph: Scene } }).__atlas.Graph.ids.has('k:rag'))).toBe(true)
   })
 })
