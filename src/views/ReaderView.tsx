@@ -140,9 +140,13 @@ function Rail({ k, active }: { k: Category; active: number }) {
         bd = d
         best = i
       }
-      // a gaussian lens about 2.5 rows wide
-      r.style.setProperty('--m', (y == null ? 0 : Math.exp(-((d / 34) ** 2))).toFixed(3))
+      // a gaussian lens about three rows wide
+      r.style.setProperty('--m', (y == null ? 0 : Math.exp(-((d / 40) ** 2))).toFixed(3))
     })
+    // open, every row gets a line of its own: as tall as the screen allows, 13 to 17 px
+    // leave room for the top bar (and the phone dock), the lens's swell and a margin
+    const room = innerHeight - (innerWidth <= 860 ? 300 : 250)
+    el.style.setProperty('--rh', Math.max(13, Math.min(17, room / rows.length)).toFixed(1) + 'px')
     el.toggleAttribute('data-lens', y != null)
     if (y != null && best !== near.current && near.current !== -1) {
       tick()

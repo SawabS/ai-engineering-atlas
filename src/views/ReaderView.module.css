@@ -67,26 +67,31 @@
 .pager a.nx{text-align:end}
 .pager b{font-size:18px;letter-spacing:-.01em}
 .browse{display:none}
-/* "On this page": a dock-like rail at the middle right; the lens (--m, 0..1 per row) is set from the pointer */
-.rail{position:fixed;z-index:20;inset-inline-end:calc(var(--gap) + 4px);top:50%;translate:0 -50%;max-height:calc(100dvh - var(--bar-h) - 4*var(--gap));display:flex;flex-direction:column;align-items:flex-end;padding:8px 4px 8px 40px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.rail>span{--m:0;--w:.5;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:flex-end;gap:16px;height:calc(10px + 22px * var(--m));text-decoration:none;color:var(--ink3);transition:height .22s var(--ease)}
-.rail i{display:block;flex:none;width:calc(8px + 20px * var(--w));height:2px;border-radius:2px;background:color-mix(in srgb,var(--ink3) 55%,transparent);transform:scaleX(calc(1 + .7 * var(--m)));transform-origin:right center;transition:transform .22s var(--ease),background .2s var(--ease)}
-.lt{position:absolute;right:100%;top:50%;margin-inline-end:16px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:550;line-height:1;opacity:calc(var(--m) * 1.7 - .55);transform:translate(calc(6px * (1 - var(--m))),-50%) scale(calc(.86 + .18 * var(--m)));transform-origin:right center;transition:opacity .22s var(--ease),transform .22s var(--ease);text-shadow:0 0 8px var(--bg),0 0 14px var(--bg);pointer-events:none}
+/* "On this page": a dock-like rail at the middle right. At rest only ticks show (length = section length).
+   Pointing at it opens every title in one right-aligned column, clear of the ticks; the lens (--m, 0..1 per
+   row, set from the pointer) swells the rows and titles near it like a dock. --rh is the row height when
+   open, sized so the whole chapter fits. */
+.rail{--rh:15px;--col:50px;position:fixed;z-index:20;inset-inline-end:calc(var(--gap) + 4px);top:calc(50% + var(--bar-h) / 2);translate:0 -50%;display:flex;flex-direction:column;padding:10px 4px 10px 40px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rail>span{--m:0;--w:.5;cursor:pointer;position:relative;width:var(--col);display:flex;align-items:center;justify-content:flex-end;height:9px;color:var(--ink3);transition:height .24s var(--ease)}
+.rail[data-lens]>span{height:calc(var(--rh) + 14px * var(--m))}
+.rail i{display:block;flex:none;width:calc(8px + 20px * var(--w));height:2px;border-radius:2px;background:color-mix(in srgb,var(--ink3) 55%,transparent);transform:scaleX(calc(1 + .6 * var(--m)));transform-origin:right center;transition:transform .24s var(--ease),background .2s var(--ease)}
+.lt{position:absolute;right:calc(100% + 6px);top:50%;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500;line-height:1.2;padding-block:1px;opacity:0;transform:translate(8px,-50%) scale(.9);transform-origin:right center;transition:opacity .24s var(--ease),transform .24s var(--ease),color .2s var(--ease)}
+.rail[data-lens] .lt{opacity:calc(.5 + .5 * var(--m));transform:translate(0,-50%) scale(calc(.94 + .3 * var(--m)));color:color-mix(in srgb,var(--ink) calc(var(--m) * 100%),var(--ink3))}
 .rail>span.on i{background:var(--k,var(--ink));height:3px}
 .rail>span.on .lt{color:var(--ink);font-weight:650}
-.rail>span:hover{color:var(--ink)}
-/* a soft veil behind the titles, from the right edge, only while the lens is on: no card */
-.rail::before{content:"";position:absolute;z-index:-1;inset:-60px -30px -60px -220px;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 40%,transparent) 60%,transparent);opacity:0;transition:opacity .35s var(--ease);pointer-events:none}
+/* a veil of the page behind the open titles, so they read over the text */
+.rail::before{content:"";position:absolute;z-index:-1;inset:-48px -40px -48px -320px;background:linear-gradient(to left,color-mix(in srgb,var(--bg) 94%,transparent) 55%,transparent);opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
 .rail[data-lens]::before{opacity:1}
 @media (prefers-reduced-motion:reduce){.rail>span,.rail i,.lt{transition:none}}
 @media (max-width:1180px){.view{grid-template-columns:230px minmax(0,1fr)}}
 /* phones and tablets: the same rail, slimmer, right at the edge; slide a finger along it */
 @media (max-width:860px){
-  .rail{inset-inline-end:2px;padding:8px 2px 8px 14px}
-  .rail i{width:calc(5px + 11px * var(--w))}
-  .lt{margin-inline-end:12px}
-  .lt{font-size:13.5px;max-width:min(240px,calc(100vw - 80px))}
-  .rail::before{inset:-80px -10px -80px -280px;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 94%,transparent),color-mix(in srgb,var(--bg) 70%,transparent) 65%,transparent)}
+  .rail{--col:34px;inset-inline-end:2px;padding:10px 2px 10px 14px}
+  .rail i{width:calc(5px + 13px * var(--w))}
+  .lt{font-size:12.5px;max-width:calc(100vw - 90px)}
+  .rail{top:calc(50% + (var(--bar-h) - 72px) / 2)}
+  /* on a phone the open titles cover the article, so the veil is a frosted sheet across the screen */
+  .rail::before{inset:-40px -10px -40px -100vw;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 }
 @media (max-width:860px){
   .view{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--bar-h) + 32px);padding-bottom:200px;gap:0}
