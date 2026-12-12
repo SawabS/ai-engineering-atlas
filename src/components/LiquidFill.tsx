@@ -206,14 +206,24 @@ export function LiquidFill({
               <stop offset="0" className={s.tintTop} />
               <stop offset="1" className={s.tintDeep} />
             </linearGradient>
+            {/* the glow pushed out ahead of the edge: one per direction of travel */}
+            <linearGradient id={gid + 'a'} data-lq="ahead" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" className={s.glowHot} />
+              <stop offset="1" className={s.glowCold} />
+            </linearGradient>
+            <linearGradient id={gid + 'b'} data-lq="behind" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0" className={s.glowHot} />
+              <stop offset="1" className={s.glowCold} />
+            </linearGradient>
           </defs>
           <g data-lq="root" opacity="0">
             {reduced ? (
               <rect data-lq="flat" className={s.flat} x="0" y="0" width="0" height="0" />
             ) : (
               <g data-lq="front">
-                <path data-lq="body" data-wave="" fill={`url(#${gid})`} />
-                <path data-lq="rim" className={s.rim} fill="none" />
+                <rect data-lq="body" x="0" y="0" width="0" height="0" fill={`url(#${gid})`} />
+                <rect data-lq="glow" x="0" y="0" width="0" height="0" opacity="0" fill={`url(#${gid}a)`} />
+                <line data-lq="rim" className={s.rim} x1="0" y1="0" x2="0" y2="0" />
               </g>
             )}
           </g>

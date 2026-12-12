@@ -195,30 +195,19 @@ test.describe('liquid capsule', () => {
     await expect(slider).toBeFocused()
   })
 
-  test('the surface ripples in many places while scrolling and settles back to its meniscus', async ({ open, page }) => {
+  test('the fill glides without wobbling, and a glow is pushed ahead of it while scrolling', async ({ open, page }) => {
     await open('read-agents')
-    const body = page.locator('#fillwrap [data-lq=body]')
-    // the surface: x of every point down the edge, from the path's segment ends
-    const xs = (d: string | null) => [...(d ?? '').matchAll(/[LC](?:[-\d.]+ ){0,4}(-?[\d.]+) (-?[\d.]+)/g)].slice(0, -1).map((m) => +m[1])
+    const glow = page.locator('#fillwrap [data-lq=glow]')
     await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * 0.35))
-    let rest = ''
-    await expect
-      .poll(async () => {
-        const d = await body.getAttribute('d')
-        const same = d === rest
-        rest = d ?? ''
-        await page.waitForTimeout(150)
-        return same
-      })
-      .toBe(true)
-    const restX = xs(rest)
-    expect(restX.length).toBeGreaterThan(5)
-    // a momentum fling, one scroll per frame, sampling the surface as it goes
-    const ds = await page.evaluate(
+    // at rest there is no glow
+    await expect.poll(() => glow.getAttribute('opacity'), { timeout: 4000 }).toBe('0.000')
+    // a momentum fling, one scroll per frame, sampling the edge and the glow as it goes
+    const frames = await page.evaluate(
       () =>
-        new Promise<string[]>((res) => {
-          const out: string[] = []
-          const el = document.querySelector('#fillwrap [data-lq=body]')!
+        new Promise<{ p: number; w: number; o: number }[]>((res) => {
+          const out: { p: number; w: number; o: number }[] = []
+          const wrap = document.getElementById('fillwrap')!
+          const g = wrap.querySelector('[data-lq=glow]')!
           let v = 2600
           let y = scrollY
           let last = performance.now()
@@ -227,46 +216,26 @@ test.describe('liquid capsule', () => {
             v *= Math.pow(0.998, t - last)
             last = t
             scrollTo(0, y)
-            out.push(el.getAttribute('d') ?? '')
+            out.push({ p: Number(wrap.style.getPropertyValue('--p')), w: Number(g.getAttribute('width')), o: Number(g.getAttribute('opacity')) })
             if (v > 300) requestAnimationFrame(step)
             else res(out)
           }
           requestAnimationFrame(step)
         }),
     )
-    const bend = Math.max(...ds.map((d) => Math.max(...xs(d).map((x, i) => Math.abs(x - restX[i])))))
-    expect(bend).toBeGreaterThan(1.5)
-    // it bends in many places at once: count the turning points down the edge (the rest bow has 1)
-    const turns = (x: number[]) => {
-      let n = 0
-      let s0 = 0
-      for (let i = 1; i < x.length; i++) {
-        const dx = x[i] - x[i - 1]
-        if (Math.abs(dx) < 0.05) continue
-        const s1 = Math.sign(dx)
-        if (s0 && s1 !== s0) n++
-        s0 = s1
-      }
-      return n
-    }
-    expect(turns(restX)).toBe(1)
-    expect(Math.max(...ds.map((d) => turns(xs(d))))).toBeGreaterThanOrEqual(4)
-    // once the page stops, the surface sloshes back to exactly its rest shape and the loop ends
-    await expect.poll(() => body.getAttribute('d'), { timeout: 4000 }).toBe(rest)
-    const moved = await page.evaluate(
-      () =>
-        new Promise<boolean>((res) => {
-          const el = document.querySelector('#fillwrap [data-lq=body]')!
-          const d0 = el.getAttribute('d')
-          setTimeout(() => res(el.getAttribute('d') !== d0), 300)
-        }),
-    )
-    expect(moved).toBe(false)
-    const [lvl, want] = await page.evaluate(() => [
-      Number(document.getElementById('fillwrap')!.style.getPropertyValue('--p')),
-      scrollY / (document.documentElement.scrollHeight - innerHeight),
-    ])
-    expect(Math.abs(lvl - want)).toBeLessThan(0.002)
+    expect(Math.max(...frames.map((f) => f.w))).toBeGreaterThan(20)
+    expect(Math.max(...frames.map((f) => f.o))).toBeGreaterThan(0.4)
+    // the level only ever moves forward while the page does: no slosh
+    for (let i = 1; i < frames.length; i++) expect(frames[i].p).toBeGreaterThanOrEqual(frames[i - 1].p - 1e-4)
+    // once the page stops, the glow draws back and the level lands on the scroll position
+    await expect.poll(() => glow.getAttribute('opacity'), { timeout: 4000 }).toBe('0.000')
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          Math.abs(Number(document.getElementById('fillwrap')!.style.getPropertyValue('--p')) - scrollY / (document.documentElement.scrollHeight - innerHeight)),
+        ),
+      )
+      .toBeLessThan(0.002)
   })
 
   test('the graph shows no fill and the table fills with progress', async ({ open, page }) => {

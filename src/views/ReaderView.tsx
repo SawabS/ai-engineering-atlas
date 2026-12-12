@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, type PointerEvent } from 'react'
 import { CatPill, LevelBadge, Maker, Rich, SourceList } from '../components/bits'
 import { Icon } from '../components/Icon'
 import { kvars } from '../data/model'
 import type { Category, Concept } from '../data/types'
+import { tick } from '../motion/tick'
 import { useAtlas } from '../state/atlas'
 import { writePos, type ReadPos } from '../state/progress'
 import { showInGraph } from '../state/router'
@@ -104,24 +105,62 @@ export function ReaderView() {
       <article className={s.article} id="article" ref={art} style={k ? kvars(k.i) : undefined}>
         {k && <Chapter k={k} cats={data.cats} />}
       </article>
-      {k && (
-        <div className={s.toc} id="toc" style={kvars(k.i)}>
-          <div className={s.rail} aria-hidden="true">
-            {k.items.map((c, n) => (
-              <i key={c.slug} className={n === active ? s.on : undefined} style={{ width: 10 + Math.min(16, c.name.length * 0.5) }} />
-            ))}
-          </div>
-          <nav className={s.tocpop} aria-label="On this page">
-            <p className="sh">On this page</p>
-            {k.items.map((c, n) => (
-              <a key={c.slug} href={'#' + c.slug} className={n === active ? s.on : undefined}>
-                {c.name}
-              </a>
-            ))}
-          </nav>
-        </div>
-      )}
+      {k && <Rail k={k} active={active} />}
     </section>
+  )
+}
+
+/**
+ * "On this page": a rail of ticks at the middle right. Pointing at it magnifies like a dock: the
+ * ticks near the pointer swell and their titles fade in beside them, with a quiet detent tick as
+ * the pointer moves from one topic to the next; a click goes to the topic under the lens. No card
+ * opens. It is a pointer aid: the chapter's list of concepts at the top is the accessible way in.
+ */
+function Rail({ k, active }: { k: Category; active: number }) {
+  const nav = useRef<HTMLDivElement>(null)
+  const near = useRef(-1)
+  const lens = (y: number | null) => {
+    const el = nav.current
+    if (!el) return
+    const rows = [...el.querySelectorAll<HTMLElement>('[data-slug]')]
+    let best = -1
+    let bd = Infinity
+    rows.forEach((r, i) => {
+      const b = r.getBoundingClientRect()
+      const d = y == null ? Infinity : Math.abs(b.top + b.height / 2 - y)
+      if (d < bd) {
+        bd = d
+        best = i
+      }
+      // a gaussian lens about 2.5 rows wide
+      r.style.setProperty('--m', (y == null ? 0 : Math.exp(-((d / 30) ** 2))).toFixed(3))
+    })
+    el.toggleAttribute('data-lens', y != null)
+    if (y != null && best !== near.current && near.current !== -1) tick()
+    near.current = y == null ? -1 : best
+  }
+  const go = () => {
+    const row = nav.current?.querySelectorAll<HTMLElement>('[data-slug]')[near.current]
+    if (row) location.hash = row.dataset.slug!
+  }
+  return (
+    <div
+      ref={nav}
+      className={s.rail}
+      id="toc"
+      aria-hidden="true"
+      style={kvars(k.i)}
+      onPointerMove={(e: PointerEvent) => e.pointerType === 'mouse' && lens(e.clientY)}
+      onPointerLeave={() => lens(null)}
+      onClick={go}
+    >
+      {k.items.map((c, n) => (
+        <span key={c.slug} data-slug={c.slug} className={n === active ? s.on : undefined}>
+          <span className={s.lt}>{c.name}</span>
+          <i style={{ width: 10 + Math.min(16, c.name.length * 0.5) }} />
+        </span>
+      ))}
+    </div>
   )
 }
 
