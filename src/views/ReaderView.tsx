@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, type PointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type PointerEvent } from 'react'
 import { CatPill, LevelBadge, Maker, Rich, SourceList } from '../components/bits'
 import { Icon } from '../components/Icon'
 import { kvars } from '../data/model'
 import type { Category, Concept } from '../data/types'
+import { buzz } from '../motion/haptics'
 import { tick } from '../motion/tick'
 import { useAtlas } from '../state/atlas'
 import { writePos, type ReadPos } from '../state/progress'
@@ -113,12 +114,19 @@ export function ReaderView() {
 /**
  * "On this page": a rail of ticks at the middle right. Pointing at it magnifies like a dock: the
  * ticks near the pointer swell and their titles fade in beside them, with a quiet detent tick as
- * the pointer moves from one topic to the next; a click goes to the topic under the lens. No card
- * opens. It is a pointer aid: the chapter's list of concepts at the top is the accessible way in.
+ * the pointer moves from one topic to the next; a click goes to the topic under the lens. On touch
+ * screens a finger slides along it the same way (with a light haptic tick) and lifting goes there.
+ * Each tick's length follows how long its section is. No card opens. It is a pointer aid: the
+ * chapter's list of concepts at the top is the accessible way in.
  */
 function Rail({ k, active }: { k: Category; active: number }) {
   const nav = useRef<HTMLDivElement>(null)
   const near = useRef(-1)
+  const touching = useRef(false)
+  // each section's length, from the chapter's shortest (0) to its longest (1)
+  const len = (c: Concept) => c.summary.length + c.body.length
+  const lo = Math.min(...k.items.map(len))
+  const span = Math.max(1, Math.max(...k.items.map(len)) - lo)
   const lens = (y: number | null) => {
     const el = nav.current
     if (!el) return
@@ -133,10 +141,13 @@ function Rail({ k, active }: { k: Category; active: number }) {
         best = i
       }
       // a gaussian lens about 2.5 rows wide
-      r.style.setProperty('--m', (y == null ? 0 : Math.exp(-((d / 30) ** 2))).toFixed(3))
+      r.style.setProperty('--m', (y == null ? 0 : Math.exp(-((d / 34) ** 2))).toFixed(3))
     })
     el.toggleAttribute('data-lens', y != null)
-    if (y != null && best !== near.current && near.current !== -1) tick()
+    if (y != null && best !== near.current && near.current !== -1) {
+      tick()
+      if (touching.current) buzz(4)
+    }
     near.current = y == null ? -1 : best
   }
   const go = () => {
@@ -150,14 +161,31 @@ function Rail({ k, active }: { k: Category; active: number }) {
       id="toc"
       aria-hidden="true"
       style={kvars(k.i)}
-      onPointerMove={(e: PointerEvent) => e.pointerType === 'mouse' && lens(e.clientY)}
-      onPointerLeave={() => lens(null)}
+      onPointerDown={(e: PointerEvent) => {
+        if (e.pointerType === 'mouse') return
+        touching.current = true
+        ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
+        lens(e.clientY)
+      }}
+      onPointerMove={(e: PointerEvent) => (e.pointerType === 'mouse' || touching.current) && lens(e.clientY)}
+      onPointerUp={(e: PointerEvent) => {
+        if (!touching.current) return
+        touching.current = false
+        go()
+        lens(null)
+        e.preventDefault()
+      }}
+      onPointerCancel={() => {
+        touching.current = false
+        lens(null)
+      }}
+      onPointerLeave={(e: PointerEvent) => e.pointerType === 'mouse' && lens(null)}
       onClick={go}
     >
       {k.items.map((c, n) => (
-        <span key={c.slug} data-slug={c.slug} className={n === active ? s.on : undefined}>
+        <span key={c.slug} data-slug={c.slug} className={n === active ? s.on : undefined} style={{ '--w': ((len(c) - lo) / span).toFixed(3) } as CSSProperties}>
           <span className={s.lt}>{c.name}</span>
-          <i style={{ width: 10 + Math.min(16, c.name.length * 0.5) }} />
+          <i />
         </span>
       ))}
     </div>
