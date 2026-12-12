@@ -1,0 +1,14 @@
+name: Broken or weak source
+description: A link is dead, wrong, or there is a better source
+labels: []
+body:
+  - type: input
+    attributes: {label: Concept}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Current link}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Suggested replacement}
+  - type: textarea
+    attributes: {label: What is wrong with it}

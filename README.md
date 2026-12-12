@@ -1,18 +1,64 @@
+<p align="center">
+  <a href="https://sawabs.github.io/ai-engineering-atlas/">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset=".github/assets/cover-light.svg">
+      <img src=".github/assets/cover-dark.svg" alt="AI Engineering Atlas: 264 concepts in nine chapters, drawn as a graph" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://sawabs.github.io/ai-engineering-atlas/"><img alt="Live demo" src="https://img.shields.io/badge/live-demo-4A7340"></a>
+  <a href="https://github.com/SawabS/ai-engineering-atlas/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/SawabS/ai-engineering-atlas/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB">
+  <a href="CONTRIBUTING.md"><img alt="Contributions welcome" src="https://img.shields.io/badge/contributions-welcome-A65A33"></a>
+</p>
+
 # AI Engineering Atlas
 
-264 AI engineering concepts in nine communities (Python, LLMs, RAG, System Design, Agents, Backend, Evals, Security, Deployment), presented three ways:
+An interactive knowledge base of 264 AI engineering concepts in nine chapters, from Python and LLMs to retrieval, agents, evals, security and deployment. Each concept carries a summary, an explanation, cross-links to related concepts and 3 to 4 linked sources.
 
-- **Graph**: works like Neo4j Browser and Bloom. The canvas shows a query result, not the whole database: saved Cypher queries fill the scene (a chapter, all chapters, how concepts relate, shared sources, the most-cited websites, everything), and search adds a node next to a neighbour already on screen. Nodes are captioned circles, relationships are arrows with their type along the line, laid out live with d3-force. Click for a node's properties, double-click to expand or collapse its neighbours, drag to pin, right-click (or long-press) for a menu, dismiss and undo, shortest path between any two nodes, and per-label styling (colour, size, caption) that is remembered. The graph comes from Neo4j when a graph API is configured (1,369 nodes: concepts, chapters, the 856 pages they cite and the 240 websites those pages are on); otherwise the same graph is built in the browser from `data/`.
-- **Table**: every concept, sortable and filterable by category, level and text.
-- **Read**: a Medium/Notion-style chapter per category, with a table-of-contents rail, a liquid scroll-progress capsule you can drag to scrub the chapter, reading time per section, a remembered position per chapter and a navigator sheet on phones.
+**[Open the atlas](https://sawabs.github.io/ai-engineering-atlas/)**
 
-Every concept has a summary, an explanation, cross-links and 3 to 4 official sources (983 in total), each with the site's favicon. Sources were found with a dedicated Firecrawl web search per concept, and every link was fetched to confirm it resolves (December 2026). In December 2026 a gap analysis against published curricula added 20 concepts with 62 official sources, and 67 hand-picked, link-checked web-search sources for existing concepts (see [`docs/GAP_ANALYSIS.md`](docs/GAP_ANALYSIS.md)).
+![The graph view: every concept, source page and website on one canvas](.github/assets/graph.webp)
 
-Designed and built by **Sawab Sarkavri** ([@SawabS](https://github.com/SawabS)).
+| Read | Table |
+| :---: | :---: |
+| ![The reader, light theme](.github/assets/read.webp) | ![The sortable table](.github/assets/table.webp) |
 
-## v2: Vite + TypeScript + React 19
+## Three ways in
 
-The app moved from a single HTML file to a framework. Runtime dependencies are React 19, [Motion](https://motion.dev) (only its `spring` generator, about 2 KB) and [d3-force](https://d3js.org/d3-force) (ISC, about 6 KB gzipped) for the graph layout. See [`docs/MIGRATION_V2.md`](docs/MIGRATION_V2.md) for decisions, parity results and open items. v1 is kept, unchanged, in `legacy/`, and the Pages deploy serves it at `/legacy/`.
+**Graph** works like Neo4j Browser and Bloom. The canvas shows a query result rather than the whole database: saved Cypher queries fill the scene (a chapter, all chapters, how concepts relate, shared sources, the most-cited websites, everything), and search adds a node next to a neighbour already on screen. Nodes are captioned circles and relationships are labelled arrows, laid out live with d3-force. Click for a node's properties, double-click to expand or collapse its neighbours, drag to pin, right-click or long-press for a menu, dismiss and undo, find the shortest path between any two nodes, and restyle each label. The graph comes from Neo4j when a graph API is configured (1,369 nodes: concepts, chapters, the 856 pages they cite and the 240 websites those pages are on); otherwise the same graph is built in the browser from `data/`.
+
+**Table** lists every concept, sortable and filterable by chapter, level and text.
+
+**Read** presents one chapter per page, with a table-of-contents rail, a scroll-progress capsule you can drag, reading time per section, a remembered position per chapter and a navigator sheet on phones.
+
+## Chapters
+
+| Chapter | Concepts | Source links |
+| --- | ---: | ---: |
+| [Python](https://sawabs.github.io/ai-engineering-atlas/#read-python) | 15 | 56 |
+| [LLMs](https://sawabs.github.io/ai-engineering-atlas/#read-llms) | 32 | 121 |
+| [RAG](https://sawabs.github.io/ai-engineering-atlas/#read-rag) | 22 | 85 |
+| [System Design](https://sawabs.github.io/ai-engineering-atlas/#read-system-design) | 27 | 99 |
+| [Agents](https://sawabs.github.io/ai-engineering-atlas/#read-agents) | 46 | 169 |
+| [Backend](https://sawabs.github.io/ai-engineering-atlas/#read-backend) | 28 | 104 |
+| [Evals](https://sawabs.github.io/ai-engineering-atlas/#read-evals) | 36 | 134 |
+| [Security](https://sawabs.github.io/ai-engineering-atlas/#read-security) | 31 | 114 |
+| [Deployment](https://sawabs.github.io/ai-engineering-atlas/#read-deployment) | 27 | 101 |
+| **Total** | **264** | **983** |
+
+## Sources
+
+Sources favour official documentation and papers. Of the 983 links, 199 were selected from web search, and these include vendor and community articles. Searches used Firecrawl, and links were checked to resolve in December 2026. A gap analysis against published curricula added 20 concepts in the same month (see [`docs/GAP_ANALYSIS.md`](docs/GAP_ANALYSIS.md)). Corrections and better sources are welcome.
+
+## Run it locally
+
+Vite, TypeScript and React 19.
+
+Runtime dependencies are React 19, [Motion](https://motion.dev) (only its `spring` generator, about 2 KB) and [d3-force](https://d3js.org/d3-force) (ISC, about 6 KB gzipped) for the graph layout. See [`docs/MIGRATION_V2.md`](docs/MIGRATION_V2.md) for decisions, parity results and open items. v1 is kept, unchanged, in `legacy/`, and the Pages deploy serves it at `/legacy/`.
 
 ```bash
 npm ci               # installs from package-lock.json
@@ -69,3 +115,11 @@ docs/GRAPH_RENDERER_EVAL.md canvas engine vs d3-force worker + Sigma.js, and NVL
 ## Deploy
 
 `.github/workflows/pages.yml` builds on every push to `main` and deploys to GitHub Pages once the repository variable `PAGES_ENABLED` is `true` and Pages is set to "GitHub Actions". Pages on a free plan needs a public repository.
+
+## Contributing
+
+Broken links, factual corrections, missing concepts and code changes are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Author
+
+Designed and built by **Sawab Sarkavri** ([@SawabS](https://github.com/SawabS)).

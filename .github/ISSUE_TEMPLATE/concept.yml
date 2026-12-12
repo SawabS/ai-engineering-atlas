@@ -1,0 +1,13 @@
+name: Correction or new concept
+description: Fix an explanation or propose a concept the atlas is missing
+labels: []
+body:
+  - type: input
+    attributes: {label: Concept and chapter}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Proposed change, description: "What should it say, and why?"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Sources, description: "Official documentation or papers preferred"}
+    validations: {required: true}
