@@ -345,7 +345,7 @@ test.describe('reading time, position and progress', () => {
 })
 
 test.describe('call-out cards', () => {
-  test('the summary is a raised card that tilts in on scroll and lights under the pointer', async ({ open, page, hasTouch }) => {
+  test('the summary is a card carved into the page that settles in on scroll and lights under the pointer', async ({ open, page, hasTouch }) => {
     await open('read-agents')
     const card = page.locator('#c-the-agent-loop [data-card]')
     await card.scrollIntoViewIfNeeded()
@@ -355,6 +355,7 @@ test.describe('call-out cards', () => {
       return {
         radius: parseFloat(cs.borderTopLeftRadius),
         shadows: cs.boxShadow.split(/,(?![^(]*\))/).length,
+        inset: /inset/.test(cs.boxShadow),
         timeline: anim?.timeline?.constructor.name ?? null,
         viewTimelines: 'ViewTimeline' in window,
       }
@@ -368,6 +369,8 @@ test.describe('call-out cards', () => {
     })
     expect(line).toEqual({ side: false, bar: false })
     expect(st.shadows).toBeGreaterThanOrEqual(4)
+    // carved, not raised: its depth is drawn inside it
+    expect(st.inset).toBe(true)
     // the entrance tilt is a scroll-driven animation where the browser has view timelines
     if (st.viewTimelines) expect(st.timeline).toBe('ViewTimeline')
     // a pointer (or a tap on touch) lights the card

@@ -28,6 +28,9 @@
   --k1:#8FB3C9;--k2:#C3A6C4;--k3:#8CC2B5;--k4:#E3A77F;--k5:#A9C98F;--k6:#7FA58F;--k7:#E8C987;--k8:#D98F80;--k9:#D4A5A0;
   --t1:light-dark(#36607A,#B5D0E0);--t2:light-dark(#704B74,#DCC6DD);--t3:light-dark(#2B6A5C,#B2DCD2);--t4:light-dark(#904822,#F0C7AA);
   --t5:light-dark(#46692F,#C7DEB2);--t6:light-dark(#325A46,#A9C9B5);--t7:light-dark(#735510,#F0DCAE);--t8:light-dark(#93392B,#EEB7AB);--t9:light-dark(#844843,#E8C6C2);
+  /* carved: a groove's shaded upper wall and its lit lower lip */
+  --carve-sh:light-dark(rgba(70,45,15,.17),rgba(0,0,0,.55));--carve-lit:light-dark(rgba(255,252,243,.9),rgba(243,226,196,.07));
+  --carve-bg:light-dark(#EADDC2,#120E0A);
   --edge-rel:light-dark(rgba(80,60,35,.34),rgba(232,210,175,.30));
   --ease:cubic-bezier(.16,1,.3,1);
   --r:22px;--r-sm:14px;--r-lg:28px;--gap:12px;--max:1180px;--bar-h:52px;--top:max(var(--gap),env(safe-area-inset-top));--bot:max(var(--gap),env(safe-area-inset-bottom));

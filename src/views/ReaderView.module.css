@@ -25,33 +25,24 @@
 .concept h2 a{color:inherit;text-decoration:none}
 .anchor{opacity:0;margin-inline-start:6px;color:var(--ink3);font-weight:400;transition:opacity .2s var(--ease)}
 .concept:hover h2 .anchor,.concept h2 a:focus-visible .anchor{opacity:1}
-/* The call-out: a raised card in the chapter's colour. Depth comes from a bevel (light top edge,
-   dark bottom edge) and a coloured shadow; no side line. It tilts up into place as it scrolls in
-   (a scroll-driven animation, run by the compositor) and catches the pointer's rim light. */
+/* The call-out: carved into the page. A recessed well with a shaded upper wall and a lit lower lip,
+   a thin groove of the chapter's colour along its top edge; it settles into place as it scrolls in
+   (a scroll-driven animation, run by the compositor) and a soft light follows the pointer inside it. */
 .sum{position:relative;isolation:isolate;font-size:19px;line-height:1.55;color:var(--ink);font-weight:500;letter-spacing:-.005em;
-  margin-block:4px 6px;padding:18px 20px;border-radius:18px;
-  border:1px solid color-mix(in srgb,var(--k) 26%,var(--rim));
-  background:
-    linear-gradient(180deg,color-mix(in srgb,#fff 7%,transparent),transparent 42%),
-    linear-gradient(160deg,color-mix(in srgb,var(--k) 16%,var(--cA)),color-mix(in srgb,var(--k) 7%,var(--cB)));
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb,#fff 16%,transparent),
-    inset 0 -1px 0 color-mix(in srgb,var(--ink) 7%,transparent),
-    0 1px 2px var(--sh-lift),
-    0 14px 30px -12px color-mix(in srgb,var(--k) 38%,transparent),
-    0 28px 56px -28px var(--sh-lift);
-  transform-origin:50% 100%;
-  transition:translate .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease)}
+  margin-block:6px 8px;padding:18px 20px;border-radius:16px;
+  border:1px solid color-mix(in srgb,var(--carve-sh) 60%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--k) 7%,var(--carve-bg)),var(--carve-bg) 60%);
+  box-shadow:inset 0 3px 8px var(--carve-sh),inset 0 1px 2px var(--carve-sh),inset 0 2px 0 color-mix(in srgb,var(--k) 22%,transparent),0 1px 0 var(--carve-lit);
+  transform-origin:50% 0;
+  transition:box-shadow .5s var(--ease)}
 .sum::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--k) 22%,transparent),transparent 60%);
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--k) 10%,transparent),transparent 65%);
   transition:opacity .42s var(--ease)}
 .sum:global(.lit)::after{opacity:1}
 @media (hover:hover) and (pointer:fine){
-  .sum:global(.lit){translate:0 -2px;border-color:color-mix(in srgb,var(--k) 45%,var(--rim));
-    box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 20%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--ink) 7%,transparent),
-      0 2px 4px var(--sh-lift),0 20px 40px -12px color-mix(in srgb,var(--k) 45%,transparent),0 36px 70px -30px var(--sh-lift)}
+  .sum:global(.lit){box-shadow:inset 0 2px 6px var(--carve-sh),inset 0 1px 2px var(--carve-sh),inset 0 2px 0 color-mix(in srgb,var(--k) 32%,transparent),0 1px 0 var(--carve-lit)}
 }
-@keyframes sumIn{from{transform:perspective(900px) rotateX(18deg) translateY(16px) scale(.965)}to{transform:none}}
+@keyframes sumIn{from{transform:perspective(900px) rotateX(-10deg) translateY(10px) scale(.98);opacity:.4}to{transform:none;opacity:1}}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
     .sum{animation:sumIn linear both;animation-timeline:view();animation-range:entry 5% cover 35%}
@@ -79,9 +70,10 @@
 .rail[data-lens] .lt{opacity:calc(.5 + .5 * var(--m));transform:translate(0,-50%) scale(calc(.94 + .3 * var(--m)));color:color-mix(in srgb,var(--ink) calc(var(--m) * 100%),var(--ink3))}
 .rail>span.on i{background:var(--k,var(--ink));height:3px}
 .rail>span.on .lt{color:var(--ink);font-weight:650}
-/* a veil of the page behind the open titles, so they read over the text */
-.rail::before{content:"";position:absolute;z-index:-1;inset:-48px -40px -48px -320px;background:linear-gradient(to left,color-mix(in srgb,var(--bg) 94%,transparent) 55%,transparent);opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
-.rail[data-lens]::before{opacity:1}
+/* no background: the titles carry a halo of the page colour, so they still read over text */
+.lt{text-shadow:0 0 2px var(--bg),0 0 6px var(--bg),0 0 12px var(--bg)}
+/* hidden titles take no taps (the article under them does); open, they belong to the rail */
+.lt{pointer-events:none}.rail[data-lens] .lt{pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.rail>span,.rail i,.lt{transition:none}}
 @media (max-width:1180px){.view{grid-template-columns:230px minmax(0,1fr)}}
 /* phones and tablets: the same rail, slimmer, right at the edge; slide a finger along it */
@@ -90,8 +82,6 @@
   .rail i{width:calc(5px + 13px * var(--w))}
   .lt{font-size:12.5px;max-width:calc(100vw - 90px)}
   .rail{top:calc(50% + (var(--bar-h) - 72px) / 2)}
-  /* on a phone the open titles cover the article, so the veil is a frosted sheet across the screen */
-  .rail::before{inset:-40px -10px -40px -100vw;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 }
 @media (max-width:860px){
   .view{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--bar-h) + 32px);padding-bottom:200px;gap:0}
