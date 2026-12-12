@@ -70,7 +70,14 @@
 .rail[data-lens] .lt{opacity:calc(.5 + .5 * var(--m));transform:translate(0,-50%) scale(calc(.94 + .3 * var(--m)));color:color-mix(in srgb,var(--ink) calc(var(--m) * 100%),var(--ink3))}
 .rail>span.on i{background:var(--k,var(--ink));height:3px}
 .rail>span.on .lt{color:var(--ink);font-weight:650}
-/* no background: the titles carry a halo of the page colour, so they still read over text */
+/* no card: when open, a haze of frosted page fades in behind the titles, its edges melting away on every
+   side (two masks, intersected), and the titles carry a halo of the page colour */
+.rail::before{content:"";position:absolute;z-index:-1;inset:-44px -28px -44px -320px;pointer-events:none;opacity:0;
+  background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:blur(10px) saturate(.9);backdrop-filter:blur(10px) saturate(.9);
+  -webkit-mask-image:linear-gradient(to left,#000 62%,transparent),linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 56px),transparent);
+  mask-image:linear-gradient(to left,#000 62%,transparent),linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 56px),transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect;transition:opacity .3s var(--ease)}
+.rail[data-lens]::before{opacity:1}
 .lt{text-shadow:0 0 2px var(--bg),0 0 6px var(--bg),0 0 12px var(--bg)}
 /* hidden titles take no taps (the article under them does); open, they belong to the rail */
 .lt{pointer-events:none}.rail[data-lens] .lt{pointer-events:auto}
@@ -81,6 +88,8 @@
   .rail{--col:34px;inset-inline-end:2px;padding:10px 2px 10px 14px}
   .rail i{width:calc(5px + 13px * var(--w))}
   .lt{font-size:12.5px;max-width:calc(100vw - 90px)}
+  /* on a phone the titles cross the article, so the haze reaches across and is a little denser */
+  .rail::before{inset:-48px -8px -48px -100vw;background:color-mix(in srgb,var(--bg) 68%,transparent);-webkit-mask-image:linear-gradient(to left,#000 70%,transparent),linear-gradient(to bottom,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to left,#000 70%,transparent),linear-gradient(to bottom,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
   .rail{top:calc(50% + (var(--bar-h) - 72px) / 2)}
 }
 @media (max-width:860px){
