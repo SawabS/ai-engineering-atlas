@@ -1,62 +1,533 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { Icon } from '../components/Icon'
-import { kvars } from '../data/model'
-import { LEVELS } from '../data/types'
-import { GraphEngine } from '../graph/engine'
-import { fetchGraph, fetchPath, graphApi, type RelType } from '../graph/neo4j'
-import type { NvlGraph } from '../graph/nvl'
-import { graphRef, type AtlasGraph, type GraphHooks, type Target } from '../graph/types'
-import { buzz } from '../motion/haptics'
-import { SPRING, SpringValue, still } from '../motion/spring'
+import { loadFavicons } from '../data/load'
+import type { Category, Concept } from '../data/types'
+import { fetchGraph, fetchPath, graphApi } from '../graph/neo4j'
+import {
+  PAL,
+  RELTYPES,
+  SIZES,
+  Scene,
+  caption,
+  captionsFor,
+  ident,
+  modelFromApi,
+  modelFromData,
+  type GNode,
+  type GRel,
+  type Model,
+  type Prop,
+  type Rect,
+} from '../graph/scene'
+import { graphRef, type AtlasGraph } from '../graph/types'
 import { useAtlas } from '../state/atlas'
-import { clearPath, closePane, getState, openConcept, openHub, openSite, openSource, pickPathEnd, setIntroMin, setPathResult, toast, useUI } from '../state/store'
+import { clearPath, getState, openConcept, openHub, openSite, openSource, pickPathEnd, setPathResult, startPath, toast, useUI } from '../state/store'
 import s from './GraphView.module.css'
 
-/** chips for node labels (not communities) use a neutral tone */
-const NEUTRAL = { '--k': 'var(--ink3)' } as CSSProperties
+const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
+const cvar = (color: string) => ({ '--c': `var(--${color})` }) as CSSProperties
+const phoneLayout = () => innerWidth <= 899 && (innerHeight > innerWidth || innerHeight >= 521)
 
-const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ')
-
-/** A count that springs to its new value (snappy) instead of jumping. */
-function Count({ value, className }: { value: number; className?: string }) {
-  const el = useRef<HTMLSpanElement>(null)
-  const sp = useRef<SpringValue | null>(null)
-  useLayoutEffect(() => {
-    const e = el.current!
-    const top = Math.max(value, 1)
-    sp.current = new SpringValue(value, (v) => (e.textContent = String(Math.max(0, Math.min(top, Math.round(v))))), SPRING.snappy)
-    return () => sp.current?.stop()
-    // the spring is created once; later values go through `to`
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-  useEffect(() => sp.current?.to(value), [value])
-  return <span ref={el} className={className} />
+/** The adapter the router, palette and inspector use (graphRef). */
+function adapter(scene: Scene, m: Model): AtlasGraph {
+  let byUrl: Map<string, string> | null = null
+  return {
+    kind: m.source === 'neo4j' ? 'neo4j' : 'local',
+    scene,
+    show: (t: Concept | Category) => scene.show('items' in t ? 'k:' + t.slug : t.slug),
+    idFor(kind, key) {
+      if (kind === 'concept') return key
+      if (kind === 'category') return 'k:' + key
+      if (kind === 'site') return 'w:' + key
+      if (!byUrl) {
+        byUrl = new Map()
+        for (const N of m.nodes.values()) if (N.labels[0] === 'Source') byUrl.set(String(N.props.url), N.id)
+      }
+      return byUrl.get(key)
+    },
+    fit: () => scene.fit(),
+    readColors: () => scene.readColors(),
+    resize: () => scene.resize(),
+    destroy: () => scene.destroy(),
+  }
 }
 
-/** One node of a path: a chip that opens its inspector. */
-function PathChip({ g, id }: { g: NvlGraph; id: string }) {
-  const d = g.describe(id)
-  if (!d) return null
-  const community = d.kind === 'Concept' || d.kind === 'Category'
+/* ---------------------------------------------------------------- sidebar */
+
+function Search({ sc }: { sc: Scene }) {
+  const [q, setQ] = useState('')
+  const [at, setAt] = useState(0)
+  const hits = useMemo(() => (q.trim() ? sc.search(q.trim()) : []), [q, sc])
+  const pick = (N: GNode) => {
+    const p = getState().path
+    if (p?.status === 'pick') {
+      if (N.id !== p.from) pickPathEnd(N.id)
+    } else sc.show(N.id)
+    setQ('')
+    sc.highlight('')
+  }
+  const key = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      setAt((a) => (hits.length ? (a + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length : 0))
+    } else if (e.key === 'Enter' && hits[at]) pick(hits[at])
+    else if (e.key === 'Escape' && q) {
+      e.stopPropagation()
+      setQ('')
+      sc.highlight('')
+    }
+  }
   return (
-    <button
-      className="pill"
-      type="button"
-      style={community ? kvars(d.ci ?? 0) : NEUTRAL}
-      title={`:${d.kind}`}
-      onClick={() => {
-        g.open(id)
-        g.focus(id, 'pan')
-      }}
-    >
-      <i />
-      {d.label}
+    <div className={s.search} role="search">
+      <label className={s.sfield}>
+        <Icon name="search" />
+        <input
+          id="gsearch"
+          type="search"
+          value={q}
+          placeholder="Search nodes"
+          aria-label="Search nodes"
+          autoComplete="off"
+          aria-controls="gsugg"
+          aria-activedescendant={hits[at] ? 'gopt' + at : undefined}
+          onChange={(e) => {
+            setQ(e.target.value)
+            setAt(0)
+            sc.highlight(e.target.value.trim())
+          }}
+          onKeyDown={key}
+        />
+      </label>
+      <div className={s.sugg} id="gsugg" role="listbox" aria-label="Matching nodes">
+        {hits.map((N, i) => (
+          <button
+            key={N.id}
+            id={'gopt' + i}
+            className={s.opt}
+            type="button"
+            role="option"
+            aria-selected={i === at}
+            onClick={() => pick(N)}
+            onPointerEnter={() => setAt(i)}
+          >
+            <span dangerouslySetInnerHTML={{ __html: sc.avatar(N, 30) }} />
+            <span>
+              <b>{caption(N)}</b>
+              <small>{N.labels.join(' · ')}</small>
+            </span>
+            <small>{sc.ids.has(N.id) ? 'on canvas' : 'add'}</small>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+type Styling = { kind: 'node' | 'rel'; name: string } | null
+
+function Styler({ sc, st }: { sc: Scene; st: NonNullable<Styling> }) {
+  const style = st.kind === 'node' ? sc.ST.node[st.name] : sc.ST.rel[st.name]
+  if (!style) return null
+  const hidden = sc.HIDE[st.kind].has(st.name)
+  const label = st.kind === 'node' ? ':' + st.name : '[:' + st.name + ']'
+  return (
+    <div className={s.styler} id="gstyler" role="group" aria-label={`Style ${label}`}>
+      <div className={s.row2}>
+        <span>Colour</span>
+        {PAL.map((c) => (
+          <button
+            key={c}
+            type="button"
+            className={s.sw}
+            style={cvar(c)}
+            aria-label={`Colour ${c}`}
+            aria-pressed={style.color === c}
+            onClick={() => sc.style(st.kind, st.name, { color: c })}
+          />
+        ))}
+      </div>
+      <div className={s.row2}>
+        <span>{st.kind === 'node' ? 'Size' : 'Width'}</span>
+        {(st.kind === 'node' ? SIZES : [1, 2, 3, 4]).map((v, i) => {
+          const cur = st.kind === 'node' ? (style as { size: number }).size : (style as { width: number }).width
+          const d = st.kind === 'node' ? 8 + i * 3 : 4 + i * 3
+          return (
+            <button
+              key={v}
+              type="button"
+              className={s.sz}
+              style={{ width: d, height: d }}
+              aria-label={`${st.kind === 'node' ? 'Size' : 'Width'} ${v}`}
+              aria-pressed={cur === v}
+              onClick={() => sc.style(st.kind, st.name, st.kind === 'node' ? { size: v } : { width: v })}
+            />
+          )
+        })}
+      </div>
+      <div className={s.row2}>
+        <span>Caption</span>
+        {captionsFor(st.kind, st.name).map((c) => (
+          <button key={c} type="button" className={s.cap} aria-pressed={style.caption === c} onClick={() => sc.style(st.kind, st.name, { caption: c })}>
+            {c === 'none' || c === 'type' ? c : '{' + c + '}'}
+          </button>
+        ))}
+      </div>
+      <div className={s.row2}>
+        <button type="button" className={s.cap} aria-pressed={hidden} onClick={() => sc.style(st.kind, st.name, 'hide')}>
+          {hidden ? 'Show' : 'Hide'} {label}
+        </button>
+        <button type="button" className={s.cap} onClick={() => sc.style(st.kind, st.name, 'reset')}>
+          Reset
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function Overview({ sc, cats }: { sc: Scene; cats: Category[] }) {
+  const [st, setSt] = useState<Styling>(null)
+  const { nodes, rels, nc, rc } = sc.counts
+  const order = ['Category', ...cats.map((k) => ident(k.name)), 'Concept', 'Source', 'Website'].filter((l) => nc.has(l))
+  const types = RELTYPES.filter((t) => rc.has(t))
+  const open = (kind: 'node' | 'rel', name: string) => setSt(st?.kind === kind && st.name === name ? null : { kind, name })
+  const reveal = (kind: 'node' | 'rel') => {
+    for (const n of [...sc.HIDE[kind]]) sc.style(kind, n, 'hide')
+  }
+  return (
+    <>
+      <section aria-labelledby="ghLabels">
+        <h2 className={s.sh} id="ghLabels">
+          Node labels
+        </h2>
+        <div className={s.ovw} id="gLabels">
+          <button type="button" className={cx(s.lab, s.all)} onClick={() => reveal('node')}>
+            * ({nodes})
+          </button>
+          {order.map((l) => (
+            <button
+              key={l}
+              type="button"
+              className={s.lab}
+              style={cvar(sc.ST.node[l]?.color ?? 'n12')}
+              aria-expanded={st?.kind === 'node' && st.name === l}
+              aria-pressed={!sc.HIDE.node.has(l)}
+              onClick={() => open('node', l)}
+            >
+              {l} ({nc.get(l)})
+            </button>
+          ))}
+        </div>
+        {st?.kind === 'node' && <Styler sc={sc} st={st} />}
+      </section>
+      <section aria-labelledby="ghTypes">
+        <h2 className={s.sh} id="ghTypes">
+          Relationship types
+        </h2>
+        <div className={s.ovw} id="gTypes">
+          <button type="button" className={cx(s.lab, s.rel, s.all)} onClick={() => reveal('rel')}>
+            * ({rels})
+          </button>
+          {types.map((t) => (
+            <button
+              key={t}
+              type="button"
+              className={cx(s.lab, s.rel)}
+              style={cvar(sc.ST.rel[t].color)}
+              aria-expanded={st?.kind === 'rel' && st.name === t}
+              aria-pressed={!sc.HIDE.rel.has(t)}
+              onClick={() => open('rel', t)}
+            >
+              {t} ({rc.get(t)})
+            </button>
+          ))}
+        </div>
+        {st?.kind === 'rel' && <Styler sc={sc} st={st} />}
+      </section>
+      <p className={s.status} id="gstatus" role="status">
+        Displaying {nodes} {nodes === 1 ? 'node' : 'nodes'}, {rels} {rels === 1 ? 'relationship' : 'relationships'}.
+      </p>
+    </>
+  )
+}
+
+function Sidebar({ sc, cats, kind, at }: { sc: Scene; cats: Category[]; kind: 'neo4j' | 'local'; at?: string }) {
+  const [det, setDet] = useState<'peek' | 'full'>('peek')
+  const drag = useRef<{ y: number; moved: boolean } | null>(null)
+  const { nodes, rels } = sc.counts
+  const down = (e: PointerEvent) => {
+    drag.current = { y: e.clientY, moved: false }
+    ;(e.target as HTMLElement).setPointerCapture?.(e.pointerId)
+  }
+  const up = (e: PointerEvent) => {
+    const d = drag.current
+    drag.current = null
+    if (!d) return
+    const dy = e.clientY - d.y
+    if (Math.abs(dy) > 24) setDet(dy < 0 ? 'full' : 'peek')
+    else setDet(det === 'full' ? 'peek' : 'full')
+  }
+  return (
+    <aside className={cx(s.side, 'glass thick')} id="gside" aria-label="Graph queries" data-detent={det}>
+      <button
+        className={s.grab}
+        type="button"
+        aria-label={det === 'full' ? 'Collapse the query panel' : 'Expand the query panel'}
+        aria-expanded={det === 'full'}
+        onPointerDown={down}
+        onPointerUp={up}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setDet(det === 'full' ? 'peek' : 'full'))}
+      >
+        <i />
+      </button>
+      <div className={s.scroll}>
+        <Search sc={sc} />
+        <div className={s.sum}>
+          <div className={s.hero}>
+            <b id="gcount">{nodes}</b>
+            <span>nodes on the canvas</span>
+          </div>
+          <div className={s.r}>
+            <b>Relationships</b>
+            <span>{rels}</span>
+          </div>
+          <div className={s.r}>
+            <b>Database</b>
+            <span id="gsource">{kind === 'neo4j' ? 'Neo4j AuraDB, live' : 'Built in the browser from data/'}</span>
+          </div>
+          {at && (
+            <div className={s.r}>
+              <b>Loaded</b>
+              <span>{new Date(at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+            </div>
+          )}
+        </div>
+        <section aria-labelledby="ghQueries">
+          <h2 className={s.sh} id="ghQueries">
+            Saved queries
+          </h2>
+          <div className={s.qlist} id="gqueries">
+            {sc.queries.map((q) => (
+              <button
+                key={q.k}
+                type="button"
+                className={s.q}
+                data-q={q.k}
+                aria-current={sc.query === q.k}
+                onClick={() => {
+                  sc.runQuery(q.k)
+                  clearPath()
+                  if (phoneLayout()) setDet('peek')
+                }}
+              >
+                <b>
+                  {q.t}
+                  <span>{q.k === sc.query ? nodes : q.ids().length}</span>
+                </b>
+                <code>{q.c}</code>
+              </button>
+            ))}
+          </div>
+        </section>
+        <Overview sc={sc} cats={cats} />
+        <p className={s.sfoot}>Drag a node to pin it, double-click to expand it, right-click for more. Ctrl+Z undoes.</p>
+      </div>
+    </aside>
+  )
+}
+
+/* ---------------------------------------------------------------- properties */
+
+function Row({ k, v }: { k: string; v: Prop }) {
+  const str = String(v)
+  const url = k === 'url' && /^https?:\/\//.test(str)
+  return (
+    <>
+      <dt>{k}</dt>
+      <dd>
+        {url ? (
+          <a href={str} target="_blank" rel="noopener noreferrer">
+            {str}
+          </a>
+        ) : (
+          <span>{str}</span>
+        )}
+        <button
+          type="button"
+          className={s.cp}
+          aria-label={`Copy ${k}`}
+          onClick={() => {
+            navigator.clipboard?.writeText(str).then(
+              () => toast(`Copied ${k}`),
+              () => toast('Copying is blocked here'),
+            )
+          }}
+        >
+          Copy
+        </button>
+      </dd>
+    </>
+  )
+}
+
+function readNode(N: GNode) {
+  if (N.c) openConcept(N.c, 'graph')
+  else if (N.k) openHub(N.k)
+  else if (N.labels[0] === 'Source') openSource(String(N.props.url))
+  else openSite(String(N.props.host))
+}
+
+function Props({ sc }: { sc: Scene }) {
+  const sel = [...sc.sel].map((id) => sc.model.nodes.get(id)!).filter(Boolean)
+  const r: GRel | null = sc.selRel
+  if (!sel.length && !r) return null
+  const close = () => sc.select(null)
+  const head = (t: string) => (
+    <div className={s.ihd}>
+      <h2 id="gpropsT">{t}</h2>
+      <button className="btn" type="button" aria-label="Close properties" onClick={close}>
+        <Icon name="close" />
+      </button>
+    </div>
+  )
+  const labs = (labels: string[], rel = false) => (
+    <div className={s.labs}>
+      {labels.map((l) => (
+        <span key={l} className={cx(s.lab, rel && s.rel)} style={cvar(rel ? sc.ST.rel[l]?.color ?? 'n12' : sc.ST.node[l]?.color ?? 'n12')}>
+          {l}
+        </span>
+      ))}
+    </div>
+  )
+  let body
+  if (r) {
+    const A = sc.model.nodes.get(r.a)!
+    const B = sc.model.nodes.get(r.b)!
+    body = (
+      <>
+        {head('Relationship properties')}
+        <div className={s.ibody}>
+          {labs([r.type], true)}
+          <dl className={s.props}>
+            <Row k="<type>" v={r.type} />
+            <Row k="from" v={caption(A)} />
+            <Row k="to" v={caption(B)} />
+            {Object.entries(r.props).map(([k, v]) => (
+              <Row key={k} k={k} v={v} />
+            ))}
+          </dl>
+          <div className={s.iacts}>
+            <button className="btn" type="button" onClick={() => sc.show(A.id)}>
+              Start node
+            </button>
+            <button className="btn" type="button" onClick={() => sc.show(B.id)}>
+              End node
+            </button>
+          </div>
+        </div>
+      </>
+    )
+  } else if (sel.length > 1) {
+    body = (
+      <>
+        {head(`${sel.length} nodes selected`)}
+        <div className={s.ibody}>
+          <ul className={s.multi}>
+            {sel.slice(0, 40).map((N) => (
+              <li key={N.id}>
+                <button type="button" className={s.link} onClick={() => sc.select(N.id)}>
+                  {caption(N)}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className={s.iacts}>
+            <button className="btn" type="button" onClick={() => sel.forEach((N) => sc.expand(N.id))}>
+              Expand all
+            </button>
+            <button className="btn" type="button" onClick={() => sc.dismiss(sel.map((N) => N.id))}>
+              Dismiss all
+            </button>
+          </div>
+        </div>
+      </>
+    )
+  } else {
+    const N = sel[0]
+    const onCanvas = sc.ids.has(N.id)
+    const exp = sc.expanded.has(N.id)
+    const nb = sc.model.adj.get(N.id)!.length
+    body = (
+      <>
+        {head('Node properties')}
+        <div className={s.ibody}>
+          <div className={s.ihero}>
+            <span dangerouslySetInnerHTML={{ __html: sc.avatar(N, 64) }} />
+            <div>
+              <h3 id="gpropsName">{caption(N)}</h3>
+              {labs(N.labels)}
+            </div>
+          </div>
+          <dl className={s.props} id="gpropsTable">
+            <Row k="<id>" v={N.id} />
+            {Object.entries(N.props).map(([k, v]) => (
+              <Row key={k} k={k} v={v} />
+            ))}
+            <Row k="relationships" v={nb} />
+          </dl>
+          <div className={s.iacts}>
+            {onCanvas ? (
+              <>
+                <button className="btn" type="button" id="gExpand" onClick={() => sc.toggleExpand(N.id)}>
+                  {exp ? 'Collapse' : 'Expand'}
+                </button>
+                <button className="btn" type="button" id="gPin" onClick={() => sc.pinToggle(N.id)}>
+                  {sc.pinned(N.id) ? 'Unpin' : 'Pin'}
+                </button>
+                <button className="btn" type="button" onClick={() => sc.focusOn(N)}>
+                  Focus
+                </button>
+                <button className="btn" type="button" id="gDismiss" onClick={() => sc.dismiss([N.id])}>
+                  Dismiss
+                </button>
+              </>
+            ) : (
+              <button className="btn" type="button" onClick={() => sc.show(N.id)}>
+                Show in graph
+              </button>
+            )}
+            <button className="btn" type="button" id="gPath" onClick={() => startPath(N.id)}>
+              <Icon name="route" />
+              Shortest path
+            </button>
+            <button className="btn" type="button" id="gRead" onClick={() => readNode(N)}>
+              <Icon name={N.c || N.k ? 'book' : 'link'} />
+              {N.c ? 'Read the concept' : N.k ? 'Read the chapter' : N.labels[0] === 'Source' ? 'Source details' : 'Website details'}
+            </button>
+          </div>
+        </div>
+      </>
+    )
+  }
+  return (
+    <section className={cx(s.insp, 'glass thick')} id="gprops" aria-labelledby="gpropsT">
+      {body}
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------- shortest path */
+
+function PathChip({ sc, id }: { sc: Scene; id: string }) {
+  const N = sc.model.nodes.get(id)
+  if (!N) return null
+  return (
+    <button className={s.lab} type="button" style={cvar(sc.nst(N).color)} title={':' + N.labels.join(':')} onClick={() => sc.show(id)}>
+      {caption(N)}
     </button>
   )
 }
 
-/** The shortest-path card: picking the destination, then the path step by step. */
-function PathCard({ g }: { g: NvlGraph }) {
+function PathCard({ sc }: { sc: Scene }) {
   const path = useUI((st) => st.path)
   if (!path) return null
   const hops = (path.nodes?.length ?? 1) - 1
@@ -66,7 +537,7 @@ function PathCard({ g }: { g: NvlGraph }) {
         <p className="eyebrow">Shortest path</p>
         {path.status === 'done' && (
           <span className="note" id="pathMeta">
-            {hops} {hops === 1 ? 'step' : 'steps'} · {path.via === 'browser' ? 'found in the browser, Neo4j unreachable' : 'Neo4j shortestPath'}
+            {hops} {hops === 1 ? 'step' : 'steps'} · {path.via === 'browser' ? 'found in the browser' : 'Neo4j shortestPath'}
           </span>
         )}
         <button className={cx('btn', s.pathX)} type="button" id="pathClose" aria-label="Close path" onClick={() => clearPath()}>
@@ -76,17 +547,17 @@ function PathCard({ g }: { g: NvlGraph }) {
       {path.status === 'pick' && (
         <div className={s.pathMsg}>
           <span>From</span>
-          <PathChip g={g} id={path.from} />
+          <PathChip sc={sc} id={path.from} />
           <span>to a node you click, or one you search for.</span>
         </div>
       )}
-      {path.status === 'loading' && <p className={s.pathMsg}>Asking Neo4j for the shortest path</p>}
+      {path.status === 'loading' && <p className={s.pathMsg}>Finding the shortest path</p>}
       {path.status === 'none' && (
         <div className={s.pathMsg}>
           <span>No path within 10 steps between</span>
-          <PathChip g={g} id={path.from} />
+          <PathChip sc={sc} id={path.from} />
           <span>and</span>
-          {path.to && <PathChip g={g} id={path.to} />}
+          {path.to && <PathChip sc={sc} id={path.to} />}
         </div>
       )}
       {path.status === 'done' && path.nodes && path.types && (
@@ -94,7 +565,7 @@ function PathCard({ g }: { g: NvlGraph }) {
           {path.nodes.map((id, i) => (
             <li key={id}>
               {i > 0 && <span className={s.relType}>{path.types![i - 1]}</span>}
-              <PathChip g={g} id={id} />
+              <PathChip sc={sc} id={id} />
             </li>
           ))}
         </ol>
@@ -103,507 +574,201 @@ function PathCard({ g }: { g: NvlGraph }) {
   )
 }
 
-/** Long-press (480 ms, as in the design guide) without stealing the tap that follows. */
-const LONG_PRESS = 480
+/* ---------------------------------------------------------------- the view */
 
 export function GraphView() {
-  const svc = useAtlas()
-  const { data } = svc
+  const { data } = useAtlas()
   const view = useUI((st) => st.view)
-  const pane = useUI((st) => st.pane)
   const theme = useUI((st) => st.theme)
-  const introMin = useUI((st) => st.introMin)
-  const cv = useRef<HTMLCanvasElement>(null)
-  const nvlBox = useRef<HTMLDivElement>(null)
-  const mini = useRef<HTMLDivElement>(null)
-  const zRead = useRef<HTMLSpanElement>(null)
-  const [engine, setEngine] = useState<AtlasGraph | null>(null)
-  // "wait" while the Neo4j graph loads; "canvas" is the built-in engine (no API, or Neo4j unreachable)
-  const [mode, setMode] = useState<'wait' | 'canvas' | 'neo4j'>(() => (graphApi() ? 'wait' : 'canvas'))
-  const [neo, setNeo] = useState<{ nodes: number; rels: number; at: string } | null>(null)
-  const [showSrc, setShowSrc] = useState(true)
-  const [showSite, setShowSite] = useState(true)
-  const [relX, setRelX] = useState<Record<'CITES' | 'HOSTED_ON', boolean>>({ CITES: true, HOSTED_ON: true })
-  const nvlg = mode === 'neo4j' ? (engine as NvlGraph | null) : null
+  const pane = useUI((st) => st.pane)
   const path = useUI((st) => st.path)
-
-  // shortest path: Neo4j answers through the graph API; if it cannot, the browser searches the same graph
-  useEffect(() => {
-    if (!nvlg) return
-    if (!path) return nvlg.clearPath()
-    if (path.status === 'loading' && path.to) {
-      const { from, to } = path
-      let live = true
-      fetchPath(from, to)
-        .then((r) => {
-          if (!Array.isArray(r.nodes) || !Array.isArray(r.types)) throw new Error('unexpected path payload')
-          return { nodes: r.nodes, types: r.types, via: 'neo4j' as const }
-        })
-        .catch(() => ({ ...nvlg.localPath(from, to), via: 'browser' as const }))
-        .then((r) => {
-          if (live) setPathResult({ from, to, ...r, status: r.nodes.length > 1 ? 'done' : 'none' })
-        })
-      return () => {
-        live = false
-      }
-    }
-    if (path.status === 'done' && path.nodes && path.types) nvlg.showPath(path.nodes, path.types)
-    else nvlg.clearPath()
-  }, [nvlg, path])
-  const [hidden, setHidden] = useState<Set<number>>(() => new Set())
-  const [labels, setLabels] = useState(false)
-  const [showM, setShowM] = useState(true)
-  const [showR, setShowR] = useState(true)
-
-  // hover card: React renders the content, positioning is imperative to keep pointermove cheap
-  const [hov, setHov] = useState<Target | null>(null)
-  const hovRef = useRef<Target | null>(null)
-  const pos = useRef({ x: 0, y: 0 })
-  const card = useRef<HTMLDivElement>(null)
-  const place = () => {
-    const el = card.current
-    if (!el) return
-    const { x, y } = pos.current
-    const w = el.offsetWidth
-    const h = el.offsetHeight
-    // centred above the pointer like a heading for the node; below it when the top bar is in the way
-    el.style.left = `${Math.min(innerWidth - w - 8, Math.max(8, x - w / 2))}px`
-    el.style.top = `${y - h - 22 < 70 ? y + 24 : y - h - 22}px`
-  }
-  const unhover = () => {
-    hovRef.current = null
-    setHov(null)
-  }
-  useLayoutEffect(() => {
-    if (hov) place()
-  }, [hov])
+  const cv = useRef<HTMLCanvasElement>(null)
+  const pop = useRef<HTMLDivElement>(null)
+  const menu = useRef<HTMLDivElement>(null)
+  const zRead = useRef<HTMLButtonElement>(null)
+  const [g, setG] = useState<AtlasGraph | null>(null)
+  const [wait, setWait] = useState(() => !!graphApi())
+  const [, bump] = useReducer((n: number) => n + 1, 0)
+  const sc = g?.scene ?? null
 
   useEffect(() => {
     const canvas = cv.current
-    if (!canvas) return
-    let g: AtlasGraph | null = null
+    if (!canvas || !pop.current || !menu.current) return
+    let x: AtlasGraph | null = null
     let dead = false
-    const hooks: GraphHooks = {
-      isActive: () => getState().view === 'graph',
-      covers: () => {
-        const p = getState().pane
-        // a search pick on a phone opens the sheet at its 46% detent: frame the node above it
-        const sheet = innerWidth <= 680 && p?.kind === 'concept' && p.peek ? Math.round(innerHeight * 0.46) : 0
-        const card = document.getElementById('pathCard')?.getBoundingClientRect()
-        const legend = innerWidth > 860 ? document.getElementById('legend')?.getBoundingClientRect() : undefined
-        return { intro: !getState().introMin, pane: !!p, sheet, top: card?.bottom, bottom: legend ? innerHeight - legend.top : undefined }
-      },
-      // a click opens the inspector, so the hover header steps aside
-      onConcept: (n) => (unhover(), n.c && openConcept(n.c, 'graph')),
-      onHub: (n) => (unhover(), n.k && openHub(n.k)),
-      onSource: (n) => (unhover(), n.src && openSource(n.src.url)),
-      onSite: (n) => (unhover(), n.site && openSite(n.site)),
-      onBackground: () => closePane(),
-      onHover: (n, x, y) => {
-        pos.current = { x, y }
-        if (n !== hovRef.current && (n?.c !== hovRef.current?.c || n?.k !== hovRef.current?.k || n?.src?.url !== hovRef.current?.src?.url || n?.site !== hovRef.current?.site)) {
-          hovRef.current = n
-          setHov(n)
-        } else if (n) place()
-      },
-      onZoom: (z) => {
-        if (zRead.current) zRead.current.textContent = Math.round(z * 100) + '%'
-      },
-      onReveal: (ci) => reveal.current(ci),
-      onPick: (id) => {
-        const p = getState().path
-        if (p?.status !== 'pick') return false
-        if (id !== p.from) pickPathEnd(id)
-        return true
-      },
+    const free = (): Rect => {
+      const r = (id: string) => {
+        const el = document.getElementById(id)
+        return el && !el.hidden && el.offsetParent !== null ? el.getBoundingClientRect() : null
+      }
+      const side = r('gside')
+      const props = r('gprops') ?? r('pane')
+      const top = (document.querySelector('header')?.getBoundingClientRect().bottom ?? 60) + 8
+      const card = r('pathCard')
+      const F = { x0: 8, y0: Math.max(top, card ? card.bottom + 8 : 0), x1: innerWidth - 8, y1: innerHeight - 8 }
+      if (phoneLayout()) {
+        if (side) F.y1 = Math.min(F.y1, side.top - 8)
+        if (props) F.y1 = Math.min(F.y1, props.top - 8)
+      } else {
+        if (side) F.x0 = side.right + 12
+        if (props) F.x1 = props.left - 12
+        F.y1 -= 56
+      }
+      if (F.y1 - F.y0 < 120) F.y1 = F.y0 + 120
+      return F
     }
-    const mount = (x: AtlasGraph) => {
-      g = x
+    const mount = (m: Model) => {
+      if (dead) return
+      const scene = new Scene(canvas, pop.current!, menu.current!, m, data, {
+        isActive: () => getState().view === 'graph',
+        free,
+        change: bump,
+        toast,
+        pick: (id) => {
+          const p = getState().path
+          if (p?.status !== 'pick') return false
+          if (id !== p.from) pickPathEnd(id)
+          return true
+        },
+        pathFrom: (id) => startPath(id),
+        open: readNode,
+      })
+      x = adapter(scene, m)
       graphRef.current = x
-      setEngine(x)
       const w = window as unknown as { __atlas?: Record<string, unknown> }
-      w.__atlas = { ...w.__atlas, Graph: x }
-    }
-    const builtIn = () => {
-      setMode('canvas')
-      mount(new GraphEngine(canvas, data, hooks))
+      w.__atlas = { ...w.__atlas, Graph: scene }
+      scene.onZoom = (k) => {
+        if (zRead.current) zRead.current.textContent = Math.round(k * 100) + '%'
+      }
+      scene.readColors()
+      scene.runQuery('chapter', false)
+      loadFavicons().then((f) => !dead && scene.setFavicons(f))
+      setWait(false)
+      setG(x)
+      if (graphRef.pending) {
+        const p = graphRef.pending
+        graphRef.pending = undefined
+        setTimeout(() => x?.show(p), 700)
+      }
     }
     const base = graphApi()
-    if (!base) builtIn()
+    if (!base) mount(modelFromData(data))
     else
-      Promise.all([fetchGraph(base), import('../graph/nvl')])
-        .then(([api, { NvlGraph }]) => {
-          if (dead || !nvlBox.current) return
-          const x = new NvlGraph(nvlBox.current, data, api, hooks, mini.current)
-          setNeo({ ...x.counts, at: api.at })
-          setMode('neo4j')
-          mount(x)
-          x.setHidden(hiddenRef.current)
-        })
+      fetchGraph(base)
+        .then((api) => mount(modelFromApi(data, api)))
         .catch((e: unknown) => {
           if (dead) return
           console.warn('Neo4j graph unavailable:', e instanceof Error ? e.message : e)
-          builtIn()
-          toast('Neo4j is not reachable right now. Showing the built-in graph.')
+          mount(modelFromData(data))
+          toast('Neo4j is not reachable right now. The same graph was built in the browser.')
         })
-    const mq = matchMedia('(prefers-color-scheme: light)')
-    const colors = () => g?.readColors()
-    mq.addEventListener?.('change', colors)
-    const esc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        hovRef.current = null
-        setHov(null)
-        if (getState().path) clearPath()
-      }
+    const rs = () => x?.resize()
+    addEventListener('resize', rs)
+    const esc = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape' && getState().view === 'graph' && getState().path) clearPath()
     }
     addEventListener('keydown', esc)
     return () => {
       dead = true
-      mq.removeEventListener?.('change', colors)
+      removeEventListener('resize', rs)
       removeEventListener('keydown', esc)
-      g?.destroy()
-      if (graphRef.current === g) graphRef.current = null
+      x?.destroy()
+      if (graphRef.current === x) graphRef.current = null
     }
   }, [data])
 
-  useEffect(() => engine?.readColors(), [engine, theme])
+  // with reduced motion the layout is done before the panels render: fit again once they are on screen
   useEffect(() => {
-    if (view === 'graph') engine?.resize()
-    else {
-      hovRef.current = null
-      setHov(null)
-    }
-  }, [engine, view])
-  // the inspector and the selection move together
+    if (g?.scene.settled) requestAnimationFrame(() => g.fit())
+  }, [g])
+  // the theme switch changes every light-dark() colour the canvas uses
   useEffect(() => {
-    if (!engine) return
-    if (pane?.kind === 'concept') engine.select(pane.c)
-    else if (pane?.kind === 'hub') engine.select(pane.k)
-    else if (nvlg && pane?.kind === 'source') nvlg.selectId(nvlg.idFor('source', pane.url))
-    else if (nvlg && pane?.kind === 'site') nvlg.selectId(nvlg.idFor('site', pane.host))
-    else engine.select(null)
-  }, [engine, nvlg, pane])
-  useEffect(() => nvlg?.setNodeLabel('Source', showSrc), [nvlg, showSrc])
-  useEffect(() => nvlg?.setNodeLabel('Website', showSite), [nvlg, showSite])
+    const t = setTimeout(() => g?.readColors(), 30)
+    return () => clearTimeout(t)
+  }, [g, theme])
   useEffect(() => {
-    if (!nvlg) return
-    for (const t of ['CITES', 'HOSTED_ON'] as RelType[]) nvlg.setRelType(t, relX[t as 'CITES'])
-    // after every filter effect of this commit has run
-    queueMicrotask(() => setNeo((n) => n && { ...n, ...nvlg.counts }))
-  }, [nvlg, relX, showSrc, showSite, hidden, showM, showR])
-  useEffect(() => engine?.setRelationships(showM, showR), [engine, showM, showR])
-  useEffect(() => engine?.setLabels(labels), [engine, labels])
+    if (view === 'graph') g?.resize()
+    else sc?.hidePop()
+  }, [g, sc, view])
 
-  const apply = (next: Set<number>) => {
-    hiddenRef.current = next
-    setHidden(next)
-    graphRef.current?.setHidden(next)
-  }
-  const toggleCat = (i: number) => {
-    const next = new Set(hidden)
-    if (next.has(i)) next.delete(i)
-    else next.add(i)
-    apply(next)
-  }
-  /** focus a community: only it stays visible and the camera fits it; again restores every community */
-  const soloCat = (i: number) => {
-    const others = svc.categoryIndexes().filter((j) => j !== i)
-    const solo = hidden.size === others.length && others.every((j) => hidden.has(j))
-    apply(solo ? new Set() : new Set(others))
-    toast(solo ? 'Showing every community' : `Showing ${data.cats[i].name} only`)
-    setTimeout(() => graphRef.current?.fit(), still() ? 0 : 500)
-  }
-  // a search pick in a hidden community shows it again (the engine asks through onReveal)
-  const hiddenRef = useRef(hidden)
-  const reveal = useRef((ci: number) => {
-    const next = new Set(hiddenRef.current)
-    next.delete(ci)
-    apply(next)
-  })
-  const press = useRef<{ i: number; x: number; y: number; timer: number; fired: boolean } | null>(null)
-  const pressStart = (i: number, e: PointerEvent) => {
-    if (e.button) return
-    const p = { i, x: e.clientX, y: e.clientY, fired: false, timer: 0 }
-    p.timer = window.setTimeout(() => {
-      p.fired = true
-      buzz()
-      soloCat(i)
-    }, LONG_PRESS)
-    press.current = p
-  }
-  const pressMove = (e: PointerEvent) => {
-    const p = press.current
-    if (p && !p.fired && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 8) {
-      clearTimeout(p.timer)
-      press.current = null
+  // shortest path: Neo4j answers through the graph API; the browser searches the same graph when it cannot
+  useEffect(() => {
+    if (!g || !path) return
+    const sc = g.scene
+    if (path.status === 'loading' && path.to) {
+      const { from, to } = path
+      let live = true
+      const local = () => {
+        const nodes = sc.localPath(from, to) ?? []
+        const types = nodes.slice(1).map((id, i) => sc.model.adj.get(nodes[i])!.find((r) => r.a === id || r.b === id)!.type) as never[]
+        return { nodes, types, via: 'browser' as const }
+      }
+      const ask =
+        g.kind === 'neo4j'
+          ? fetchPath(from, to).then((r) => {
+              if (!Array.isArray(r.nodes) || !Array.isArray(r.types)) throw new Error('unexpected path payload')
+              return { nodes: r.nodes, types: r.types, via: 'neo4j' as const }
+            })
+          : Promise.reject(new Error('local'))
+      ask
+        .catch(local)
+        .then((r) => live && setPathResult({ from, to, ...r, status: r.nodes.length > 1 ? 'done' : 'none' }))
+      return () => {
+        live = false
+      }
     }
-  }
-  const pressEnd = () => {
-    const p = press.current
-    if (p && !p.fired) {
-      clearTimeout(p.timer)
-      press.current = null
+    if (path.status === 'done' && path.nodes && path.types) {
+      const name = (id: string) => (sc.model.nodes.get(id) ? caption(sc.model.nodes.get(id)!) : id)
+      sc.showPath(path.nodes, 'MATCH p = shortestPath((a)-[*..10]-(b)) RETURN p', `${name(path.nodes[0])} to ${name(path.nodes[path.nodes.length - 1])}`)
     }
-  }
-  const chipClick = (i: number) => {
-    // the click that ends a long-press does not toggle the chip
-    if (press.current?.fired) {
-      press.current = null
-      return
-    }
-    toggleCat(i)
-  }
+  }, [g, path])
+
+  // a click picks the destination while a path is being started: the selection clears so the canvas is free
+  useEffect(() => {
+    if (path?.status === 'pick') sc?.select(null)
+  }, [path?.status, sc])
+
+  const showProps = !!sc && !pane && (sc.sel.size > 0 || !!sc.selRel)
 
   return (
-    <section id="v-graph" className={s.view} aria-label="Concept graph" hidden={view !== 'graph'}>
+    <section id="v-graph" className={s.view} aria-label="Graph" hidden={view !== 'graph'}>
       <canvas
         ref={cv}
         id="gcv"
         className={s.cv}
         tabIndex={0}
         role="img"
-        aria-label={`Force-directed graph of ${data.concepts.length} AI engineering concepts grouped into ${data.cats.length} category communities. Use the Table view for an accessible list of every concept.`}
-        hidden={mode === 'neo4j'}
+        aria-label={`Neo4j-style graph of ${data.concepts.length} AI engineering concepts, their ${data.cats.length} chapters, the pages they cite and the websites those pages are on. Use the Table view for an accessible list of every concept.`}
       />
-      <div
-        ref={nvlBox}
-        id="nvl"
-        className={cx(s.cv, s.nvl)}
-        hidden={mode === 'canvas'}
-        role="img"
-        aria-label={`Neo4j graph of ${data.concepts.length} AI engineering concepts, their ${data.cats.length} categories, the source pages they cite and the websites those pages are on. Use the Table view for an accessible list of every concept.`}
-      />
-      <div ref={mini} className={cx(s.mini, 'glass thick')} id="minimap" hidden={mode !== 'neo4j'} aria-hidden="true" />
-      {mode === 'wait' && (
+      {wait && (
         <p className={cx(s.loading, 'glass thick')} role="status">
           Loading the graph from Neo4j
         </p>
       )}
-      <div className={cx(s.intro, introMin && s.min, 'glass thick')} id="intro">
-        <button className={cx('btn glass thick', s.reopen)} type="button" id="introOpen" onClick={() => setIntroMin(false)}>
-          <Icon name="info" />
-          About this map
+      {sc && <Sidebar sc={sc} cats={data.cats} kind={g!.kind} at={sc.model.at} />}
+      {sc && showProps && <Props sc={sc} />}
+      {sc && path && <PathCard sc={sc} />}
+      <div className={cx(s.tb, 'glass thick', showProps && s.withProps)} id="gtools" role="toolbar" aria-label="Graph tools">
+        <button className="btn" type="button" id="gUndo" aria-label="Undo" disabled={!sc?.canUndo} onClick={() => sc?.undo()}>
+          <Icon name="undo" />
         </button>
-        <button
-          className={cx('btn', s.x)}
-          type="button"
-          id="introClose"
-          aria-label="Collapse introduction"
-          onClick={() => {
-            setIntroMin(true)
-            engine?.fit()
-          }}
-        >
-          <Icon name="close" />
-        </button>
-        <p className="eyebrow">Knowledge graph</p>
-        <h1 className="display">
-          {data.concepts.length} concepts. <span className="dim">Nine communities.</span>
-        </h1>
-        {nvlg ? (
-          <p className="lead">
-            Served live from Neo4j: every concept, its category, the pages it cites and the websites they live on. Hover to
-            preview, click to open, double-click to focus, drag to pin, scroll or pinch to zoom.
-          </p>
-        ) : (
-          <p className="lead">
-            Every node is a concept you meet building AI products. Large nodes are categories; dashed lines link ideas that
-            depend on each other across categories. Hover to preview, click to open, drag to rearrange, scroll or pinch to
-            zoom.
-          </p>
-        )}
-        {neo && (
-          <p className="note" id="neoStat">
-            Live from Neo4j: {neo.nodes} nodes and {neo.rels} relationships on screen, including source pages and websites.
-          </p>
-        )}
-        <div className={s.stats}>
-          <div>
-            <b id="stC">{data.concepts.length}</b>
-            <span className="note">concepts</span>
-          </div>
-          <div>
-            <b id="stS">{data.sourceCount}</b>
-            <span className="note">checked sources</span>
-          </div>
-          <div>
-            <b id="stR">{data.relPairs.length}</b>
-            <span className="note">cross-links</span>
-          </div>
-        </div>
-        <div className={s.row}>
-          <a className="btn pri" href="#read-python">
-            <Icon name="book" />
-            Start reading
-          </a>
-          <a className="btn soft" href="#table">
-            <Icon name="table" />
-            Open table
-          </a>
-        </div>
-      </div>
-      {nvlg && path && <PathCard g={nvlg} />}
-      <div className={cx(s.legend, 'glass thick')} id="legend" aria-label="Communities" role="group">
-        <div className="chips" id="legendChips">
-          {data.cats.map((k) => (
-            <button
-              key={k.slug}
-              className="pill"
-              type="button"
-              style={kvars(k.i)}
-              aria-pressed={!hidden.has(k.i)}
-              title={`Show or hide ${k.name}. Long-press to focus it`}
-              onClick={() => chipClick(k.i)}
-              onDoubleClick={() => soloCat(k.i)}
-              onPointerDown={(e) => pressStart(k.i, e)}
-              onPointerMove={pressMove}
-              onPointerUp={pressEnd}
-              onPointerCancel={pressEnd}
-              onPointerLeave={pressEnd}
-              onContextMenu={(e) => e.preventDefault()}
-            >
-              <i />
-              {k.name}
-              <Count className={cx('num', s.cnt)} value={hidden.has(k.i) ? 0 : k.items.length} />
-            </button>
-          ))}
-          {nvlg && (
-            <>
-              <button className={cx('pill', s.compactOnly)} type="button" id="chipSource" style={NEUTRAL} aria-pressed={showSrc} onClick={() => setShowSrc(!showSrc)}>
-                <i />
-                Sources
-              </button>
-              <button
-                className={cx('pill', s.compactOnly)}
-                type="button"
-                id="chipWebsite"
-                style={NEUTRAL}
-                aria-pressed={showSrc && showSite}
-                disabled={!showSrc}
-                onClick={() => setShowSite(!showSite)}
-              >
-                <i />
-                Websites
-              </button>
-            </>
-          )}
-        </div>
-        <div className={s.rel}>
-          <span className={cx('sh', s.relLabel)}>Relationships</span>
-          <button className={s.rbtn} type="button" id="relMem" aria-pressed={showM} onClick={() => setShowM(!showM)}>
-            <svg viewBox="0 0 22 8" aria-hidden="true">
-              <path d="M1 4h20" stroke="currentColor" strokeWidth="1.6" />
-            </svg>
-            PART_OF
-          </button>
-          <button className={s.rbtn} type="button" id="relRel" aria-pressed={showR} onClick={() => setShowR(!showR)}>
-            <svg viewBox="0 0 22 8" aria-hidden="true">
-              <path d="M1 4h20" stroke="currentColor" strokeWidth="1.6" strokeDasharray={nvlg ? undefined : '3 3'} />
-            </svg>
-            RELATED_TO
-          </button>
-          {nvlg && (
-            <>
-              <button className={s.rbtn} type="button" id="relCites" aria-pressed={relX.CITES} onClick={() => setRelX({ ...relX, CITES: !relX.CITES })}>
-                <svg viewBox="0 0 22 8" aria-hidden="true">
-                  <path d="M1 4h20" stroke="currentColor" strokeWidth="1" opacity=".6" />
-                </svg>
-                CITES
-              </button>
-              <button className={s.rbtn} type="button" id="relHosted" aria-pressed={relX.HOSTED_ON} onClick={() => setRelX({ ...relX, HOSTED_ON: !relX.HOSTED_ON })}>
-                <svg viewBox="0 0 22 8" aria-hidden="true">
-                  <path d="M1 4h20" stroke="currentColor" strokeWidth="1" opacity=".4" />
-                </svg>
-                HOSTED_ON
-              </button>
-            </>
-          )}
-        </div>
-        {nvlg && (
-          <div className={s.rel}>
-            <span className={cx('sh', s.relLabel)}>Nodes</span>
-            <button className={s.rbtn} type="button" id="lblSource" aria-pressed={showSrc} onClick={() => setShowSrc(!showSrc)}>
-              <i className={cx(s.dot, s.dSrc)} aria-hidden="true" />
-              Source
-            </button>
-            <button className={s.rbtn} type="button" id="lblWebsite" aria-pressed={showSrc && showSite} disabled={!showSrc} onClick={() => setShowSite(!showSite)}>
-              <i className={cx(s.dot, s.dSite)} aria-hidden="true" />
-              Website
-            </button>
-          </div>
-        )}
-      </div>
-      <div className={cx(s.tools, 'glass thick')} aria-label="Graph tools" role="toolbar">
-        <button className={cx('btn', s.wideOnly)} type="button" id="zIn" aria-label="Zoom in" onClick={() => engine?.zoomBy(1.35)}>
-          <Icon name="plus" />
-        </button>
-        <span className={cx(s.zoomread, s.wideOnly)} id="zRead" ref={zRead}>
-          100%
-        </span>
-        <button className={cx('btn', s.wideOnly)} type="button" id="zOut" aria-label="Zoom out" onClick={() => engine?.zoomBy(1 / 1.35)}>
+        <span className={s.gsep} />
+        <button className="btn" type="button" id="zOut" aria-label="Zoom out" onClick={() => sc?.zoomStep('out')}>
           <Icon name="minus" />
         </button>
-        <span className={cx(s.gsep, s.wideOnly)} />
-        <button className="btn" type="button" id="zFit" aria-label="Fit graph to screen" onClick={() => engine?.fit()}>
+        <button className={cx('btn', s.zpct)} type="button" id="zRead" ref={zRead} title="Reset zoom to 100%" onClick={() => sc?.zoomStep('100')}>
+          100%
+        </button>
+        <button className="btn" type="button" id="zIn" aria-label="Zoom in" onClick={() => sc?.zoomStep('in')}>
+          <Icon name="plus" />
+        </button>
+        <span className={s.gsep} />
+        <button className="btn" type="button" id="zFit" aria-label="Fit graph to screen" onClick={() => sc?.fit()}>
           <Icon name="fit" />
         </button>
-        <button
-          className="btn wide"
-          type="button"
-          id="labelsBtn"
-          aria-pressed={labels}
-          aria-label="Show all labels"
-          onClick={() => {
-            setLabels(!labels)
-            toast(!labels ? 'Showing every label' : 'Labels follow zoom')
-          }}
-        >
-          <Icon name="text" />
-        </button>
-        <button
-          className={cx('btn wide', s.wideOnly)}
-          type="button"
-          id="relayout"
-          aria-label="Release pinned nodes and re-run layout"
-          onClick={() => {
-            engine?.relayout()
-            toast('Pinned nodes released')
-          }}
-        >
-          <Icon name="spark" />
-        </button>
       </div>
-      {/* hover: a node header (its label and name), not a card; the inspector holds the details */}
-      <div ref={card} className={cx(s.gcard, !!hov && s.on)} id="gcard" role="tooltip" aria-hidden="true">
-        {hov?.hub && hov.k && (
-          <>
-            <span className={s.lab} style={kvars(hov.k.i) as CSSProperties}>:Category</span>
-            <h3>{hov.k.head}</h3>
-            <span className={s.sub}>{hov.k.items.length} concepts</span>
-          </>
-        )}
-        {hov && !hov.hub && hov.c && (
-          <>
-            <span className={s.lab} style={kvars(hov.c.ci) as CSSProperties}>:{data.cats[hov.c.ci].name.replace(/\s/g, '')}</span>
-            <h3>{hov.c.name}</h3>
-            <span className={s.sub}>{LEVELS[hov.c.level]}</span>
-          </>
-        )}
-        {hov?.src && (
-          <>
-            <span className={s.lab} style={NEUTRAL}>:Source</span>
-            <h3>{hov.src.title}</h3>
-            <span className={s.sub}>{hov.src.host}</span>
-          </>
-        )}
-        {hov?.site && (
-          <>
-            <span className={s.lab} style={NEUTRAL}>:Website</span>
-            <h3>{hov.site}</h3>
-            <span className={s.sub}>{svc.site(hov.site)?.sources.length ?? 0} pages</span>
-          </>
-        )}
-      </div>
+      <div ref={pop} className={cx(s.pop, 'glass thick')} id="gpop" aria-hidden="true" />
+      <div ref={menu} className={cx(s.ctx, 'glass thick')} id="gmenu" role="menu" aria-label="Graph actions" />
     </section>
   )
 }

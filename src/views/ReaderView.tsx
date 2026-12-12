@@ -228,7 +228,7 @@ function ConceptSection({ c, cats }: { c: Concept; cats: Category[] }) {
       <p className={`sh ${s.lbl}`}>Study it at the source</p>
       <SourceList c={c} />
       <div className={s.actions}>
-        <button className="btn soft" type="button" onClick={() => showInGraph(c, { openPane: true, delay: 80 })}>
+        <button className="btn soft" type="button" onClick={() => showInGraph(c, { delay: 80 })}>
           <Icon name="graph" />
           See it in the graph
         </button>

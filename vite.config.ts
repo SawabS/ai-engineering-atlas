@@ -10,8 +10,7 @@ export default defineConfig(({ command, isPreview }) => ({
   plugins: [react()],
   build: {
     target: 'es2022',
-    // concepts and favicons are their own chunks (dynamic imports in src/data/load.ts);
-    // NVL (about 290 KB gzipped, 1.05 MB raw) is its own chunk too, loaded only when a Neo4j graph API is configured
+    // concepts and favicons are their own chunks (dynamic imports in src/data/load.ts)
     chunkSizeWarningLimit: 1100,
   },
   // /api is the local Neo4j graph API (npm run graph:api)

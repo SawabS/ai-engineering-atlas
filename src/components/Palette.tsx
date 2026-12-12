@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { kvars } from '../data/model'
 import type { Category, Concept } from '../data/types'
-import { graphRef } from '../graph/engine'
+import { graphRef } from '../graph/types'
 import { project, rubber, still } from '../motion/spring'
 import { useAtlas } from '../state/atlas'
 import { useReadProgress } from '../state/progress'
@@ -34,15 +34,14 @@ function pick(it: Item) {
     return
   }
   const c = it.c!
-  if (view === 'graph' && getState().path?.status === 'pick' && graphRef.current?.kind === 'neo4j') {
+  if (view === 'graph' && getState().path?.status === 'pick' && graphRef.current) {
     // picking a shortest path's destination: the search result is the destination
     pickPathEnd(c.slug)
     return
   }
   if (view === 'graph') {
-    // search-to-node flight: the camera springs to the node and a pulse ring marks it
-    openConcept(c, 'graph', true)
-    graphRef.current?.flyTo(c)
+    // as in Neo4j Browser: the node joins the scene next to a neighbour, selected, with its properties
+    graphRef.current?.show(c)
   } else if (view === 'table') openConcept(c, 'table')
   else if (location.hash === '#' + c.slug) scrollToConcept(c)
   else location.hash = c.slug

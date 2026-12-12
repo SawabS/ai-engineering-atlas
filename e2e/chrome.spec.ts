@@ -37,7 +37,7 @@ test.describe('chrome', () => {
     await expect(page.locator('#moreBtn')).toBeVisible()
     await expect(page.locator('#themeBtn')).toBeHidden()
     await expect(page.locator('nav[aria-label=Views] .btn')).toHaveCount(3)
-    await expect(page.locator('#intro h1')).toBeHidden()
+    await expect(page.locator('#gside')).toHaveAttribute('data-detent', 'peek')
   })
 
   test('desktop layout: islands, no tab bar', async ({ open, page }) => {
@@ -46,7 +46,8 @@ test.describe('chrome', () => {
     await expect(page.locator('#moreBtn')).toBeHidden()
     await expect(page.locator('#themeBtn')).toBeVisible()
     await expect(page.locator('nav[aria-label=Views]')).toBeHidden()
-    await expect(page.locator('#intro h1')).toBeVisible()
+    await expect(page.locator('#gside')).toBeVisible()
+    await expect(page.locator('#gqueries')).toBeVisible()
   })
 
   test('touch targets: controls 44px, chips 36px, nothing under 24px', async ({ open, page }) => {
@@ -58,8 +59,8 @@ test.describe('chrome', () => {
           .filter((e) => e.offsetParent || getComputedStyle(e).position === 'fixed')
           .map((e) => Math.round(e.getBoundingClientRect().height))
       return {
-        controls: h('#openSearch, #moreBtn, nav[aria-label=Views] .btn, #zFit, #labelsBtn'),
-        chips: h('#legendChips .pill'),
+        controls: h('#openSearch, #moreBtn, nav[aria-label=Views] .btn, #zFit, #zIn'),
+        chips: h('#gLabels button'),
       }
     })
     expect(Math.min(...sizes.controls)).toBeGreaterThanOrEqual(44)

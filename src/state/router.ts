@@ -1,5 +1,5 @@
 import type { Concept } from '../data/types'
-import { graphRef } from '../graph/engine'
+import { graphRef } from '../graph/types'
 import { atlasService } from './atlas'
 import { closePane, getState, openConcept, setState, type View } from './store'
 
@@ -60,9 +60,8 @@ export function go(v: View) {
 export function showInGraph(c: Concept, { openPane = false, delay = 60 } = {}) {
   location.hash = 'graph'
   setTimeout(() => {
-    const g = graphRef.current
-    g?.select(c)
-    g?.focus(c, true)
+    if (graphRef.current) graphRef.current.show(c)
+    else graphRef.pending = c
     if (openPane) openConcept(c, 'graph')
   }, delay)
 }

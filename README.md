@@ -2,7 +2,7 @@
 
 264 AI engineering concepts in nine communities (Python, LLMs, RAG, System Design, Agents, Backend, Evals, Security, Deployment), presented three ways:
 
-- **Graph**: served from Neo4j and drawn with NVL when a graph API is configured: concepts, categories, the 856 pages they cite and the 240 websites those pages are on (1,369 nodes, 2,669 relationships), clustered by community, with a minimap and inspectors for every node type. Without the API it falls back to the built-in force graph. Category hubs, `PART_OF` and `RELATED_TO` relationships, a hover card, an inspector panel, drag-to-pin, pinch and wheel zoom, camera fling, community chips that filter (long-press one to focus it), and search that flies the camera to a node.
+- **Graph**: works like Neo4j Browser and Bloom. The canvas shows a query result, not the whole database: saved Cypher queries fill the scene (a chapter, all chapters, how concepts relate, shared sources, the most-cited websites, everything), and search adds a node next to a neighbour already on screen. Nodes are captioned circles, relationships are arrows with their type along the line, laid out live with d3-force. Click for a node's properties, double-click to expand or collapse its neighbours, drag to pin, right-click (or long-press) for a menu, dismiss and undo, shortest path between any two nodes, and per-label styling (colour, size, caption) that is remembered. The graph comes from Neo4j when a graph API is configured (1,369 nodes: concepts, chapters, the 856 pages they cite and the 240 websites those pages are on); otherwise the same graph is built in the browser from `data/`.
 - **Table**: every concept, sortable and filterable by category, level and text.
 - **Read**: a Medium/Notion-style chapter per category, with a table-of-contents rail, a liquid scroll-progress capsule you can drag to scrub the chapter, reading time per section, a remembered position per chapter and a navigator sheet on phones.
 
@@ -12,7 +12,7 @@ Designed and built by **Sawab Sarkavri** ([@SawabS](https://github.com/SawabS)).
 
 ## v2: Vite + TypeScript + React 19
 
-The app moved from a single HTML file to a framework. Runtime dependencies are React 19, [Motion](https://motion.dev) (only its `spring` generator, about 2 KB) and Neo4j's NVL (lazy-loaded for the Neo4j graph; its licence allows use with Neo4j Aura or Neo4j's commercial products, and telemetry is off). See [`docs/MIGRATION_V2.md`](docs/MIGRATION_V2.md) for decisions, parity results and open items. v1 is kept, unchanged, in `legacy/`, and the Pages deploy serves it at `/legacy/`.
+The app moved from a single HTML file to a framework. Runtime dependencies are React 19, [Motion](https://motion.dev) (only its `spring` generator, about 2 KB) and [d3-force](https://d3js.org/d3-force) (ISC, about 6 KB gzipped) for the graph layout. See [`docs/MIGRATION_V2.md`](docs/MIGRATION_V2.md) for decisions, parity results and open items. v1 is kept, unchanged, in `legacy/`, and the Pages deploy serves it at `/legacy/`.
 
 ```bash
 npm ci               # installs from package-lock.json
@@ -36,9 +36,8 @@ src/
   data/                    schema (types.ts), derived model (model.ts), static JSON loading (load.ts)
   services/atlas.ts        data access for views and future AI features: getConcept, search, related
   state/                   UI store, hash router, atlas context, reading positions (progress.ts)
-  graph/engine.ts          canvas force graph: physics, camera, drawing, gestures (typed port of v1), the fallback
-  graph/nvl.ts             the Neo4j graph drawn with NVL: camera, gestures, label layer, filters
-  graph/neo4j.ts           client for the graph API; graph/types.ts the interface both renderers implement
+  graph/scene.ts           the graph: model (from Neo4j or data/), saved queries, d3-force layout, canvas drawing, gestures, menus, undo, label styles
+  graph/neo4j.ts           client for the graph API; graph/types.ts what the router, palette and inspector call
   motion/                  Glass & Spring springs (on Motion's spring generator), camera, bottom sheet, liquid capsule, haptics, rim light, theme reveal
   components/              top bar, More menu, inspector, navigator, about, dock, shared bits
   views/                   GraphView, TableView, ReaderView (+ CSS Modules)

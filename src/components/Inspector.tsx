@@ -1,13 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { kvars } from '../data/model'
 import { LEVELS, LEVEL_ORDER, type Category, type Concept } from '../data/types'
-import { graphRef } from '../graph/engine'
+import { graphRef } from '../graph/types'
 import { Sheet } from '../motion/sheet'
 import { still } from '../motion/spring'
 import { useAtlas } from '../state/atlas'
 import { showInGraph } from '../state/router'
 import { closePane, openConcept, openSite, startPath, useUI, type PaneState } from '../state/store'
-import type { NvlGraph } from '../graph/nvl'
 import { CatPill, Fav, LevelBadge, Rich, SourceLinks, SourceList } from './bits'
 import { Icon } from './Icon'
 import s from './Inspector.module.css'
@@ -93,10 +92,10 @@ export function Inspector() {
   )
 }
 
-/** Start a shortest path at this node (Neo4j graph only). */
+/** Start a shortest path at this node. */
 function PathButton({ id }: { id: string | null | undefined }) {
   const view = useUI((st) => st.view)
-  if (view !== 'graph' || graphRef.current?.kind !== 'neo4j' || !id) return null
+  if (view !== 'graph' || !graphRef.current || !id) return null
   return (
     <button className="btn soft" type="button" id="pathStart" onClick={() => startPath(id)}>
       <Icon name="route" />
@@ -172,7 +171,7 @@ function ConceptBody({ c, view }: { c: Concept; view: string }) {
         </a>
         {view === 'graph' ? (
           <>
-            <button className="btn soft" type="button" onClick={() => graphRef.current?.focus(c, true)}>
+            <button className="btn soft" type="button" onClick={() => graphRef.current?.show(c)}>
               <Icon name="focus" />
               Focus
             </button>
@@ -276,7 +275,7 @@ function SourceBody({ url }: { url: string }) {
           <Icon name="link" />
           Open page
         </a>
-        <PathButton id={(graphRef.current as NvlGraph | null)?.idFor?.('source', x.url)} />
+        <PathButton id={graphRef.current?.idFor('source', x.url)} />
       </div>
     </>
   )

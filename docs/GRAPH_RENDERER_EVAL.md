@@ -1,5 +1,7 @@
 # Graph renderer evaluation (Phase 1.2)
 
+> Superseded in v2.4: both the canvas engine and NVL were replaced by a Neo4j Browser style view on `d3-force` and Canvas 2D (`src/graph/scene.ts`). See [`MIGRATION_V2.md`](MIGRATION_V2.md#v24-a-neo4j-browser-style-graph). The measurements below are kept for the record.
+
 **Decision: keep the canvas engine** (`src/graph/engine.ts`). Both renderers hold 60 fps on a phone viewport with the CPU throttled 4x, so the WebGL path is not measurably better where it counts. It would add about 44 KB gzipped and lose several interactions the brief requires, unless a lot of custom rendering code is written for it.
 
 ## What was compared

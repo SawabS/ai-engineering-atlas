@@ -6,15 +6,24 @@ for (const theme of ['dark', 'light'] as const) {
   test.describe(`${theme} theme`, () => {
     test.use({ theme })
 
-    test('graph shows nine communities and the stats', async ({ open }) => {
+    test('graph opens on a saved query with its overview', async ({ open }) => {
       const page = await open('graph')
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
       await expect(page.locator('html')).toHaveAttribute('data-view', 'graph')
       await expect(page.locator('#gcv')).toBeVisible()
-      await expect(page.locator('#legendChips .pill')).toHaveCount(9)
-      await expect(page.locator('#stC')).toHaveText(String(DATA.concepts))
-      await expect(page.locator('#stS')).toHaveText(String(DATA.sources))
-      await expect(page.locator('#stR')).toHaveText(String(DATA.relPairs))
+      await expect(page.locator('#gqueries button')).toHaveCount(7)
+      await expect(page.locator('#gqueries [data-q=chapter]')).toHaveAttribute('aria-current', 'true')
+      // the RAG chapter and its concepts
+      await expect(page.locator('#gcount')).toHaveText(String(DATA.inChapter('RAG') + 1))
+      await expect(page.locator('#gLabels')).toContainText('Category (1)')
+      await expect(page.locator('#gLabels')).toContainText(`RAG (${DATA.inChapter('RAG')})`)
+      await expect(page.locator('#gTypes')).toContainText(`PART_OF (${DATA.inChapter('RAG')})`)
+      await expect(page.locator('#gstatus')).toContainText(`Displaying ${DATA.inChapter('RAG') + 1} nodes`)
+      // the whole graph: every concept, chapter, source page and website
+      await page.locator('#gqueries [data-q=all]').click()
+      await expect(page.locator('#gLabels')).toContainText(`Concept (${DATA.concepts})`)
+      await expect(page.locator('#gLabels')).toContainText(`Source (${DATA.sources})`)
+      await expect(page.locator('#gTypes')).toContainText(`RELATED_TO (${DATA.relPairs})`)
     })
 
     test('table lists every concept', async ({ open }) => {

@@ -161,4 +161,17 @@ In December 2026 the gap analysis added 20 concepts and 67 sources. The Neo4j gr
 
 - **Live Neo4j is not switched on yet.** It needs an AuraDB instance, a Vercel deployment of `proxy/` and the `ATLAS_GRAPH_API` variable (steps in [`proxy/README.md`](../proxy/README.md)). Until then the live site keeps the canvas graph.
 - `RELATED_TO` is a solid line in the NVL view (NVL has no dashed edges), and relationship captions on the selected node are not drawn with WebGL.
-- `GET /api/path` (shortest path) is served, but there is no UI for it yet.
+- `GET /api/path` (shortest path) is served, but there is no UI for it yet. (Done later: see v2.4.)
+
+## v2.4: a Neo4j Browser style graph
+
+The NVL view and the canvas engine were replaced by one view, `src/graph/scene.ts`, modelled on Neo4j Browser and Bloom (and on a reference page Sawab supplied).
+
+- **Scene, not database.** The canvas shows a query result. Seven saved Cypher queries replace the scene; search adds a node next to a neighbour already on screen and selects it. It opens on the RAG chapter (23 nodes).
+- **Drawing.** Canvas 2D in world coordinates, so everything scales with zoom: circles with a darker ring and the caption inside (up to three lines), relationship arrows with the type written along the line once zoomed in, a halo for selection and hover, a dot on pinned nodes, faded nodes that do not match the search. Website nodes show their favicon.
+- **Layout.** `d3-force` 3.0 (ISC): many-body, degree-weighted links, collision, gentle centring. Reduced motion runs the layout to the end before the first frame.
+- **Interaction.** Click selects (Ctrl, Cmd or Shift adds), double-click expands or collapses, drag pins, right-click or long-press opens node, relationship and canvas menus (expand, collapse, select related, pin, focus, shortest path, read, dismiss, fit, dismiss single nodes, unpin all, undo, clear). Ctrl+Z undoes (60 steps), Delete dismisses, Esc clears the selection. Wheel, pinch and drag-to-pan.
+- **Panels.** Left: search, the scene's numbers, saved queries, node labels and relationship types with counts. A label or type opens a styler (colour from the Neo4j palette, size or width, caption, hide), kept in localStorage. Right: node or relationship properties with copy buttons and actions; "Read" opens the existing reading pane. Bottom right: undo, zoom out, zoom percentage (resets to 100%), zoom in, fit. On phones and upright tablets the panels are bottom sheets above the dock.
+- **Shortest path** runs as before (Neo4j `shortestPath`, or breadth-first search in the browser) and replaces the scene with the path, as `RETURN p` would. Undo brings the previous scene back.
+- **Removed.** `src/graph/engine.ts`, `src/graph/nvl.ts`, `@neo4j-nvl/base` and `@neo4j-nvl/interaction-handlers`. The intro card, community legend and minimap are gone; the query panel takes their place.
+- **Tests.** `e2e/graph.spec.ts` and `e2e/neo4j.spec.ts` were rewritten for the new view (properties, expand and collapse, pin, dismiss and undo, menus, long-press, saved queries, search, the styler, the toolbar, pinch, the fallback, shortest path, axe in both themes).
