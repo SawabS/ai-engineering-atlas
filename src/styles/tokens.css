@@ -6,36 +6,37 @@
    LAYOUT: fixed glass top bar of islands; graph full-bleed; table and reader in a 1180px column with sidebars. */
 :root{
   color-scheme:light dark;
-  /* NATURE: pastel earth. Dark is a forest at dusk (moss-charcoal, warm cream ink); light is an old book (parchment sepia, brown ink). */
-  --bg:light-dark(#F2E8D3,#11140F);--bg2:light-dark(#F7EFDD,#151912);--card:light-dark(#FAF3E3,#1A1E16);
-  --cA:light-dark(#FBF5E7,#20251B);--cB:light-dark(#F6EDDA,#1A1E16);--well:light-dark(#ECE0C6,#14180F);
-  --ink:light-dark(#2D2317,#F0EBDB);--ink2:light-dark(#523F2B,#CFC8B2);--ink3:light-dark(#6B5A43,#A29C86);
-  --rim:light-dark(rgba(74,52,24,.15),rgba(240,235,219,.10));--sep:light-dark(rgba(74,52,24,.12),rgba(240,235,219,.08));
+  /* NATURE: pastel earth. Dark is a lamplit study (walnut and leather browns, cream ink); light is an old book (parchment sepia, brown ink). */
+  --bg:light-dark(#F2E8D3,#16110C);--bg2:light-dark(#F7EFDD,#1B1510);--card:light-dark(#FAF3E3,#221A13);
+  --cA:light-dark(#FBF5E7,#2B2219);--cB:light-dark(#F6EDDA,#221A13);--well:light-dark(#ECE0C6,#1A140E);
+  --ink:light-dark(#2D2317,#F3EADA);--ink2:light-dark(#523F2B,#D8CAB2);--ink3:light-dark(#6B5A43,#AE9D84);
+  --rim:light-dark(rgba(74,52,24,.15),rgba(243,226,196,.11));--sep:light-dark(rgba(74,52,24,.12),rgba(243,226,196,.08));
   --shc:light-dark(rgba(60,40,15,.05),transparent);--shc2:light-dark(rgba(60,40,15,.08),transparent);
-  --sh-lift:light-dark(rgba(60,40,15,.12),rgba(0,0,0,.6));--sh-float:rgba(30,20,5,.25);
-  --accent:#4A7340;--on-accent:#FFFFFF;--accent-glow:rgba(92,135,74,.55);--focus:light-dark(#3E6A33,#AFD493);
-  --c1:light-dark(#5E8248,#94BD7E);--c2:light-dark(#A65A33,#E4A27B);--c3:light-dark(#3F7B6A,#8DC8B2);--warn:light-dark(#86601A,#E6BC66);
-  --glass:light-dark(rgba(250,243,227,.66),rgba(26,30,22,.60));--glass-thick:light-dark(rgba(250,243,227,.86),rgba(26,30,22,.82));
-  --glass-solid:light-dark(#F9F1E0,#1B1F17);--glass-edge:light-dark(rgba(74,52,24,.14),rgba(240,235,219,.13));
-  --glass-hi:light-dark(rgba(255,251,240,.95),rgba(240,235,219,.10));--glass-spec:light-dark(rgba(255,252,243,1),rgba(240,235,219,.30));
-  --glass-spec2:light-dark(rgba(255,251,240,.6),rgba(240,235,219,.07));--glass-shade:light-dark(rgba(60,40,15,.08),rgba(0,0,0,.45));
-  --glass-press:light-dark(rgba(94,130,72,.12),rgba(240,235,219,.09));--glass-blur:24px;
-  --beam:light-dark(rgba(94,130,72,.14),rgba(170,210,140,.16));--beam-rim:light-dark(rgba(94,130,72,.6),rgba(240,235,219,.8));
-  --shine:light-dark(rgba(94,130,72,.55),rgba(240,235,219,.92));--shineT:light-dark(rgba(166,90,51,.30),rgba(148,189,126,.42));
-  --glow:light-dark(rgba(94,130,72,.07),rgba(240,235,219,.06));--scrim:light-dark(rgba(40,28,10,.28),rgba(0,0,0,.6));
+  --sh-lift:light-dark(rgba(60,40,15,.12),rgba(8,4,0,.6));--sh-float:rgba(30,20,5,.25);
+  --accent:#4A7340;--on-accent:#FFFFFF;--accent-glow:rgba(92,135,74,.55);--focus:light-dark(#3E6A33,#BFD69A);
+  --c1:light-dark(#5E8248,#A3BF82);--c2:light-dark(#A65A33,#E2A276);--c3:light-dark(#3F7B6A,#9DC4AC);--warn:light-dark(#86601A,#E8BE6A);
+  --glass:light-dark(rgba(250,243,227,.66),rgba(36,27,19,.62));--glass-thick:light-dark(rgba(250,243,227,.86),rgba(36,27,19,.84));
+  --glass-solid:light-dark(#F9F1E0,#241B14);--glass-edge:light-dark(rgba(74,52,24,.14),rgba(243,226,196,.14));
+  --glass-hi:light-dark(rgba(255,251,240,.95),rgba(243,226,196,.10));--glass-spec:light-dark(rgba(255,252,243,1),rgba(243,226,196,.30));
+  --glass-spec2:light-dark(rgba(255,251,240,.6),rgba(243,226,196,.07));--glass-shade:light-dark(rgba(60,40,15,.08),rgba(8,4,0,.45));
+  --glass-press:light-dark(rgba(94,130,72,.12),rgba(243,226,196,.09));--glass-blur:24px;
+  --beam:light-dark(rgba(94,130,72,.14),rgba(226,170,110,.14));--beam-rim:light-dark(rgba(94,130,72,.6),rgba(243,226,196,.8));
+  --shine:light-dark(rgba(94,130,72,.55),rgba(243,226,196,.92));--shineT:light-dark(rgba(166,90,51,.30),rgba(226,162,118,.40));
+  --glow:light-dark(rgba(94,130,72,.07),rgba(243,226,196,.06));--scrim:light-dark(rgba(40,28,10,.28),rgba(8,4,0,.6));
   /* the nine chapters in pastel earth tones (fill, both themes) and a text-safe tone of each:
      lake, heather, sage, terracotta, fern, moss, wheat, clay, rose */
   --k1:#8FB3C9;--k2:#C3A6C4;--k3:#8CC2B5;--k4:#E3A77F;--k5:#A9C98F;--k6:#7FA58F;--k7:#E8C987;--k8:#D98F80;--k9:#D4A5A0;
   --t1:light-dark(#36607A,#B5D0E0);--t2:light-dark(#704B74,#DCC6DD);--t3:light-dark(#2B6A5C,#B2DCD2);--t4:light-dark(#904822,#F0C7AA);
   --t5:light-dark(#46692F,#C7DEB2);--t6:light-dark(#325A46,#A9C9B5);--t7:light-dark(#735510,#F0DCAE);--t8:light-dark(#93392B,#EEB7AB);--t9:light-dark(#844843,#E8C6C2);
-  --edge-rel:light-dark(rgba(80,60,35,.34),rgba(225,215,190,.30));
+  --edge-rel:light-dark(rgba(80,60,35,.34),rgba(232,210,175,.30));
   --ease:cubic-bezier(.16,1,.3,1);
   --r:22px;--r-sm:14px;--r-lg:28px;--gap:12px;--max:1180px;--bar-h:52px;--top:max(var(--gap),env(safe-area-inset-top));--bot:max(var(--gap),env(safe-area-inset-bottom));
   --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --font-book:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Bitstream Charter",Georgia,serif;
   --mesh:16%;
 }
-:root[data-theme=light]{color-scheme:light;--mesh:9%}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light;--mesh:9%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--mesh:11%}}:root[data-theme=dark]{--mesh:11%}:root[data-theme=dark]{color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 40px)}

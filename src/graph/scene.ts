@@ -146,6 +146,28 @@ export const caption = (N: GNode) => String(N.props.name ?? N.props.title ?? N.p
 /* =====================================================================
    2. Styles per label, like Neo4j Browser's GraSS; kept per viewer
    ===================================================================== */
+const luma = ([r, g, b]: number[]) => (0.299 * r + 0.587 * g + 0.114 * b) / 255
+/** the same hue, richer: more saturated, and a little deeper on light paper */
+function vivid([r, g, b]: number[], dark: boolean): number[] {
+  r /= 255
+  g /= 255
+  b /= 255
+  const mx = Math.max(r, g, b)
+  const mn = Math.min(r, g, b)
+  let h = 0
+  const l = (mx + mn) / 2
+  const d = mx - mn
+  let s = d ? d / (1 - Math.abs(2 * l - 1)) : 0
+  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4
+  h *= 60
+  s = Math.min(0.58, s * 1.3 + 0.1)
+  const L = dark ? 0.64 : 0.52
+  const C = (1 - Math.abs(2 * L - 1)) * s
+  const X = C * (1 - Math.abs(((h / 60) % 2) - 1))
+  const m = L - C / 2
+  const [a, b2, c] = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X]
+  return [a, b2, c].map((x) => Math.round((x + m) * 255))
+}
 export const PAL = ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9', 'n10', 'n11', 'n12'] as const
 export const SIZES = [30, 40, 50, 60, 70, 80]
 /** chapter i takes --k{i+1}; these are the same Neo4j palette colours under their palette names */
@@ -503,12 +525,23 @@ export class Scene {
       relText: resolve('rel-text'),
       font: getComputedStyle(this.cv).fontFamily,
     }
+    const dark = luma(rgb(C.bg)) < 0.5
+    const bg = rgb(C.bg)
     for (const p of PAL) {
       const c = resolve(p)
       const [r, g, b] = rgb(c)
       C[p] = c
       C[p + '_b'] = `rgb(${(r * 0.72) | 0},${(g * 0.72) | 0},${(b * 0.72) | 0})`
-      C[p + '_t'] = (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.55 ? '#1d1d1f' : '#ffffff'
+      C[p + '_t'] = luma([r, g, b]) > 0.55 ? '#1d1d1f' : '#ffffff'
+      // attention tiers: vivid for the chapter hubs, the palette itself for concepts, muted for sources
+      const v = vivid([r, g, b], dark)
+      C[p + '_v'] = `rgb(${v.join(',')})`
+      C[p + '_vb'] = `rgb(${v.map((x) => (x * 0.78) | 0).join(',')})`
+      C[p + '_vt'] = luma(v) > 0.55 ? '#1d1d1f' : '#ffffff'
+      const m = [r, g, b].map((x, j) => Math.round(x * 0.5 + bg[j] * 0.5))
+      C[p + '_m'] = `rgb(${m.join(',')})`
+      C[p + '_mb'] = `rgb(${m.map((x, j) => Math.round(x * 0.8 + bg[j] * 0.2)).join(',')})`
+      C[p + '_mt'] = luma(m) > 0.55 ? '#2a2116' : '#f3eada'
     }
     this.COL = C
     this.redraw()
@@ -1021,9 +1054,23 @@ export class Scene {
       if (!this.visN(N) || !inView(N)) continue
       const r = this.R(N)
       const s = this.nst(N)
-      const c = COL[s.color] || COL.n12
+      // attention runs from the chapter hubs (vivid, in their chapter's colour) to concepts to sources
+      const hub = N.labels[0] === 'Category'
+      const tone = hub ? (s.color === 'n7' && N.k ? K2N[N.k.i % K2N.length] : s.color) : s.color
+      const tier = hub ? '_v' : N.labels[0] === 'Source' || N.labels[0] === 'Website' ? '_m' : ''
+      const c = COL[tone + tier] || COL[s.color] || COL.n12
       const sel = this.sel.has(N.id)
       ctx.globalAlpha = this.hit(N) ? 1 : 0.12
+      if (hub && !sel) {
+        // a soft halo of its own colour around each hub
+        ctx.save()
+        ctx.globalAlpha *= 0.22
+        ctx.beginPath()
+        ctx.arc(N.x, N.y, r + 9, 0, 7)
+        ctx.fillStyle = c
+        ctx.fill()
+        ctx.restore()
+      }
       if (sel) {
         ctx.beginPath()
         ctx.arc(N.x, N.y, r + 6, 0, 7)
@@ -1051,7 +1098,7 @@ export class Scene {
         ctx.fillStyle = c
         ctx.fill()
         ctx.lineWidth = 2
-        ctx.strokeStyle = COL[s.color + '_b'] || c
+        ctx.strokeStyle = COL[tone + tier + (tier ? 'b' : '_b')] || c
         ctx.stroke()
       }
       if (N.fx != null) {
@@ -1073,7 +1120,7 @@ export class Scene {
           ctx.fillStyle = COL.ink
           ctx.fillText(t, N.x, N.y + r + fs)
         } else {
-          ctx.fillStyle = COL[s.color + '_t'] || '#fff'
+          ctx.fillStyle = COL[tone + (tier || '_') + 't'] || '#fff'
           const L = this.lines(txt, r, fs)
           L.forEach((t, i) => ctx.fillText(t, N.x, N.y + 0.5 + (i - (L.length - 1) / 2) * fs * 1.12))
         }
