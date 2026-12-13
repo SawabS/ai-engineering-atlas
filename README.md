@@ -120,6 +120,17 @@ docs/GRAPH_RENDERER_EVAL.md canvas engine vs d3-force worker + Sigma.js, and NVL
 
 Broken links, factual corrections, missing concepts and code changes are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Licence
+
+| What | Terms |
+| --- | --- |
+| Code | [MIT](LICENSE) |
+| Written content: concept summaries, explanations and chapter introductions | [CC BY 4.0](LICENSE-CONTENT) |
+
+Reuse of the content requires credit, for example: "AI Engineering Atlas by Sawab Sarkavri, CC BY 4.0", with a link to this repository and a note of any changes.
+
+Neither licence covers third-party material: the linked pages and their titles, the site favicons (`data/favs.json`, also embedded in `legacy/index.html`) and the search result excerpts in `data/research/`. These remain the property of their owners.
+
 ## Author
 
 Designed and built by **Sawab Sarkavri** ([@SawabS](https://github.com/SawabS)).

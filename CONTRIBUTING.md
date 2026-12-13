@@ -38,3 +38,7 @@ npm run test:e2e
 ```
 
 CI runs the type check, the build and the Playwright suite (four widths, dark, light, reduced motion and axe) on every pull request. For visual changes, attach before and after screenshots in both themes. The design and motion rules are in [`docs/UI_UX_Design_Guide.md`](docs/UI_UX_Design_Guide.md).
+
+## Licensing of contributions
+
+By opening a pull request you agree that your code is released under the [MIT licence](LICENSE) and your written content under [CC BY 4.0](LICENSE-CONTENT), and that you have the right to contribute it.
