@@ -1,0 +1,12 @@
+name: App bug
+description: Something in the graph, table or reader misbehaves
+labels: []
+body:
+  - type: textarea
+    attributes: {label: What happened and what you expected}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Steps to reproduce}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Device, browser and theme}

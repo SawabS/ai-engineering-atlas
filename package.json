@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "244 AI engineering concepts as a force graph, a table and a reader.",
+  "description": "264 AI engineering concepts as a force graph, a table and a reader.",
   "scripts": {
     "data": "python3 scripts/build.py",
     "dev": "vite",
