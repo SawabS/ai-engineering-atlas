@@ -1,14 +1,14 @@
 import { DATA } from './data'
 import { expect, test } from './fixtures'
 
-/** Every view renders in both themes with no console errors (the fixture fails the test on any). */
-for (const theme of ['dark', 'light'] as const) {
-  test.describe(`${theme} theme`, () => {
-    test.use({ theme })
+/** Every view renders in both modes with no console errors (the fixture fails the test on any). */
+for (const mode of ['dark', 'light'] as const) {
+  test.describe(`${mode} mode`, () => {
+    test.use({ mode })
 
     test('graph opens on a saved query with its overview', async ({ open }) => {
       const page = await open('graph')
-      await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+      await expect(page.locator('html')).toHaveAttribute('data-mode', mode)
       await expect(page.locator('html')).toHaveAttribute('data-view', 'graph')
       await expect(page.locator('#gcv')).toBeVisible()
       await expect(page.locator('#gqueries button')).toHaveCount(7)

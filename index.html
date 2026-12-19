@@ -6,13 +6,35 @@
 <meta name="color-scheme" content="light dark">
 <title>AI Engineering Atlas</title>
 <meta name="description" content="An interactive knowledge base of 264 AI engineering concepts across nine categories, from Python and LLMs to RAG, agents, evals, security and deployment. Explore them as a force graph, sort them in a table, or read each category as a chapter with official sources.">
-<script>try{var r=document.documentElement;if(!r.dataset.theme)r.dataset.theme=localStorage.getItem("atlas-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<meta name="theme-color" content="#16161e">
+<link rel="icon" id="favicon" type="image/svg+xml" href="themes/tokyo-night.svg">
+<!-- theme and mode before first paint (no flash); src/state/theme.ts does the same after load, keep them in step -->
+<script>(function(){var d=document.documentElement,T=["tokyo-night","winter-is-coming","github"],t,m;try{t=localStorage.getItem("atlas-theme");m=localStorage.getItem("atlas-mode")}catch(e){}if(t==="dark"||t==="light"){m=m||t;t=null}if(T.indexOf(t)<0)t="tokyo-night";if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t;d.dataset.mode=m;var f=document.getElementById("favicon"),h=t==="github"?"themes/github-"+m+".svg":t==="winter-is-coming"?"themes/winter-is-coming-64.png":"themes/tokyo-night.svg";f.type=/svg$/.test(h)?"image/svg+xml":"image/png";f.href=h})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<!-- fonts load without blocking first paint; system fonts show until they arrive -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<style>
+.boot{position:fixed;inset:0;background:var(--bg-base);color:var(--text-muted);font:500 14px var(--font)}
+.boot-bar{position:absolute;inset:max(12px,env(safe-area-inset-top)) 12px auto;height:52px;display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:26px;background:var(--bg-elevated);border:1px solid var(--border-subtle)}
+.boot-logo{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,var(--k1) 0 30%,transparent 32%)}
+.boot-search{flex:0 1 340px;height:36px;display:flex;align-items:center;padding:0 14px;border-radius:18px;background:var(--bg-inset);margin-inline-end:auto}
+.boot-dot{width:36px;height:36px;border-radius:50%;background:var(--bg-inset)}
+.boot-msg{position:absolute;top:50%;left:50%;translate:-50% -50%;display:flex;align-items:center;gap:10px;margin:0}
+.boot-spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--border-subtle);border-top-color:var(--accent-primary);animation:boot-spin .8s linear infinite}
+@keyframes boot-spin{to{rotate:1turn}}
+@media (prefers-reduced-motion:reduce){.boot-spin{animation:none}}
+</style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root">
+  <!-- shown until the app's first render replaces it: the same top bar and a quiet placeholder, so nothing jumps -->
+  <div class="boot" aria-busy="true">
+    <div class="boot-bar"><i class="boot-logo"></i><span class="boot-search">Search</span><i class="boot-dot"></i><i class="boot-dot"></i></div>
+    <p class="boot-msg" role="status"><i class="boot-spin"></i>Loading the atlas</p>
+  </div>
+</div>
 <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

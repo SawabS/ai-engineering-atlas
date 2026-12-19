@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type RefObject } from 'react'
 import { useAtlas } from '../state/atlas'
 import { go } from '../state/router'
-import { openPalette, setIntroMin, setState, setTheme, useUI, type View } from '../state/store'
+import { openPalette, setIntroMin, setState, setTheme, useUI, type Mode, type ThemeId, type View } from '../state/store'
+import { THEMES, themeInfo } from '../state/theme'
 import { still } from '../motion/spring'
 import { spreadTheme } from '../motion/theme'
 import { Maker, Segmented, ThemeIcon } from './bits'
@@ -17,7 +18,9 @@ export function TopBar() {
   const chapter = useUI((st) => st.chapter)
   const active = useUI((st) => st.active)
   const theme = useUI((st) => st.theme)
+  const mode = useUI((st) => st.mode)
   const moreOpen = useUI((st) => st.moreOpen)
+  const themeOpen = useUI((st) => st.themeOpen)
   const capsule = useRef<HTMLDivElement>(null)
   const ctxS = useRef<HTMLElement>(null)
   const lastCtx = useRef({ label: '', j: -1 })
@@ -43,13 +46,9 @@ export function TopBar() {
       )
   }, [big, active, view])
 
-  const now = theme === 'light' ? 'light' : 'dark'
-  const themeLabel = now === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
-  const flipTheme = (b: HTMLElement | null, after?: () => void) =>
-    spreadTheme(b, () => {
-      setTheme(now === 'dark' ? 'light' : 'dark')
-      after?.()
-    })
+  const now = mode
+  const modeLabel = now === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+  const info = themeInfo(theme)
 
   return (
     <>
@@ -121,7 +120,34 @@ export function TopBar() {
           </button>
           <LiquidFill capsule={capsule} view={view} cat={cat} active={active} />
         </div>
-        <div className={cx(s.isle, 'glass thick')}>
+        <div className={cx(s.isle, s.acts, 'glass thick')}>
+          <button
+            className={cx('btn', s.pickBtn)}
+            type="button"
+            id="themePick"
+            aria-label={`Theme: ${info.label}`}
+            aria-haspopup="menu"
+            aria-expanded={themeOpen}
+            aria-controls="themeMenu"
+            onClick={() => setState({ themeOpen: !themeOpen, moreOpen: false })}
+          >
+            <img className={s.ticon} src={info.icon[mode]} alt="" width={20} height={20} />
+            <span className={s.pickLbl} aria-hidden="true">
+              {info.label}
+            </span>
+            <Icon name="chev" />
+          </button>
+          <button
+            ref={themeBtn}
+            className={cx('btn', s.themeBtn)}
+            type="button"
+            id="themeBtn"
+            data-now={now}
+            aria-label={modeLabel}
+            onClick={() => spreadTheme(themeBtn.current, () => setTheme({ mode: now === 'dark' ? 'light' : 'dark' }))}
+          >
+            <ThemeIcon />
+          </button>
           <button
             className={cx('btn', s.infoBtn)}
             type="button"
@@ -132,17 +158,6 @@ export function TopBar() {
             <Icon name="info" />
           </button>
           <button
-            ref={themeBtn}
-            className={cx('btn', s.themeBtn)}
-            type="button"
-            id="themeBtn"
-            data-now={now}
-            aria-label={themeLabel}
-            onClick={() => flipTheme(themeBtn.current)}
-          >
-            <ThemeIcon />
-          </button>
-          <button
             className={cx('btn', s.morebtn)}
             type="button"
             id="moreBtn"
@@ -150,80 +165,122 @@ export function TopBar() {
             aria-haspopup="menu"
             aria-expanded={moreOpen}
             aria-controls="moreMenu"
-            onClick={() => setState({ moreOpen: !moreOpen })}
+            onClick={() => setState({ moreOpen: !moreOpen, themeOpen: false })}
           >
             <Icon name="more" />
           </button>
         </div>
       </header>
-      <MoreMenu now={now} themeLabel={themeLabel} flipTheme={flipTheme} />
+      <ThemeMenu theme={theme} mode={mode} />
+      <MoreMenu />
       <div className={cx(s.edgefx, s.top)} aria-hidden="true" />
       <div className={cx(s.edgefx, s.bot)} aria-hidden="true" />
     </>
   )
 }
 
-function MoreMenu({
-  now,
-  themeLabel,
-  flipTheme,
-}: {
-  now: 'dark' | 'light'
-  themeLabel: string
-  flipTheme: (b: HTMLElement | null, after?: () => void) => void
-}) {
-  const open = useUI((st) => st.moreOpen)
-  const m = useRef<HTMLDivElement>(null)
-  const set = (v: boolean) => setState({ moreOpen: v })
-
+/** Arrow keys, Escape and Tab for a menu that hangs from a top-bar button. */
+function useMenu(open: boolean, close: () => void, btnId: string, ref: RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     if (!open) return
-    m.current?.querySelector<HTMLElement>('[role=menuitem]')?.focus({ preventScroll: true })
+    const items = ref.current?.querySelectorAll<HTMLElement>('[role^=menuitem]')
+    const on = ref.current?.querySelector<HTMLElement>('[aria-checked=true]')
+    ;(on ?? items?.[0])?.focus({ preventScroll: true })
     const down = (e: PointerEvent) => {
-      const b = document.getElementById('moreBtn')
-      if (!m.current?.contains(e.target as Node) && !b?.contains(e.target as Node)) set(false)
+      const b = document.getElementById(btnId)
+      if (!ref.current?.contains(e.target as Node) && !b?.contains(e.target as Node)) close()
     }
-    const resize = () => innerWidth > 860 && set(false)
     addEventListener('pointerdown', down, true)
-    addEventListener('resize', resize)
-    return () => {
-      removeEventListener('pointerdown', down, true)
-      removeEventListener('resize', resize)
-    }
+    return () => removeEventListener('pointerdown', down, true)
   }, [open])
-
-  const onKey = (e: KeyboardEvent) => {
-    const its = [...(m.current?.querySelectorAll<HTMLElement>('[role=menuitem]') ?? [])].filter((x) => x.offsetParent)
+  return (e: KeyboardEvent) => {
+    const its = [...(ref.current?.querySelectorAll<HTMLElement>('[role^=menuitem]') ?? [])].filter((x) => x.offsetParent)
     const i = its.indexOf(document.activeElement as HTMLElement)
     if (e.key === 'Escape') {
-      set(false)
-      document.getElementById('moreBtn')?.focus()
+      e.stopPropagation()
+      close()
+      document.getElementById(btnId)?.focus()
     } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault()
       its[(i + (e.key === 'ArrowDown' ? 1 : -1) + its.length) % its.length]?.focus()
-    } else if (e.key === 'Tab') set(false)
+    } else if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault()
+      its[e.key === 'Home' ? 0 : its.length - 1]?.focus()
+    } else if (e.key === 'Tab') close()
   }
+}
+
+/** The theme picker: three official themes with their icons, and light or dark. */
+function ThemeMenu({ theme, mode }: { theme: ThemeId; mode: Mode }) {
+  const open = useUI((st) => st.themeOpen)
+  const m = useRef<HTMLDivElement>(null)
+  const close = () => setState({ themeOpen: false })
+  const onKey = useMenu(open, close, 'themePick', m)
+  const pick = (el: HTMLElement, next: { theme?: ThemeId; mode?: Mode }) => spreadTheme(el, () => setTheme(next))
+  return (
+    <div className={cx(s.menu, s.tmenu)} id="themeMenu" role="menu" aria-label="Theme" hidden={!open} ref={m} onKeyDown={onKey}>
+      <div role="group" aria-labelledby="themeMenuH">
+        <p className={s.mh} id="themeMenuH">
+          Theme
+        </p>
+        {THEMES.map((t) => (
+          <button
+            key={t.id}
+            className={s.mi}
+            role="menuitemradio"
+            aria-checked={t.id === theme}
+            type="button"
+            data-theme-id={t.id}
+            onClick={(e) => pick(e.currentTarget, { theme: t.id })}
+          >
+            <img className={s.ticon} src={t.icon[mode]} alt="" width={20} height={20} />
+            <span className={s.mt}>{t.label}</span>
+            <span className={s.check} aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+      <div className={s.msep} role="separator" />
+      <div role="group" aria-labelledby="modeMenuH">
+        <p className={s.mh} id="modeMenuH">
+          Mode
+        </p>
+        <div className={s.modes}>
+          {(['light', 'dark'] as const).map((md) => (
+            <button
+              key={md}
+              className={s.mode}
+              role="menuitemradio"
+              aria-checked={md === mode}
+              type="button"
+              data-mode-id={md}
+              data-now={md}
+              onClick={(e) => pick(e.currentTarget, { mode: md })}
+            >
+              <ThemeIcon />
+              {md === 'light' ? 'Light' : 'Dark'}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function MoreMenu() {
+  const open = useUI((st) => st.moreOpen)
+  const m = useRef<HTMLDivElement>(null)
+  const set = (v: boolean) => setState({ moreOpen: v })
+  const onKey = useMenu(open, () => set(false), 'moreBtn', m)
+
+  useEffect(() => {
+    if (!open) return
+    const resize = () => innerWidth > 860 && set(false)
+    addEventListener('resize', resize)
+    return () => removeEventListener('resize', resize)
+  }, [open])
 
   return (
     <div className={s.menu} id="moreMenu" role="menu" aria-label="More" hidden={!open} ref={m} onKeyDown={onKey}>
-      <button
-        className={s.mi}
-        role="menuitem"
-        type="button"
-        id="themeMi"
-        data-now={now}
-        aria-label={themeLabel}
-        onClick={(e) => {
-          const b = e.currentTarget
-          flipTheme(b, () => setTimeout(() => set(false), 900))
-        }}
-      >
-        <ThemeIcon />
-        <span className={s.mt}>Appearance</span>
-        <span className={s.mv} id="themeVal">
-          {now === 'dark' ? 'Dark' : 'Light'}
-        </span>
-      </button>
       <button
         className={cx(s.mi, s.introMi)}
         role="menuitem"

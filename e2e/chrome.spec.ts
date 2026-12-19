@@ -1,21 +1,93 @@
 import { expect, isCompact, isPhone, test } from './fixtures'
 
 test.describe('chrome', () => {
-  test('theme switch persists', async ({ open, page, hasTouch }) => {
+  test('light and dark switch from the top bar and persist', async ({ open, page, hasTouch }) => {
     await open('graph')
     const tap = async (sel: string) => (hasTouch ? page.locator(sel).tap() : page.locator(sel).click())
-    if (isCompact(page.viewportSize()!.width)) {
-      await tap('#moreBtn')
-      await expect(page.locator('#moreMenu')).toBeVisible()
-      await tap('#themeMi')
-      await expect(page.locator('#themeVal')).toHaveText('Light')
-      await expect(page.locator('#moreMenu')).toBeHidden()
-    } else {
-      await tap('#themeBtn')
-      await expect(page.locator('#themeBtn')).toHaveAttribute('data-now', 'light')
-    }
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
-    expect(await page.evaluate(() => localStorage.getItem('atlas-theme'))).toBe('light')
+    // the toggle is on the bar at every width, never behind the More menu
+    await expect(page.locator('#themeBtn')).toBeVisible()
+    await tap('#themeBtn')
+    await expect(page.locator('#themeBtn')).toHaveAttribute('data-now', 'light')
+    await expect(page.locator('html')).toHaveAttribute('data-mode', 'light')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'tokyo-night')
+    expect(await page.evaluate(() => localStorage.getItem('atlas-mode'))).toBe('light')
+    // a fresh page (the fixture's init script would reset storage on reload) opens in light
+    const again = await page.context().newPage()
+    await again.goto(page.url())
+    await expect(again.locator('html')).toHaveAttribute('data-mode', 'light')
+    await again.close()
+  })
+
+  test('theme picker: three official themes with their icons, favicon follows', async ({ open, page, hasTouch }) => {
+    await open('graph')
+    const tap = async (sel: string) => (hasTouch ? page.locator(sel).first().tap() : page.locator(sel).first().click())
+    await expect(page.locator('#themePick')).toBeVisible()
+    await expect(page.locator('#themePick')).toHaveAccessibleName('Theme: Tokyo Night')
+    await tap('#themePick')
+    const menu = page.locator('#themeMenu')
+    await expect(menu).toBeVisible()
+    await expect(menu.getByRole('menuitemradio')).toHaveCount(5)
+    for (const [id, icon] of [['tokyo-night', 'tokyo-night.svg'], ['winter-is-coming', 'winter-is-coming-64.png'], ['github', 'github-dark.svg']])
+      await expect(menu.locator(`[data-theme-id=${id}] img`)).toHaveAttribute('src', new RegExp(icon + '$'))
+    await expect(menu.locator('[data-theme-id=tokyo-night]')).toHaveAttribute('aria-checked', 'true')
+    await tap('#themeMenu [data-theme-id=github]')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'github')
+    await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark')
+    await expect(page.locator('#favicon')).toHaveAttribute('href', /themes\/github-dark\.svg$/)
+    // mode is independent of the theme
+    await tap('#themeMenu [data-mode-id=light]')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'github')
+    await expect(page.locator('html')).toHaveAttribute('data-mode', 'light')
+    await expect(page.locator('#favicon')).toHaveAttribute('href', /themes\/github-light\.svg$/)
+    expect(await page.evaluate(() => [localStorage.getItem('atlas-theme'), localStorage.getItem('atlas-mode')])).toEqual(['github', 'light'])
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+    // the canvas reads the new colours: its background is GitHub Light's page colour
+    const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg-base').trim())
+    expect(bg).toBe('#f6f8fa')
+  })
+
+  test('theme menu works from the keyboard', async ({ open, page, hasTouch }) => {
+    test.skip(hasTouch, 'keyboard')
+    await open('graph')
+    await page.locator('#themePick').focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('#themeMenu [data-theme-id=tokyo-night]')).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(page.locator('#themeMenu [data-theme-id=winter-is-coming]')).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'winter-is-coming')
+    await expect(page.locator('#favicon')).toHaveAttribute('href', /winter-is-coming-64\.png$/)
+  })
+
+  test('the saved theme is on the page before any app code runs (no flash)', async ({ page, baseURL }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('atlas-theme', 'winter-is-coming')
+      localStorage.setItem('atlas-mode', 'light')
+    })
+    // the app bundle never arrives: only the inline head script can set these
+    await page.route('**/assets/*.js', (r) => r.abort())
+    await page.goto(baseURL!)
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'winter-is-coming')
+    await expect(page.locator('html')).toHaveAttribute('data-mode', 'light')
+    await expect(page.locator('#favicon')).toHaveAttribute('href', 'themes/winter-is-coming-64.png')
+    // and the boot placeholder is painted in that theme
+    await expect(page.locator('.boot')).toBeVisible()
+  })
+
+  test('first visit follows the system colour scheme; a v2 setting is kept', async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ colorScheme: 'light' })
+    const p = await ctx.newPage()
+    await p.route('**/assets/*.js', (r) => r.abort())
+    await p.goto(baseURL!)
+    await expect(p.locator('html')).toHaveAttribute('data-mode', 'light')
+    await expect(p.locator('html')).toHaveAttribute('data-theme', 'tokyo-night')
+    // before v3, "atlas-theme" held the mode
+    await p.evaluate(() => localStorage.setItem('atlas-theme', 'dark'))
+    await p.reload()
+    await expect(p.locator('html')).toHaveAttribute('data-mode', 'dark')
+    await expect(p.locator('html')).toHaveAttribute('data-theme', 'tokyo-night')
+    await ctx.close()
   })
 
   test('about dialog opens and closes', async ({ open, page, hasTouch }) => {
@@ -35,7 +107,8 @@ test.describe('chrome', () => {
     test.skip(!isCompact(page.viewportSize()!.width), 'compact layout')
     await open('graph')
     await expect(page.locator('#moreBtn')).toBeVisible()
-    await expect(page.locator('#themeBtn')).toBeHidden()
+    await expect(page.locator('#themeBtn')).toBeVisible()
+    await expect(page.locator('#themePick')).toBeVisible()
     await expect(page.locator('nav[aria-label=Views] .btn')).toHaveCount(3)
     await expect(page.locator('#gside')).toHaveAttribute('data-detent', 'peek')
   })
@@ -59,7 +132,7 @@ test.describe('chrome', () => {
           .filter((e) => e.offsetParent || getComputedStyle(e).position === 'fixed')
           .map((e) => Math.round(e.getBoundingClientRect().height))
       return {
-        controls: h('#openSearch, #moreBtn, nav[aria-label=Views] .btn, #zFit, #zIn'),
+        controls: h('#openSearch, #themePick, #themeBtn, #moreBtn, nav[aria-label=Views] .btn, #zFit, #zIn'),
         chips: h('#gLabels button'),
       }
     })

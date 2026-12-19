@@ -518,30 +518,34 @@ export class Scene {
     const rgb = (s: string) => (s.match(/[\d.]+/g) ?? ['0', '0', '0']).slice(0, 3).map(Number)
     const C: Record<string, string> = {
       bg: resolve('map-bg'),
-      ink: resolve('ink'),
-      ink3: resolve('ink3'),
+      ink: resolve('text-primary'),
+      ink3: resolve('text-muted'),
       halo: resolve('halo-sel'),
-      path: resolve('focus'),
+      path: resolve('focus-ring'),
       relText: resolve('rel-text'),
       font: getComputedStyle(this.cv).fontFamily,
     }
     const dark = luma(rgb(C.bg)) < 0.5
     const bg = rgb(C.bg)
+    // captions on a node: the theme's darkest and lightest ink, picked by the fill's lightness
+    const onLight = dark ? C.bg : C.ink
+    const onDark = dark ? C.ink : resolve('bg-surface')
+    C.fav = resolve('fav-bg')
     for (const p of PAL) {
       const c = resolve(p)
       const [r, g, b] = rgb(c)
       C[p] = c
       C[p + '_b'] = `rgb(${(r * 0.72) | 0},${(g * 0.72) | 0},${(b * 0.72) | 0})`
-      C[p + '_t'] = luma([r, g, b]) > 0.55 ? '#1d1d1f' : '#ffffff'
+      C[p + '_t'] = luma([r, g, b]) > 0.55 ? onLight : onDark
       // attention tiers: vivid for the chapter hubs, the palette itself for concepts, muted for sources
       const v = vivid([r, g, b], dark)
       C[p + '_v'] = `rgb(${v.join(',')})`
       C[p + '_vb'] = `rgb(${v.map((x) => (x * 0.78) | 0).join(',')})`
-      C[p + '_vt'] = luma(v) > 0.55 ? '#1d1d1f' : '#ffffff'
+      C[p + '_vt'] = luma(v) > 0.55 ? onLight : onDark
       const m = [r, g, b].map((x, j) => Math.round(x * 0.5 + bg[j] * 0.5))
       C[p + '_m'] = `rgb(${m.join(',')})`
       C[p + '_mb'] = `rgb(${m.map((x, j) => Math.round(x * 0.8 + bg[j] * 0.2)).join(',')})`
-      C[p + '_mt'] = luma(m) > 0.55 ? '#2a2116' : '#f3eada'
+      C[p + '_mt'] = luma(m) > 0.55 ? onLight : onDark
     }
     this.COL = C
     this.redraw()
@@ -560,7 +564,7 @@ export class Scene {
         const c = document.createElement('canvas')
         c.width = c.height = s
         const x = c.getContext('2d')!
-        x.fillStyle = '#ffffff'
+        x.fillStyle = this.COL.fav || '#ffffff'
         x.beginPath()
         x.arc(s / 2, s / 2, s / 2, 0, 7)
         x.fill()
@@ -1120,7 +1124,7 @@ export class Scene {
           ctx.fillStyle = COL.ink
           ctx.fillText(t, N.x, N.y + r + fs)
         } else {
-          ctx.fillStyle = COL[tone + (tier || '_') + 't'] || '#fff'
+          ctx.fillStyle = COL[tone + (tier || '_') + 't'] || COL.ink
           const L = this.lines(txt, r, fs)
           L.forEach((t, i) => ctx.fillText(t, N.x, N.y + 0.5 + (i - (L.length - 1) / 2) * fs * 1.12))
         }

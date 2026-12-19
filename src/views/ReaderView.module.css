@@ -2,33 +2,33 @@
 .view{max-width:1320px;margin-inline:auto;padding:calc(var(--bar-h) + 40px) 20px 120px;display:grid;grid-template-columns:250px minmax(0,1fr) 200px;gap:40px;align-items:start}
 .side{position:sticky;top:calc(var(--bar-h) + 2*var(--gap) + 12px);max-height:calc(100dvh - var(--bar-h) - 48px);overflow:auto;display:grid;gap:14px;padding:14px;border-radius:var(--r);scrollbar-width:thin}
 .side nav{display:grid;gap:2px}
-.chap{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;color:var(--ink2);text-decoration:none;font-weight:600;font-size:14px;transition:background .2s var(--ease),color .2s var(--ease)}
-.chap:hover{background:var(--glass-press);color:var(--ink)}
-.chap[aria-current=page]{background:color-mix(in srgb,var(--k) 18%,transparent);color:var(--ink)}
+.chap{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;color:var(--text-secondary);text-decoration:none;font-weight:600;font-size:14px;transition:background .2s var(--ease),color .2s var(--ease)}
+.chap:hover{background:var(--glass-press);color:var(--text-primary)}
+.chap[aria-current=page]{background:color-mix(in srgb,var(--k) 18%,transparent);color:var(--text-primary)}
 .chap .d{width:10px;height:10px;border-radius:50%;background:var(--k);justify-self:center}
-.chap .c{font:500 11.5px var(--font-mono);color:var(--ink3);font-variant-numeric:tabular-nums}
-.legend2{display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--sep)}
+.chap .c{font:500 11.5px var(--font-mono);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.legend2{display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--border-muted)}
 .legend2 div{display:flex;gap:8px;flex-wrap:wrap}
 .article{max-width:740px;width:100%;margin-inline:auto}
-.ahero{display:grid;gap:16px;padding-bottom:30px;margin-bottom:10px;border-bottom:1px solid var(--sep);animation:rise .6s var(--ease)}
+.ahero{display:grid;gap:16px;padding-bottom:30px;margin-bottom:10px;border-bottom:1px solid var(--border-muted);animation:rise .6s var(--ease)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.intro2{font-size:18px;line-height:1.7;color:var(--ink2)}
+.intro2{font-size:18px;line-height:1.7;color:var(--text-secondary)}
 .minimap{display:flex;flex-wrap:wrap;gap:6px}
-.minimap a{font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--rim);color:var(--ink2);text-decoration:none;background:var(--card)}
-.minimap a:hover{border-color:var(--focus);color:var(--ink)}
-.concept{padding:40px 0 36px;border-bottom:1px solid var(--sep);display:grid;gap:14px}
+.minimap a{font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--border-subtle);color:var(--text-secondary);text-decoration:none;background:var(--bg-surface)}
+.minimap a:hover{border-color:var(--focus-ring);color:var(--text-primary)}
+.concept{padding:40px 0 36px;border-bottom:1px solid var(--border-muted);display:grid;gap:14px}
 .concept:last-of-type{border-bottom:0}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .mins{margin-inline-start:auto}
 .concept h2{font-size:clamp(1.55rem,2.6vw,1.9rem);font-weight:600;letter-spacing:-.022em;line-height:1.15;text-wrap:balance}
 .concept h2 a{color:inherit;text-decoration:none}
-.anchor{opacity:0;margin-inline-start:6px;color:var(--ink3);font-weight:400;transition:opacity .2s var(--ease)}
+.anchor{opacity:0;margin-inline-start:6px;color:var(--text-muted);font-weight:400;transition:opacity .2s var(--ease)}
 .concept:hover h2 .anchor,.concept h2 a:focus-visible .anchor{opacity:1}
 /* The call-out: carved into the page. A recessed well with a shaded upper wall and a lit lower lip,
    a thin groove of the chapter's colour along its top edge; it settles into place as it scrolls in
    (a scroll-driven animation, run by the compositor) and a soft light follows the pointer inside it. */
-.sum{position:relative;isolation:isolate;font-size:19px;line-height:1.55;color:var(--ink);font-weight:500;letter-spacing:-.005em;
+.sum{position:relative;isolation:isolate;font-size:19px;line-height:1.55;color:var(--text-primary);font-weight:500;letter-spacing:-.005em;
   margin-block:6px 8px;padding:18px 20px;border-radius:16px;
   border:1px solid color-mix(in srgb,var(--carve-sh) 60%,transparent);
   background:linear-gradient(180deg,color-mix(in srgb,var(--k) 7%,var(--carve-bg)),var(--carve-bg) 60%);
@@ -49,12 +49,12 @@
   }
 }
 @media (prefers-reduced-motion:reduce){.sum{transition:none}}
-@media (prefers-contrast:more){.sum::after{display:none}.sum{border-color:var(--ink3)}}
-.body{font-size:17.5px;line-height:1.75;color:var(--ink2)}
+@media (prefers-contrast:more){.sum::after{display:none}.sum{border-color:var(--text-muted)}}
+.body{font-size:17.5px;line-height:1.75;color:var(--text-secondary)}
 .lbl{margin-top:6px}
 .actions{display:flex;gap:6px;flex-wrap:wrap}
 .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px}
-.pager a{display:grid;gap:4px;padding:18px;border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.pager a{display:grid;gap:4px;padding:18px;border-radius:var(--r);text-decoration:none;color:var(--text-primary)}
 .pager a.nx{text-align:end}
 .pager b{font-size:18px;letter-spacing:-.01em}
 .browse{display:none}
@@ -63,22 +63,19 @@
    row, set from the pointer) swells the rows and titles near it like a dock. --rh is the row height when
    open, sized so the whole chapter fits. */
 .rail{--rh:15px;--col:50px;position:fixed;z-index:20;inset-inline-end:calc(var(--gap) + 4px);top:calc(50% + var(--bar-h) / 2);translate:0 -50%;display:flex;flex-direction:column;padding:10px 4px 10px 40px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.rail>span{--m:0;--w:.5;cursor:pointer;position:relative;width:var(--col);display:flex;align-items:center;justify-content:flex-end;height:9px;color:var(--ink3);transition:height .24s var(--ease)}
+.rail>span{--m:0;--w:.5;cursor:pointer;position:relative;width:var(--col);display:flex;align-items:center;justify-content:flex-end;height:9px;color:var(--text-muted);transition:height .24s var(--ease)}
 .rail[data-lens]>span{height:calc(var(--rh) + 14px * var(--m))}
-.rail i{display:block;flex:none;width:calc(8px + 20px * var(--w));height:2px;border-radius:2px;background:color-mix(in srgb,var(--ink3) 55%,transparent);transform:scaleX(calc(1 + .6 * var(--m)));transform-origin:right center;transition:transform .24s var(--ease),background .2s var(--ease)}
+.rail i{display:block;flex:none;width:calc(8px + 20px * var(--w));height:2px;border-radius:2px;background:color-mix(in srgb,var(--text-muted) 55%,transparent);transform:scaleX(calc(1 + .6 * var(--m)));transform-origin:right center;transition:transform .24s var(--ease),background .2s var(--ease)}
 .lt{position:absolute;right:calc(100% + 6px);top:50%;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500;line-height:1.2;padding-block:1px;opacity:0;transform:translate(8px,-50%) scale(.9);transform-origin:right center;transition:opacity .24s var(--ease),transform .24s var(--ease),color .2s var(--ease)}
-.rail[data-lens] .lt{opacity:calc(.5 + .5 * var(--m));transform:translate(0,-50%) scale(calc(.94 + .3 * var(--m)));color:color-mix(in srgb,var(--ink) calc(var(--m) * 100%),var(--ink3))}
-.rail>span.on i{background:var(--k,var(--ink));height:3px}
-.rail>span.on .lt{color:var(--ink);font-weight:650}
-/* no card: when open, a haze of frosted page fades in behind the titles, its edges melting away on every
-   side (two masks, intersected), and the titles carry a halo of the page colour */
-.rail::before{content:"";position:absolute;z-index:-1;inset:-44px -28px -44px -320px;pointer-events:none;opacity:0;
-  background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:blur(10px) saturate(.9);backdrop-filter:blur(10px) saturate(.9);
-  -webkit-mask-image:linear-gradient(to left,#000 62%,transparent),linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 56px),transparent);
-  mask-image:linear-gradient(to left,#000 62%,transparent),linear-gradient(to bottom,transparent,#000 56px,#000 calc(100% - 56px),transparent);
-  -webkit-mask-composite:source-in;mask-composite:intersect;transition:opacity .3s var(--ease)}
-.rail[data-lens]::before{opacity:1}
-.lt{text-shadow:0 0 2px var(--bg),0 0 6px var(--bg),0 0 12px var(--bg)}
+.rail[data-lens] .lt{opacity:1;transform:translate(0,-50%) scale(calc(.94 + .3 * var(--m)));color:color-mix(in srgb,var(--text-primary) calc(var(--m) * 100%),var(--text-muted))}
+.rail>span.on i{background:var(--k,var(--text-primary));height:3px}
+.rail>span.on .lt{color:var(--text-primary);font-weight:650}
+/* no wash over the page: each open title carries a backing of the site's glass, hugging just its text.
+   Neighbouring backings share one colour and no outline, so they merge into a single soft shape around
+   the titles; the article beside them stays untouched. The current section gets a hairline in its chapter colour. */
+.lt{padding:1px 8px;margin-block:-1px;border-radius:8px;background:var(--glass-thick);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rail>span.on .lt{z-index:1;box-shadow:0 0 0 1px color-mix(in srgb,var(--k,var(--accent-primary)) 60%,transparent)}
+@media (prefers-reduced-transparency:reduce){.lt{background:var(--glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* hidden titles take no taps (the article under them does); open, they belong to the rail */
 .lt{pointer-events:none}.rail[data-lens] .lt{pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.rail>span,.rail i,.lt{transition:none}}
@@ -88,8 +85,6 @@
   .rail{--col:34px;inset-inline-end:2px;padding:10px 2px 10px 14px}
   .rail i{width:calc(5px + 13px * var(--w))}
   .lt{font-size:12.5px;max-width:calc(100vw - 90px)}
-  /* on a phone the titles cross the article, so the haze reaches across and is a little denser */
-  .rail::before{inset:-48px -8px -48px -100vw;background:color-mix(in srgb,var(--bg) 68%,transparent);-webkit-mask-image:linear-gradient(to left,#000 70%,transparent),linear-gradient(to bottom,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to left,#000 70%,transparent),linear-gradient(to bottom,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
   .rail{top:calc(50% + (var(--bar-h) - 72px) / 2)}
 }
 @media (max-width:860px){
@@ -98,8 +93,8 @@
   .minimap{display:none}.browse{display:inline-flex;justify-self:start}
   .sum{font-size:17.5px}.body{font-size:16.5px}.intro2{font-size:16.5px}
 }
-/* light theme reads like an old book: the prose in a book serif on the sepia paper */
-:global(:root[data-theme=light]) .body,:global(:root[data-theme=light]) .sum,:global(:root[data-theme=light]) .intro2{font-family:var(--font-book);letter-spacing:0}
-:global(:root[data-theme=light]) .body{font-size:18.5px;line-height:1.72}
-:global(:root[data-theme=light]) .sum{font-weight:500}
-@media (max-width:860px){:global(:root[data-theme=light]) .body{font-size:17.5px}}
+/* light mode reads like a book: the prose in a book serif */
+:global(:root[data-mode=light]) .body,:global(:root[data-mode=light]) .sum,:global(:root[data-mode=light]) .intro2{font-family:var(--font-book);letter-spacing:0}
+:global(:root[data-mode=light]) .body{font-size:18.5px;line-height:1.72}
+:global(:root[data-mode=light]) .sum{font-weight:500}
+@media (max-width:860px){:global(:root[data-mode=light]) .body{font-size:17.5px}}

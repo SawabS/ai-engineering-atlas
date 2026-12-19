@@ -32,7 +32,10 @@ const phoneLayout = () => innerWidth <= 899 && (innerHeight > innerWidth || inne
 function adapter(scene: Scene, m: Model): AtlasGraph {
   let byUrl: Map<string, string> | null = null
   return {
-    kind: m.source === 'neo4j' ? 'neo4j' : 'local',
+    // a getter: the browser-built graph is upgraded in place once Neo4j answers
+    get kind() {
+      return m.source === 'neo4j' ? 'neo4j' : 'local'
+    },
     scene,
     show: (t: Concept | Category) => scene.show('items' in t ? 'k:' + t.slug : t.slug),
     idFor(kind, key) {
@@ -580,6 +583,7 @@ export function GraphView() {
   const { data } = useAtlas()
   const view = useUI((st) => st.view)
   const theme = useUI((st) => st.theme)
+  const mode = useUI((st) => st.mode)
   const pane = useUI((st) => st.pane)
   const path = useUI((st) => st.path)
   const cv = useRef<HTMLCanvasElement>(null)
@@ -587,7 +591,6 @@ export function GraphView() {
   const menu = useRef<HTMLDivElement>(null)
   const zRead = useRef<HTMLButtonElement>(null)
   const [g, setG] = useState<AtlasGraph | null>(null)
-  const [wait, setWait] = useState(() => !!graphApi())
   const [, bump] = useReducer((n: number) => n + 1, 0)
   const sc = g?.scene ?? null
 
@@ -643,7 +646,6 @@ export function GraphView() {
       scene.readColors()
       scene.runQuery('all', false)
       loadFavicons().then((f) => !dead && scene.setFavicons(f))
-      setWait(false)
       setG(x)
       if (graphRef.pending) {
         const p = graphRef.pending
@@ -651,16 +653,31 @@ export function GraphView() {
         setTimeout(() => x?.show(p), 700)
       }
     }
+    // The graph built in the browser from data/ is the same graph Neo4j serves, so it goes on screen at once;
+    // nobody waits on the network. When Neo4j answers, its properties replace the local ones in place (the
+    // layout and camera stay put); only if Neo4j holds different nodes is the scene rebuilt from its answer.
+    const local = modelFromData(data)
+    mount(local)
     const base = graphApi()
-    if (!base) mount(modelFromData(data))
-    else
+    if (base)
       fetchGraph(base)
-        .then((api) => mount(modelFromApi(data, api)))
+        .then((api) => {
+          if (dead || !x) return
+          const m = modelFromApi(data, api)
+          const same = m.nodes.size === local.nodes.size && m.rels.length === local.rels.length && [...m.nodes.keys()].every((id) => local.nodes.has(id))
+          if (same) {
+            for (const [id, N] of m.nodes) Object.assign(local.nodes.get(id)!.props, N.props)
+            local.source = 'neo4j'
+            local.at = m.at
+            bump()
+          } else {
+            x.destroy()
+            mount(m)
+          }
+        })
         .catch((e: unknown) => {
-          if (dead) return
-          console.warn('Neo4j graph unavailable:', e instanceof Error ? e.message : e)
-          mount(modelFromData(data))
-          toast('Neo4j is not reachable right now. The same graph was built in the browser.')
+          // the local graph is already showing; the sidebar says where it came from
+          if (!dead) console.warn('Neo4j graph unavailable:', e instanceof Error ? e.message : e)
         })
     const rs = () => x?.resize()
     addEventListener('resize', rs)
@@ -685,7 +702,7 @@ export function GraphView() {
   useEffect(() => {
     const t = setTimeout(() => g?.readColors(), 30)
     return () => clearTimeout(t)
-  }, [g, theme])
+  }, [g, theme, mode])
   useEffect(() => {
     if (view === 'graph') g?.resize()
     else sc?.hidePop()
@@ -740,11 +757,6 @@ export function GraphView() {
         role="img"
         aria-label={`Neo4j-style graph of ${data.concepts.length} AI engineering concepts, their ${data.cats.length} chapters, the pages they cite and the websites those pages are on. Use the Table view for an accessible list of every concept.`}
       />
-      {wait && (
-        <p className={cx(s.loading, 'glass thick')} role="status">
-          Loading the graph from Neo4j
-        </p>
-      )}
       {sc && <Sidebar sc={sc} cats={data.cats} kind={g!.kind} at={sc.model.at} />}
       {sc && showProps && <Props sc={sc} />}
       {sc && path && <PathCard sc={sc} />}

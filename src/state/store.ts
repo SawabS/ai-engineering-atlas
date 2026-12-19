@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import type { Category, Concept } from '../data/types'
+import { applyTheme, readTheme, type Mode, type ThemeId } from './theme'
 
 export type View = 'graph' | 'table' | 'read'
-export type Theme = 'dark' | 'light'
+export type { Mode, ThemeId } from './theme'
 export type NavTab = 'page' | 'chap'
 
 export type PaneState =
@@ -37,20 +38,16 @@ export interface UIState {
   palette: { open: boolean; tab: NavTab; focus?: boolean; nonce: number }
   aboutOpen: boolean
   moreOpen: boolean
-  theme: Theme
+  /** the theme menu in the top bar */
+  themeOpen: boolean
+  theme: ThemeId
+  mode: Mode
   introMin: boolean
   toasts: { id: number; text: string }[]
   /** scroll the document after the next render (route changes); `resume` restores the chapter's last position */
   scroll: ({ to: 'top' } | { to: 'concept'; slug: string } | { to: 'resume'; chapter: string }) & { n: number } | null
 }
 
-const readTheme = (): Theme => {
-  try {
-    return (document.documentElement.dataset.theme as Theme) || (localStorage.getItem('atlas-theme') as Theme) || 'dark'
-  } catch {
-    return 'dark'
-  }
-}
 const readIntro = () => {
   try {
     return localStorage.getItem('atlas-intro') === 'min' || innerWidth <= 860
@@ -68,7 +65,8 @@ let state: UIState = {
   palette: { open: false, tab: 'chap', nonce: 0 },
   aboutOpen: false,
   moreOpen: false,
-  theme: readTheme() === 'light' ? 'light' : 'dark',
+  themeOpen: false,
+  ...readTheme(),
   introMin: readIntro(),
   toasts: [],
   scroll: null,
@@ -143,14 +141,12 @@ export function closePalette() {
   setState((s) => ({ palette: { ...s.palette, open: false } }))
 }
 
-export function setTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme
-  try {
-    localStorage.setItem('atlas-theme', theme)
-  } catch {
-    /* storage can be blocked */
-  }
-  setState({ theme })
+/** Change the theme family, the mode, or both; the other keeps its current value. */
+export function setTheme(next: { theme?: ThemeId; mode?: Mode }) {
+  const theme = next.theme ?? state.theme
+  const mode = next.mode ?? state.mode
+  applyTheme(theme, mode)
+  setState({ theme, mode })
 }
 
 export function setIntroMin(min: boolean) {

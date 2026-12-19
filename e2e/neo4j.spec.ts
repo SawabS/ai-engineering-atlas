@@ -116,9 +116,9 @@ test.describe('Neo4j graph', () => {
   })
 })
 
-for (const theme of ['dark', 'light'] as const)
-  test.describe(`Neo4j graph accessibility, ${theme}`, () => {
-    test.use({ theme })
+for (const mode of ['dark', 'light'] as const)
+  test.describe(`Neo4j graph accessibility, ${mode}`, () => {
+    test.use({ mode })
     test('no axe violations, with the properties panel and a menu open', async ({ open, page, hasTouch }) => {
       await withNeo4j(page)
       await open('graph')

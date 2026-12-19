@@ -1,18 +1,19 @@
 import { useSyncExternalStore } from 'react'
+import cats from '../../data/categories.json'
+import concepts from '../../data/concepts_final.json'
 import { buildAtlas } from './model'
 import type { Atlas, Favicons, RawCategory, RawConcept } from './types'
 
 /**
- * The knowledge base is loaded as static JSON straight from data/ (the pipeline's source of truth).
- * Each dynamic import becomes its own chunk, so favicons (about 230 KB) never block first paint.
+ * The knowledge base is static JSON straight from data/ (the pipeline's source of truth). It is imported
+ * statically into its own chunk (vite.config.ts), so index.html preloads it alongside the app code instead
+ * of asking for it only after the app has started. Favicons (about 230 KB) stay a dynamic import that
+ * never blocks first paint.
  */
 let atlasPromise: Promise<Atlas> | null = null
 export function loadAtlas(): Promise<Atlas> {
-  atlasPromise ??= Promise.all([
-    import('../../data/categories.json'),
-    import('../../data/concepts_final.json'),
-  ]).then(([cats, concepts]) =>
-    buildAtlas(cats.default as unknown as RawCategory[], concepts.default as unknown as RawConcept[]),
+  atlasPromise ??= Promise.resolve().then(() =>
+    buildAtlas(cats as unknown as RawCategory[], concepts as unknown as RawConcept[]),
   )
   return atlasPromise
 }
