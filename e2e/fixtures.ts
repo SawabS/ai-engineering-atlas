@@ -1,6 +1,8 @@
 import { test as base, expect, type Page } from '@playwright/test'
 
-export type Theme = 'dark' | 'light'
+export type Mode = 'dark' | 'light'
+export type Family = 'tokyo-night' | 'winter-is-coming' | 'github'
+export const FAMILIES: Family[] = ['tokyo-night', 'winter-is-coming', 'github']
 
 interface AtlasWindow {
   __atlas: {
@@ -17,8 +19,9 @@ interface AtlasWindow {
  * Every test fails on any console error or uncaught exception, and never touches the network
  * beyond the preview server (fonts are blocked, so system fonts render).
  */
-export const test = base.extend<{ theme: Theme; errors: string[]; open: (hash?: string) => Promise<Page> }>({
-  theme: ['dark', { option: true }],
+export const test = base.extend<{ mode: Mode; family: Family; errors: string[]; open: (hash?: string) => Promise<Page> }>({
+  mode: ['dark', { option: true }],
+  family: ['tokyo-night', { option: true }],
   errors: [
     async ({ page, baseURL }, use) => {
       const errors: string[] = []
@@ -36,17 +39,21 @@ export const test = base.extend<{ theme: Theme; errors: string[]; open: (hash?: 
     },
     { auto: true },
   ],
-  open: async ({ page, theme, errors, baseURL }, use) => {
+  open: async ({ page, mode, family, errors, baseURL }, use) => {
     void errors
     const origin = new URL(baseURL!).origin
     await page.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()))
-    await page.addInitScript((t) => {
-      try {
-        localStorage.setItem('atlas-theme', t)
-      } catch {
-        /* blocked storage */
-      }
-    }, theme)
+    await page.addInitScript(
+      ([f, m]) => {
+        try {
+          localStorage.setItem('atlas-theme', f)
+          localStorage.setItem('atlas-mode', m)
+        } catch {
+          /* blocked storage */
+        }
+      },
+      [family, mode],
+    )
     await use(async (hash = '') => {
       await page.goto(hash ? '#' + hash.replace(/^#/, '') : './')
       await expect(page.locator('#openSearch')).toBeVisible()

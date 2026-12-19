@@ -24,11 +24,13 @@ jobs:
         run: npm run typecheck
       - name: Build
         run: npm run build
+      - name: Theme palettes are current and pass WCAG AA
+        run: python3 scripts/themes/build.py --check
       - name: Data pipeline still builds v1
         run: python3 scripts/build.py && git diff --exit-code -- data/categories.json
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Playwright (320, 390, 820, 1440; dark, light, reduced motion; axe)
+      - name: Playwright (320, 390, 820, 1440; 3 themes x light, dark; reduced motion; axe)
         run: npx playwright test
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}

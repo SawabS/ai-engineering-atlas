@@ -7,6 +7,7 @@ import { startLight } from './motion/light'
 import { still } from './motion/spring'
 import { useAtlas } from './state/atlas'
 import { readPos } from './state/progress'
+import { applyTheme } from './state/theme'
 import { applyRoute, go } from './state/router'
 import { closePane, getState, openPalette, setState, toast, useUI } from './state/store'
 import { GraphView } from './views/GraphView'
@@ -18,6 +19,12 @@ export function App() {
   const view = useUI((s) => s.view)
   const scroll = useUI((s) => s.scroll)
   const toasts = useUI((s) => s.toasts)
+
+  // the head script already set the theme; this stores it in the current format and sets the browser's theme colour
+  useLayoutEffect(() => {
+    const { theme, mode } = getState()
+    applyTheme(theme, mode)
+  }, [])
 
   // routing: hash routes from v1
   useEffect(() => {
@@ -78,7 +85,7 @@ export function App() {
         return
       }
       if (e.key === 'Escape' && !dialogOpen) {
-        setState({ moreOpen: false })
+        setState({ moreOpen: false, themeOpen: false })
         closePane()
         return
       }

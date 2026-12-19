@@ -35,6 +35,18 @@ An interactive knowledge base of 264 AI engineering concepts in nine chapters, f
 
 **Read** presents one chapter per page, with a table-of-contents rail, a scroll-progress capsule you can drag, reading time per section, a remembered position per chapter and a navigator sheet on phones.
 
+## Themes
+
+Three official open-source themes, each in light and dark, picked from the top bar (the theme menu shows each theme's own icon; the sun/moon button flips light and dark):
+
+| Theme | Light | Dark | Source |
+| :--- | :--- | :--- | :--- |
+| Tokyo Night (default) | Tokyo Night Light | Tokyo Night | [tokyo-night-vscode-theme](https://github.com/tokyo-night/tokyo-night-vscode-theme) |
+| Winter is Coming | Winter is Coming Light | Winter is Coming Dark Blue | [vscode-winteriscoming](https://github.com/johnpapa/vscode-winteriscoming) |
+| GitHub | GitHub Light Default | GitHub Dark Default | [github-vscode-theme](https://github.com/primer/github-vscode-theme), [Primer primitives](https://github.com/primer/primitives) |
+
+Colours are semantic CSS custom properties (`--bg-base`, `--bg-surface`, `--text-primary`, `--accent-primary`, `--status-danger`, ...) set on `<html data-theme data-mode>`. `src/styles/themes.css` is generated: `scripts/themes/palettes.py` lists the exact hex values from each theme's files, and `python3 scripts/themes/build.py` writes the CSS after checking WCAG AA for every text colour on every background (the few values it had to adjust are marked in the CSS). The choice is saved in `localStorage` and applied by an inline script before first paint, the first visit follows the system's light or dark setting, and the favicon follows the theme. The theme icons in `public/themes` are the projects' own (Tokyo Night and Winter is Coming are MIT, licences alongside; the GitHub mark is from [Primer Octicons](https://github.com/primer/octicons)).
+
 ## Chapters
 
 | Chapter | Concepts | Source links |
