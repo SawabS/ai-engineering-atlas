@@ -2,17 +2,17 @@
   <a href="https://sawabs.github.io/ai-engineering-atlas/">
     <picture>
       <source media="(prefers-color-scheme: light)" srcset=".github/assets/cover-light.svg">
-      <img src=".github/assets/cover-dark.svg" alt="AI Engineering Atlas: 264 concepts in nine chapters, drawn as a graph" width="100%">
+      <img src=".github/assets/cover-dark.svg" alt="AI Engineering Atlas, winter edition: 264 concepts in nine chapters, drawn as a graph under falling snow" width="100%">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://sawabs.github.io/ai-engineering-atlas/"><img alt="Live demo" src="https://img.shields.io/badge/live-demo-4A7340"></a>
+  <a href="https://sawabs.github.io/ai-engineering-atlas/"><img alt="Live demo" src="https://img.shields.io/badge/live-demo-219fd5"></a>
   <a href="https://github.com/SawabS/ai-engineering-atlas/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/SawabS/ai-engineering-atlas/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB">
-  <a href="CONTRIBUTING.md"><img alt="Contributions welcome" src="https://img.shields.io/badge/contributions-welcome-A65A33"></a>
+  <a href="CONTRIBUTING.md"><img alt="Contributions welcome" src="https://img.shields.io/badge/contributions-welcome-c792ea"></a>
 </p>
 
 # AI Engineering Atlas
@@ -21,11 +21,11 @@ An interactive knowledge base of 264 AI engineering concepts in nine chapters, f
 
 **[Open the atlas](https://sawabs.github.io/ai-engineering-atlas/)**
 
-![The graph view: every concept, source page and website on one canvas](.github/assets/graph.webp)
+![The graph view in Winter is Coming Dark Blue: every concept, source page and website on one canvas](.github/assets/graph.webp)
 
 | Read | Table |
 | :---: | :---: |
-| ![The reader, light theme](.github/assets/read.webp) | ![The sortable table](.github/assets/table.webp) |
+| ![The reader in Winter is Coming Light](.github/assets/read.webp) | ![The sortable table in Winter is Coming Dark Blue](.github/assets/table.webp) |
 
 ## Three ways in
 
