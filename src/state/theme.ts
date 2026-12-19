@@ -62,9 +62,17 @@ export function readTheme(): { theme: ThemeId; mode: Mode } {
   return { theme: isTheme(theme) ? theme : DEFAULT_THEME, mode: mode as Mode }
 }
 
-/** Put a theme and mode on the page: attributes, storage, favicon and the browser's theme colour. */
+let settle = 0
+/**
+ * Put a theme and mode on the page: attributes, storage, favicon and the browser's theme colour.
+ * The switch is immediate. For the frame it lands in, CSS transitions are off (html[data-switching]),
+ * so dozens of buttons and panels do not each animate their colours; the browser colour, which needs
+ * a style read, waits until after that frame is painted.
+ */
 export function applyTheme(theme: ThemeId, mode: Mode) {
   const root = document.documentElement
+  if (root.dataset.theme === theme && root.dataset.mode === mode && document.querySelector('link#favicon[data-set]')) return
+  root.setAttribute('data-switching', '')
   root.dataset.theme = theme
   root.dataset.mode = mode
   try {
@@ -82,7 +90,14 @@ export function applyTheme(theme: ThemeId, mode: Mode) {
     document.head.append(link)
   }
   link.type = href.endsWith('.svg') ? 'image/svg+xml' : 'image/png'
-  link.href = href
-  const meta = document.querySelector<HTMLMetaElement>('meta[name=theme-color]')
-  if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg-base').trim()
+  if (link.getAttribute('href') !== href) link.href = href
+  link.setAttribute('data-set', '')
+  cancelAnimationFrame(settle)
+  settle = requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      root.removeAttribute('data-switching')
+      const meta = document.querySelector<HTMLMetaElement>('meta[name=theme-color]')
+      if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg-base').trim()
+    }),
+  )
 }

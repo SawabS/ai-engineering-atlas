@@ -83,7 +83,6 @@ code{font-size:.9em;padding:1px 5px;border-radius:6px;background:var(--code-bg);
 .sunmoon .cut{transform:translate(15px,-13px);transition:transform .6s var(--ease)}
 .sunmoon .rays{stroke:currentColor;stroke-width:1.9;stroke-linecap:round;transform-origin:12px 12px;transition:transform .6s var(--ease),opacity .42s var(--ease)}
 [data-now=dark] .sunmoon .disc{transform:scale(1)}[data-now=dark] .sunmoon .cut{transform:translate(4.6px,-3.6px)}[data-now=dark] .sunmoon .rays{transform:rotate(-70deg) scale(.4);opacity:0}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){z-index:1}
 @keyframes fade{from{opacity:0}}
 .scrim{position:fixed;inset:0;z-index:45;background:var(--scrim);animation:fade .3s var(--ease)}
 /* dialogs (navigator, about) */

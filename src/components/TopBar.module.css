@@ -64,8 +64,8 @@
 
 /* More menu */
 .menu{position:fixed;z-index:80;top:calc(var(--top) + var(--bar-h) + 10px);inset-inline-end:var(--gap);width:min(280px,calc(100vw - 2*var(--gap)));padding:8px;border-radius:24px;display:grid;gap:2px;background:var(--glass-solid);border:1px solid var(--glass-edge);box-shadow:0 24px 60px var(--glass-shade),0 2px 6px var(--glass-shade);transform-origin:calc(100% - 24px) -8px}
-.menu:not([hidden]){animation:pop .36s var(--ease)}
-@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.9)}}
+.menu:not([hidden]){animation:pop .14s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.97)}}
 .mi{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:16px;background:none;color:var(--text-primary);font-weight:600;font-size:15px;text-align:start;cursor:pointer}
 .mi:hover,.mi:focus-visible{background:var(--glass-press)}.mi .mt{flex:1}.mi .mv{font-weight:500;color:var(--text-muted);font-size:14px}
 .mi :global(.i),.mi :global(.sunmoon){width:20px;height:20px;color:var(--text-secondary)}
@@ -80,9 +80,9 @@
 :global(html:not([data-view=graph])[data-scrolled]) .edgefx.top{opacity:1}
 @media (max-width:860px){:global(html:not([data-view=graph])) .edgefx.bot{opacity:1}}
 @media (max-width:680px){:global(html[data-pane]) .edgefx.bot{display:none}}
-/* the sun/moon morph keeps pace with the unhurried theme reveal (src/motion/theme.ts) */
-.themeBtn :global(.sunmoon) :global(.disc),.themeBtn :global(.sunmoon) :global(.cut),.mi :global(.sunmoon) :global(.disc),.mi :global(.sunmoon) :global(.cut){transition-duration:.95s;transition-timing-function:cubic-bezier(.45,0,.15,1)}
-.themeBtn :global(.sunmoon) :global(.rays),.mi :global(.sunmoon) :global(.rays){transition-duration:.95s,.7s;transition-timing-function:cubic-bezier(.45,0,.15,1)}
+/* the sun/moon morph is quick: the page has already switched when it starts */
+.themeBtn :global(.sunmoon) :global(.disc),.themeBtn :global(.sunmoon) :global(.cut),.mi :global(.sunmoon) :global(.disc),.mi :global(.sunmoon) :global(.cut){transition-duration:.32s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+.themeBtn :global(.sunmoon) :global(.rays),.mi :global(.sunmoon) :global(.rays){transition-duration:.32s,.24s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 
 /* actions: theme picker (official icon), light/dark, about */
 .acts{gap:2px}
@@ -94,13 +94,8 @@
 @media (max-width:1080px){.pickLbl{display:none}}
 /* theme menu */
 .tmenu{width:min(260px,calc(100vw - 2*var(--gap)))}
-.mh{font:600 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);padding:8px 14px 4px}
+.mi:active{background:var(--press)}
 .mi[aria-checked=true]{background:var(--press)}
 .check{width:18px;height:18px;flex:none;border-radius:50%;border:1.5px solid var(--border-strong)}
 .mi[aria-checked=true] .check{border:5px solid var(--accent-emphasis);background:var(--text-on-accent)}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:2px 4px 4px}
-.mode{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--border-subtle);border-radius:14px;background:none;color:var(--text-primary);font-weight:600;font-size:14px;cursor:pointer}
-.mode:hover,.mode:focus-visible{background:var(--glass-press)}
-.mode[aria-checked=true]{background:var(--accent-emphasis);border-color:var(--accent-emphasis);color:var(--text-on-accent)}
-.mode :global(.sunmoon){width:18px;height:18px}
 @media (pointer:coarse){.sbtn{min-height:44px}}

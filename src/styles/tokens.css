@@ -37,6 +37,10 @@
 }
 :root[data-mode=light]{--shadow-k:14%;--mesh:6%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* a theme switch lands in one frame: nothing eases its colours in (src/state/theme.ts) */
+html[data-switching] *,html[data-switching] *::before,html[data-switching] *::after{transition:none!important}
+/* taps act at once: no double-tap zoom wait on controls */
+button,a,[role=menuitemradio],[role=menuitem]{touch-action:manipulation}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{font-family:var(--font);color:var(--text-primary);background:var(--bg-base);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 40px)}
 body{margin:0;min-height:100dvh;font-size:15px;line-height:1.5;overflow-x:clip;

@@ -21,7 +21,7 @@ import {
 } from '../graph/scene'
 import { graphRef, type AtlasGraph } from '../graph/types'
 import { useAtlas } from '../state/atlas'
-import { clearPath, getState, openConcept, openHub, openSite, openSource, pickPathEnd, setPathResult, startPath, toast, useUI } from '../state/store'
+import { clearPath, getState, subscribe, openConcept, openHub, openSite, openSource, pickPathEnd, setPathResult, startPath, toast, useUI } from '../state/store'
 import s from './GraphView.module.css'
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
@@ -582,8 +582,6 @@ function PathCard({ sc }: { sc: Scene }) {
 export function GraphView() {
   const { data } = useAtlas()
   const view = useUI((st) => st.view)
-  const theme = useUI((st) => st.theme)
-  const mode = useUI((st) => st.mode)
   const pane = useUI((st) => st.pane)
   const path = useUI((st) => st.path)
   const cv = useRef<HTMLCanvasElement>(null)
@@ -698,11 +696,24 @@ export function GraphView() {
   useEffect(() => {
     if (g?.scene.settled) requestAnimationFrame(() => g.fit())
   }, [g])
-  // the theme switch changes every light-dark() colour the canvas uses
+  // a theme or mode switch changes every colour the canvas reads; it redraws in the frame after the page
+  // has painted the new theme, and the React tree around it does not re-render at all
   useEffect(() => {
-    const t = setTimeout(() => g?.readColors(), 30)
-    return () => clearTimeout(t)
-  }, [g, theme, mode])
+    if (!g) return
+    let last = getState().theme + getState().mode
+    let raf = 0
+    const un = subscribe(() => {
+      const now = getState().theme + getState().mode
+      if (now === last) return
+      last = now
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => g.readColors())
+    })
+    return () => {
+      un()
+      cancelAnimationFrame(raf)
+    }
+  }, [g])
   useEffect(() => {
     if (view === 'graph') g?.resize()
     else sc?.hidePop()
