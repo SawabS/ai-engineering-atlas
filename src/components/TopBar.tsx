@@ -4,7 +4,6 @@ import { go } from '../state/router'
 import { openPalette, setIntroMin, setState, setTheme, useUI, type Mode, type ThemeId, type View } from '../state/store'
 import { THEMES, themeInfo } from '../state/theme'
 import { still } from '../motion/spring'
-import { spreadTheme } from '../motion/theme'
 import { Maker, Segmented, ThemeIcon } from './bits'
 import { Icon } from './Icon'
 import { LiquidFill } from './LiquidFill'
@@ -144,7 +143,7 @@ export function TopBar() {
             id="themeBtn"
             data-now={now}
             aria-label={modeLabel}
-            onClick={() => spreadTheme(themeBtn.current, () => setTheme({ mode: now === 'dark' ? 'light' : 'dark' }))}
+            onClick={() => setTheme({ mode: now === 'dark' ? 'light' : 'dark' })}
           >
             <ThemeIcon />
           </button>
@@ -210,58 +209,36 @@ function useMenu(open: boolean, close: () => void, btnId: string, ref: RefObject
   }
 }
 
-/** The theme picker: three official themes with their icons, and light or dark. */
+/** The theme picker: the three official themes with their icons. Light or dark stays on the sun/moon
+ *  button; a theme keeps whichever mode is on. A pick applies at once and closes the menu. */
 function ThemeMenu({ theme, mode }: { theme: ThemeId; mode: Mode }) {
   const open = useUI((st) => st.themeOpen)
   const m = useRef<HTMLDivElement>(null)
   const close = () => setState({ themeOpen: false })
   const onKey = useMenu(open, close, 'themePick', m)
-  const pick = (el: HTMLElement, next: { theme?: ThemeId; mode?: Mode }) => spreadTheme(el, () => setTheme(next))
+  const pick = (id: ThemeId) => {
+    setTheme({ theme: id })
+    close()
+    // keyboard users land back on the button they opened the menu from
+    if (m.current?.contains(document.activeElement)) document.getElementById('themePick')?.focus({ preventScroll: true })
+  }
   return (
     <div className={cx(s.menu, s.tmenu)} id="themeMenu" role="menu" aria-label="Theme" hidden={!open} ref={m} onKeyDown={onKey}>
-      <div role="group" aria-labelledby="themeMenuH">
-        <p className={s.mh} id="themeMenuH">
-          Theme
-        </p>
-        {THEMES.map((t) => (
-          <button
-            key={t.id}
-            className={s.mi}
-            role="menuitemradio"
-            aria-checked={t.id === theme}
-            type="button"
-            data-theme-id={t.id}
-            onClick={(e) => pick(e.currentTarget, { theme: t.id })}
-          >
-            <img className={s.ticon} src={t.icon[mode]} alt="" width={20} height={20} />
-            <span className={s.mt}>{t.label}</span>
-            <span className={s.check} aria-hidden="true" />
-          </button>
-        ))}
-      </div>
-      <div className={s.msep} role="separator" />
-      <div role="group" aria-labelledby="modeMenuH">
-        <p className={s.mh} id="modeMenuH">
-          Mode
-        </p>
-        <div className={s.modes}>
-          {(['light', 'dark'] as const).map((md) => (
-            <button
-              key={md}
-              className={s.mode}
-              role="menuitemradio"
-              aria-checked={md === mode}
-              type="button"
-              data-mode-id={md}
-              data-now={md}
-              onClick={(e) => pick(e.currentTarget, { mode: md })}
-            >
-              <ThemeIcon />
-              {md === 'light' ? 'Light' : 'Dark'}
-            </button>
-          ))}
-        </div>
-      </div>
+      {THEMES.map((t) => (
+        <button
+          key={t.id}
+          className={s.mi}
+          role="menuitemradio"
+          aria-checked={t.id === theme}
+          type="button"
+          data-theme-id={t.id}
+          onClick={() => pick(t.id)}
+        >
+          <img className={s.ticon} src={t.icon[mode]} alt="" width={20} height={20} />
+          <span className={s.mt}>{t.label}</span>
+          <span className={s.check} aria-hidden="true" />
+        </button>
+      ))}
     </div>
   )
 }

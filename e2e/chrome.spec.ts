@@ -26,25 +26,29 @@ test.describe('chrome', () => {
     await tap('#themePick')
     const menu = page.locator('#themeMenu')
     await expect(menu).toBeVisible()
-    await expect(menu.getByRole('menuitemradio')).toHaveCount(5)
+    // only the three themes: light and dark live on the sun/moon button, not in this menu
+    await expect(menu.getByRole('menuitemradio')).toHaveCount(3)
+    await expect(menu).not.toContainText('Light')
     for (const [id, icon] of [['tokyo-night', 'tokyo-night.svg'], ['winter-is-coming', 'winter-is-coming-64.png'], ['github', 'github-dark.svg']])
       await expect(menu.locator(`[data-theme-id=${id}] img`)).toHaveAttribute('src', new RegExp(icon + '$'))
     await expect(menu.locator('[data-theme-id=tokyo-night]')).toHaveAttribute('aria-checked', 'true')
+    // a pick applies at once, keeps the mode, and closes the menu
     await tap('#themeMenu [data-theme-id=github]')
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'github')
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark')
+    await expect(menu).toBeHidden()
+    await expect(page.locator('#themePick')).toHaveAccessibleName('Theme: GitHub')
     await expect(page.locator('#favicon')).toHaveAttribute('href', /themes\/github-dark\.svg$/)
-    // mode is independent of the theme
-    await tap('#themeMenu [data-mode-id=light]')
+    // the theme adapts to the mode set on the bar
+    await tap('#themeBtn')
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'github')
     await expect(page.locator('html')).toHaveAttribute('data-mode', 'light')
     await expect(page.locator('#favicon')).toHaveAttribute('href', /themes\/github-light\.svg$/)
     expect(await page.evaluate(() => [localStorage.getItem('atlas-theme'), localStorage.getItem('atlas-mode')])).toEqual(['github', 'light'])
-    await page.keyboard.press('Escape')
-    await expect(menu).toBeHidden()
-    // the canvas reads the new colours: its background is GitHub Light's page colour
     const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg-base').trim())
     expect(bg).toBe('#f6f8fa')
+    // nothing is left mid-transition
+    await expect(page.locator('html')).not.toHaveAttribute('data-switching', '')
   })
 
   test('theme menu works from the keyboard', async ({ open, page, hasTouch }) => {
@@ -58,6 +62,8 @@ test.describe('chrome', () => {
     await page.keyboard.press('Enter')
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'winter-is-coming')
     await expect(page.locator('#favicon')).toHaveAttribute('href', /winter-is-coming-64\.png$/)
+    await expect(page.locator('#themeMenu')).toBeHidden()
+    await expect(page.locator('#themePick')).toBeFocused()
   })
 
   test('the saved theme is on the page before any app code runs (no flash)', async ({ page, baseURL }) => {
