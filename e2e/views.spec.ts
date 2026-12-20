@@ -65,6 +65,6 @@ test('every source is an https link and the credit is present', async ({ open, p
     return hrefs.filter((h) => !h.startsWith('https://'))
   })
   expect(bad).toEqual([])
-  await expect(page.locator('#article footer a[href="https://github.com/SawabS"]')).toHaveText('@SawabS')
+  await expect(page.locator('#article footer a[href="https://github.com/SawabS"]')).toHaveText(/@SawabS$/)
   await expect(page.locator('#article footer')).toContainText('Designed and built by Sawab Sarkavri')
 })

@@ -1,15 +1,37 @@
-/* Reader: Medium/Notion-style chapter with chapter sidebar and a hover-line TOC rail. Ported from v1. */
-.view{max-width:1320px;margin-inline:auto;padding:calc(var(--bar-h) + 40px) 20px 120px;display:grid;grid-template-columns:250px minmax(0,1fr) 200px;gap:40px;align-items:start}
-.side{position:sticky;top:calc(var(--bar-h) + 2*var(--gap) + 12px);max-height:calc(100dvh - var(--bar-h) - 48px);overflow:auto;display:grid;gap:14px;padding:14px;border-radius:var(--r);scrollbar-width:thin}
-.side nav{display:grid;gap:2px}
-.chap{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;color:var(--text-secondary);text-decoration:none;font-weight:600;font-size:14px;transition:background .2s var(--ease),color .2s var(--ease)}
+/* Reader: the chapter list is a compact sidebar attached to the article (split by a hairline, not a
+   floating card) that can be hidden; the article keeps a readable measure. Reading settings live on
+   <html>: data-noside (sidebar hidden), data-width (centre | full) and data-focus (focus reading). */
+.view{--sw:224px;max-width:1320px;margin-inline:auto;padding:calc(var(--bar-h) + 40px) 20px 120px;display:grid;grid-template-columns:var(--sw) minmax(0,1fr) 120px;gap:0 44px;align-items:start}
+:global(html[data-noside]) .view,:global(html[data-focus]) .view{grid-template-columns:120px minmax(0,1fr) 120px}
+:global(html[data-noside]) .article,:global(html[data-focus]) .article{grid-column:2}
+:global(html[data-width=full]) .view{max-width:none;padding-inline:28px}
+.side{position:sticky;top:calc(var(--top) + var(--bar-h) + 20px);height:calc(100dvh - var(--top) - var(--bar-h) - 36px);display:flex;flex-direction:column;gap:8px;padding:0 16px 4px 0;border-inline-end:1px solid var(--border-muted);min-height:0}
+.sideHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline-start:10px}
+.sideBtn{min-width:32px;min-height:32px;padding:0;color:var(--text-muted)}
+.sideBtn:hover{color:var(--text-primary)}
+.side nav{display:grid;gap:1px;align-content:start;overflow:auto;min-height:0;flex:1;scrollbar-width:thin;margin-inline-end:-6px;padding-inline-end:6px}
+.chap{display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 10px;border-radius:9px;color:var(--text-secondary);text-decoration:none;font-weight:550;font-size:13.5px;line-height:1.3;transition:background .2s var(--ease),color .2s var(--ease)}
 .chap:hover{background:var(--glass-press);color:var(--text-primary)}
-.chap[aria-current=page]{background:color-mix(in srgb,var(--k) 18%,transparent);color:var(--text-primary)}
-.chap .d{width:10px;height:10px;border-radius:50%;background:var(--k);justify-self:center}
-.chap .c{font:500 11.5px var(--font-mono);color:var(--text-muted);font-variant-numeric:tabular-nums}
-.legend2{display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--border-muted)}
-.legend2 div{display:flex;gap:8px;flex-wrap:wrap}
-.article{max-width:740px;width:100%;margin-inline:auto}
+.chap[aria-current=page]{background:color-mix(in srgb,var(--k) 14%,transparent);color:var(--text-primary);font-weight:650;box-shadow:inset 2px 0 0 var(--k)}
+.chap .d{width:8px;height:8px;border-radius:50%;background:var(--k);justify-self:center}
+.chap .c{font:500 11px var(--font-mono);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.sideFoot{display:grid;gap:10px;padding:12px 0 0 10px;border-top:1px solid var(--border-muted)}
+.sideFoot :global(.maker){font-size:12.5px}
+.legend2{display:flex;gap:6px;flex-wrap:wrap}
+/* with the sidebar hidden, one small button at the leading edge brings it back */
+.sideOpen{position:fixed;z-index:30;inset-inline-start:var(--gap);top:calc(var(--top) + var(--bar-h) + 20px);min-width:40px;min-height:40px;padding:0;background:var(--glass-thick);border:1px solid var(--glass-edge);color:var(--text-secondary);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.sideOpen:hover{color:var(--text-primary)}
+/* focus reading: one quiet way out, bottom corner */
+.exitFocus{position:fixed;z-index:30;inset-inline-start:var(--gap);bottom:var(--bot);gap:8px;min-height:38px;padding:0 12px;font-size:13px;color:var(--text-secondary);background:var(--glass-thick);border:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:.72;transition:opacity .2s var(--ease)}
+.exitFocus:hover,.exitFocus:focus-visible{opacity:1;color:var(--text-primary)}
+.exitFocus kbd{font-size:11px;color:var(--text-muted)}
+/* the measure: centred keeps lines near 68 characters (50-75 reads best; WCAG 1.4.8 asks for 80 or fewer);
+   full width lets the text fill the column, for readers who prefer it */
+.article{--measure:41rem;max-width:var(--measure);width:100%;margin-inline:auto}
+/* the book serif of light mode sets about a fifth more characters in the same width */
+:global(:root[data-mode=light]) .article{--measure:36rem}
+:global(html[data-width=full]) .article{max-width:none}
+
 .ahero{display:grid;gap:16px;padding-bottom:30px;margin-bottom:10px;border-bottom:1px solid var(--border-muted);animation:rise .6s var(--ease)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -79,7 +101,7 @@
 /* hidden titles take no taps (the article under them does); open, they belong to the rail */
 .lt{pointer-events:none}.rail[data-lens] .lt{pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.rail>span,.rail i,.lt{transition:none}}
-@media (max-width:1180px){.view{grid-template-columns:230px minmax(0,1fr)}}
+@media (max-width:1180px){.view{grid-template-columns:var(--sw) minmax(0,1fr);gap:0 36px}:global(html[data-noside]) .view,:global(html[data-focus]) .view{grid-template-columns:minmax(0,1fr)}:global(html[data-noside]) .article,:global(html[data-focus]) .article{grid-column:auto}}
 /* phones and tablets: the same rail, slimmer, right at the edge; slide a finger along it */
 @media (max-width:860px){
   .rail{--col:34px;inset-inline-end:2px;padding:10px 2px 10px 14px}
@@ -88,8 +110,8 @@
   .rail{top:calc(50% + (var(--bar-h) - 72px) / 2)}
 }
 @media (max-width:860px){
-  .view{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--bar-h) + 32px);padding-bottom:200px;gap:0}
-  .side{display:none}
+  .view,:global(html[data-noside]) .view,:global(html[data-focus]) .view{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--bar-h) + 32px);padding-bottom:200px;gap:0}
+  .side,.sideOpen{display:none}
   .minimap{display:none}.browse{display:inline-flex;justify-self:start}
   .sum{font-size:17.5px}.body{font-size:16.5px}.intro2{font-size:16.5px}
 }

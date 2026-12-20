@@ -71,12 +71,13 @@ kbd{font:600 11px var(--font-mono);color:var(--text-muted);border:1px solid var(
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 code{font-size:.9em;padding:1px 5px;border-radius:6px;background:var(--code-bg);border:1px solid var(--border-subtle);overflow-wrap:anywhere}
 /* credit line and theme icon (shared) */
-.maker{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px;line-height:1.4;color:var(--text-muted)}
-.maker .gh{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px 0 9px;border-radius:999px;border:1px solid var(--glass-edge);background:var(--code-bg);color:var(--text-primary)!important;font-weight:600;text-decoration:none;transition:transform .3s var(--ease),background .2s var(--ease),border-color .2s var(--ease)}
-.maker .gh svg{width:16px;height:16px;fill:currentColor;flex:none}
-.maker .gh:hover{background:color-mix(in srgb,var(--accent-primary) 12%,var(--code-bg));border-color:color-mix(in srgb,var(--accent-primary) 45%,var(--glass-edge));transform:translateY(-1px)}
-.maker .gh:active{transform:scale(.97)}.maker .gh:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
-@media (pointer:coarse){.maker .gh{min-height:44px;padding-inline:14px 16px}}
+/* the credit reads as a sentence: the GitHub handle is an inline link with its mark, not a button */
+.maker{margin:0;font-size:13px;line-height:1.55;color:var(--text-muted);text-wrap:pretty}
+.maker b{color:var(--text-secondary);font-weight:600;white-space:nowrap}
+.maker .gh{display:inline;color:var(--text-primary);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;border-radius:4px;transition:color .2s var(--ease),text-decoration-color .2s var(--ease)}
+.maker .gh svg{width:1.05em;height:1.05em;fill:currentColor;vertical-align:-.17em;margin-inline-end:5px}
+.maker .gh:hover{color:var(--accent-primary);text-decoration-color:currentColor}
+.maker .gh:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
 .endcredit{margin-top:36px;padding-top:20px;border-top:1px solid var(--border-subtle);display:grid;gap:10px}
 .sunmoon{width:20px;height:20px;overflow:visible}
 .sunmoon .disc{fill:currentColor;transform-origin:12px 12px;transform:scale(.55);transition:transform .6s var(--ease)}

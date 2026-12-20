@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useSyncExternalStore, type KeyboardEvent, type RefObject } from 'react'
 import type { Category } from '../data/types'
 import { buzz } from '../motion/haptics'
-import { Liquid } from '../motion/liquid'
+import { Trace } from '../motion/trace'
 import { project, SPRING, SpringValue } from '../motion/spring'
 import { getState, type View } from '../state/store'
 import s from './TopBar.module.css'
@@ -23,13 +23,13 @@ const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - inne
 const scrollToP = (p: number, H: number) => window.scrollTo({ top: Math.round(clamp01(p) * H), behavior: 'instant' })
 
 /**
- * The capsule's liquid scroll-progress fill and its scrubber.
+ * The search field's scroll progress, traced along its border, and its scrubber.
  *
  * Drag horizontally anywhere on the capsule to scrub the chapter (8 px threshold, so a tap still
- * opens the navigator); release with velocity to glide. The slider (role="slider") is the thumb at
- * the liquid's edge: it takes the arrow keys, Home and End, and steps by section.
+ * opens the navigator); release with velocity to glide. The slider (role="slider") is the thumb under
+ * the light's head: it takes the arrow keys, Home and End, and steps by section.
  */
-export function LiquidFill({
+export function ScrollTrace({
   capsule,
   view,
   cat,
@@ -44,20 +44,20 @@ export function LiquidFill({
   const wrap = useRef<HTMLSpanElement>(null)
   const svg = useRef<SVGSVGElement>(null)
   const thumb = useRef<HTMLDivElement>(null)
-  const liquid = useRef<Liquid | null>(null)
+  const trace = useRef<Trace | null>(null)
   /** true while a scrub or its glide is moving the page: section changes then buzz */
   const gesture = useRef(false)
   const glide = useRef<SpringValue | null>(null)
   const gid = 'lq' + useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const reading = view === 'read' && !!cat
 
-  // the liquid itself: size from a ResizeObserver, level from scroll progress
+  // the trace itself: size from a ResizeObserver, level from scroll progress
   useEffect(() => {
     const w = wrap.current
     const v = svg.current
     if (!w || !v) return
-    const lq = new Liquid({ wrap: w, svg: v, thumb: thumb.current }, reduced)
-    liquid.current = lq
+    const lq = new Trace({ wrap: w, svg: v, thumb: thumb.current }, reduced)
+    trace.current = lq
     let H = maxScroll()
     const want = () => (view === 'graph' ? 0 : H > 8 ? clamp01(scrollY / H) : 0)
     const onScroll = () => lq.to(want(), scrollY)
@@ -75,7 +75,7 @@ export function LiquidFill({
       ro.disconnect()
       removeEventListener('scroll', onScroll)
       lq.stop()
-      liquid.current = null
+      trace.current = null
     }
   }, [view, reduced, cat])
 
@@ -200,34 +200,35 @@ export function LiquidFill({
   return (
     <>
       <span className={s.fillWrap} ref={wrap} id="fillwrap" aria-hidden="true">
-        <svg ref={svg} className={s.liquid} width="100%" height="100%">
+        <svg ref={svg} className={s.trace} width="100%" height="100%">
           <defs>
-            <linearGradient id={gid} data-lq="grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="40">
-              <stop offset="0" className={s.tintTop} />
-              <stop offset="1" className={s.tintDeep} />
-            </linearGradient>
-            {/* the edge: no line, the fill fades out over a few pixels; a glow stretches that fade forward */}
-            <linearGradient id={gid + 'f'} data-lq="feather" gradientUnits="userSpaceOnUse" x1="-14" y1="0" x2="0" y2="0">
-              <stop offset="0" stopColor="#fff" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-            <mask id={gid + 'm'} maskUnits="userSpaceOnUse" x="-9999" y="-50" width="20000" height="200">
-              <rect x="-9999" y="-50" width="20000" height="200" fill={`url(#${gid}f)`} />
-            </mask>
-            <linearGradient id={gid + 'a'} data-lq="ahead" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" className={s.glowCold} />
-              <stop offset=".55" className={s.glowHot} />
-              <stop offset="1" className={s.glowHot} />
-            </linearGradient>
+            {/* the glow behind each head: the stroke, blurred */}
+            <filter id={gid + 'b'} x="-50%" y="-200%" width="200%" height="500%">
+              <feGaussianBlur stdDeviation="2.4" />
+            </filter>
+            <radialGradient id={gid + 'h'}>
+              <stop offset="0" className={s.hotCore} />
+              <stop offset=".35" className={s.hotMid} />
+              <stop offset="1" className={s.hotEdge} />
+            </radialGradient>
           </defs>
-          <g data-lq="root" opacity="0">
-            {reduced ? (
-              <rect data-lq="flat" className={s.flat} x="0" y="0" width="0" height="0" />
-            ) : (
-              <g data-lq="front" mask={`url(#${gid}m)`}>
-                <rect data-lq="body" x="0" y="0" width="0" height="0" fill={`url(#${gid})`} />
-                <rect data-lq="glow" x="0" y="0" width="0" height="0" opacity="0" fill={`url(#${gid}a)`} />
-              </g>
+          {/* the whole border, faint, so the light reads as filling it */}
+          <g data-tr="root" opacity="0">
+            <path data-tr="track" data-side="t" className={s.track} />
+            <path data-tr="track" data-side="b" className={s.track} />
+            <path data-tr="line" data-side="t" className={s.line} />
+            <path data-tr="line" data-side="b" className={s.line} />
+            {!reduced && (
+              <>
+                <path data-tr="glow" data-side="t" className={s.glow} filter={`url(#${gid}b)`} opacity="0" />
+                <path data-tr="glow" data-side="b" className={s.glow} filter={`url(#${gid}b)`} opacity="0" />
+                {[0, 1].map((n) => (
+                  <g key={n} data-tr="head" opacity="0">
+                    <circle r="7" fill={`url(#${gid}h)`} />
+                    <circle r="1.6" className={s.spark} />
+                  </g>
+                ))}
+              </>
             )}
           </g>
         </svg>

@@ -8,7 +8,7 @@ import { tick } from '../motion/tick'
 import { useAtlas } from '../state/atlas'
 import { writePos, type ReadPos } from '../state/progress'
 import { showInGraph } from '../state/router'
-import { getState, openPalette, setState, toast, useUI } from '../state/store'
+import { getState, openPalette, setReading, setState, toast, useUI } from '../state/store'
 import s from './ReaderView.module.css'
 
 function copyLink(c: Concept) {
@@ -25,6 +25,8 @@ export function ReaderView() {
   const view = useUI((st) => st.view)
   const chapter = useUI((st) => st.chapter)
   const active = useUI((st) => st.active)
+  const side = useUI((st) => st.reading.side)
+  const focus = useUI((st) => st.reading.focus)
   const art = useRef<HTMLElement>(null)
   const k = chapter != null ? data.cats[chapter] : null
 
@@ -76,8 +78,25 @@ export function ReaderView() {
 
   return (
     <section id="v-read" className={s.view} aria-label="Reader" hidden={view !== 'read'}>
-      <aside className={`${s.side} glass thick`} id="side" aria-label="Chapters">
-        <p className="sh">Chapters</p>
+      <aside className={s.side} id="side" aria-label="Chapters" hidden={!side || focus}>
+        <div className={s.sideHead}>
+          <p className="sh">Chapters</p>
+          <button
+            className={`btn ${s.sideBtn}`}
+            type="button"
+            id="sideBtn"
+            aria-label="Hide chapters"
+            aria-expanded="true"
+            aria-controls="side"
+            title="Hide chapters"
+            onClick={() => {
+              setReading({ side: false })
+              requestAnimationFrame(() => document.getElementById('sideOpen')?.focus({ preventScroll: true }))
+            }}
+          >
+            <Icon name="side" />
+          </button>
+        </div>
         <nav id="chapnav" aria-label="Chapters">
           {data.cats.map((c) => (
             <a
@@ -93,16 +112,39 @@ export function ReaderView() {
             </a>
           ))}
         </nav>
-        <div className={s.legend2}>
-          <p className="sh">Levels</p>
-          <div>
+        <div className={s.sideFoot}>
+          <div className={s.legend2} aria-label="Levels" role="group">
             <LevelBadge level="F" />
             <LevelBadge level="C" />
             <LevelBadge level="A" />
           </div>
+          <Maker />
         </div>
-        <Maker />
       </aside>
+      {!side && !focus && (
+        <button
+          className={`btn ${s.sideOpen}`}
+          type="button"
+          id="sideOpen"
+          aria-label="Show chapters"
+          aria-expanded="false"
+          aria-controls="side"
+          title="Show chapters"
+          onClick={() => {
+            setReading({ side: true })
+            requestAnimationFrame(() => document.getElementById('sideBtn')?.focus({ preventScroll: true }))
+          }}
+        >
+          <Icon name="side" />
+        </button>
+      )}
+      {focus && (
+        <button className={`btn ${s.exitFocus}`} type="button" id="exitFocus" onClick={() => setReading({ focus: false })}>
+          <Icon name="exitfocus" />
+          Exit focus
+          <kbd>Esc</kbd>
+        </button>
+      )}
       <article className={s.article} id="article" ref={art} style={k ? kvars(k.i) : undefined}>
         {k && <Chapter k={k} cats={data.cats} />}
       </article>
