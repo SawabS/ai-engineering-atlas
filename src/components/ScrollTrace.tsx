@@ -1,7 +1,7 @@
-import { useEffect, useId, useRef, useSyncExternalStore, type KeyboardEvent, type RefObject } from 'react'
+import { useEffect, useRef, useSyncExternalStore, type KeyboardEvent, type RefObject } from 'react'
 import type { Category } from '../data/types'
 import { buzz } from '../motion/haptics'
-import { Trace } from '../motion/trace'
+import { Frost } from '../motion/frost'
 import { project, SPRING, SpringValue } from '../motion/spring'
 import { getState, type View } from '../state/store'
 import s from './TopBar.module.css'
@@ -23,11 +23,11 @@ const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - inne
 const scrollToP = (p: number, H: number) => window.scrollTo({ top: Math.round(clamp01(p) * H), behavior: 'instant' })
 
 /**
- * The search field's scroll progress, traced along its border, and its scrubber.
+ * The search field's scroll progress, as frost spreading through it, and its scrubber.
  *
  * Drag horizontally anywhere on the capsule to scrub the chapter (8 px threshold, so a tap still
- * opens the navigator); release with velocity to glide. The slider (role="slider") is the thumb under
- * the light's head: it takes the arrow keys, Home and End, and steps by section.
+ * opens the navigator); release with velocity to glide. The slider (role="slider") is the thumb at
+ * the frost's front: it takes the arrow keys, Home and End, and steps by section.
  */
 export function ScrollTrace({
   capsule,
@@ -42,28 +42,25 @@ export function ScrollTrace({
 }) {
   const reduced = useReducedMotion()
   const wrap = useRef<HTMLSpanElement>(null)
-  const svg = useRef<SVGSVGElement>(null)
   const thumb = useRef<HTMLDivElement>(null)
-  const trace = useRef<Trace | null>(null)
+  const trace = useRef<Frost | null>(null)
   /** true while a scrub or its glide is moving the page: section changes then buzz */
   const gesture = useRef(false)
   const glide = useRef<SpringValue | null>(null)
-  const gid = 'lq' + useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const reading = view === 'read' && !!cat
 
-  // the trace itself: size from a ResizeObserver, level from scroll progress
+  // the frost itself: size from a ResizeObserver, level from scroll progress
   useEffect(() => {
     const w = wrap.current
-    const v = svg.current
-    if (!w || !v) return
-    const lq = new Trace({ wrap: w, svg: v, thumb: thumb.current }, reduced)
+    if (!w) return
+    const lq = new Frost({ wrap: w, thumb: thumb.current }, reduced)
     trace.current = lq
     let H = maxScroll()
     const want = () => (view === 'graph' ? 0 : H > 8 ? clamp01(scrollY / H) : 0)
-    const onScroll = () => lq.to(want(), scrollY)
+    const onScroll = () => lq.to(want())
     const ro = new ResizeObserver(() => {
       const r = w.getBoundingClientRect()
-      lq.size(r.width, r.height)
+      lq.size(r.width)
       H = maxScroll()
       lq.to(want())
     })
@@ -199,39 +196,10 @@ export function ScrollTrace({
 
   return (
     <>
+      {/* decorative: the slider below carries the value for assistive technology */}
       <span className={s.fillWrap} ref={wrap} id="fillwrap" aria-hidden="true">
-        <svg ref={svg} className={s.trace} width="100%" height="100%">
-          <defs>
-            {/* the glow behind each head: the stroke, blurred */}
-            <filter id={gid + 'b'} x="-50%" y="-200%" width="200%" height="500%">
-              <feGaussianBlur stdDeviation="2.4" />
-            </filter>
-            <radialGradient id={gid + 'h'}>
-              <stop offset="0" className={s.hotCore} />
-              <stop offset=".35" className={s.hotMid} />
-              <stop offset="1" className={s.hotEdge} />
-            </radialGradient>
-          </defs>
-          {/* the whole border, faint, so the light reads as filling it */}
-          <g data-tr="root" opacity="0">
-            <path data-tr="track" data-side="t" className={s.track} />
-            <path data-tr="track" data-side="b" className={s.track} />
-            <path data-tr="line" data-side="t" className={s.line} />
-            <path data-tr="line" data-side="b" className={s.line} />
-            {!reduced && (
-              <>
-                <path data-tr="glow" data-side="t" className={s.glow} filter={`url(#${gid}b)`} opacity="0" />
-                <path data-tr="glow" data-side="b" className={s.glow} filter={`url(#${gid}b)`} opacity="0" />
-                {[0, 1].map((n) => (
-                  <g key={n} data-tr="head" opacity="0">
-                    <circle r="7" fill={`url(#${gid}h)`} />
-                    <circle r="1.6" className={s.spark} />
-                  </g>
-                ))}
-              </>
-            )}
-          </g>
-        </svg>
+        <span className={s.frost} data-fr="frost" />
+        <span className={s.pline} data-fr="line" />
       </span>
       {reading && (
         <div

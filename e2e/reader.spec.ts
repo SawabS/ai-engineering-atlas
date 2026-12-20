@@ -195,22 +195,32 @@ test.describe('search field progress', () => {
     await expect(slider).toBeFocused()
   })
 
-  test('the light glides along the border without wobbling, and stretches while scrolling', async ({ open, page }) => {
+  test('frost spreads with reading progress, glides without wobbling, and one line runs along the bottom', async ({ open, page }) => {
     await open('read-agents')
-    const glow = page.locator('#fillwrap [data-tr=glow]').first()
-    await expect(page.locator('#fillwrap [data-tr=line]')).toHaveCount(2)
-    await expect(page.locator('#fillwrap [data-tr=head]')).toHaveCount(2)
-    await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * 0.35))
-    // at rest the head keeps a short ember
-    await expect.poll(() => glow.getAttribute('data-tail'), { timeout: 4000 }).toBe('14.00')
-    const rest = Number(await glow.getAttribute('opacity'))
-    // a momentum fling, one scroll per frame, sampling the light as it goes
+    await expect(page.locator('#fillwrap [data-fr=frost]')).toHaveCount(1)
+    await expect(page.locator('#fillwrap [data-fr=line]')).toHaveCount(1)
+    const read = () =>
+      page.evaluate(() => {
+        const wrap = document.getElementById('fillwrap')!
+        const line = wrap.querySelector<HTMLElement>('[data-fr=line]')!
+        const frost = wrap.querySelector<HTMLElement>('[data-fr=frost]')!
+        return {
+          p: Number(wrap.style.getPropertyValue('--p')),
+          want: scrollY / (document.documentElement.scrollHeight - innerHeight),
+          // the line's drawn length is its scaleX
+          line: new DOMMatrix(getComputedStyle(line).transform).a,
+          frost: Number(getComputedStyle(frost).opacity),
+        }
+      })
+    await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * 0.2))
+    await expect.poll(async () => { const r = await read(); return Math.abs(r.p - r.want) }).toBeLessThan(0.002)
+    const early = await read()
+    // a momentum fling, one scroll per frame, sampling the level as it goes
     const frames = await page.evaluate(
       () =>
-        new Promise<{ p: number; t: number; o: number }[]>((res) => {
-          const out: { p: number; t: number; o: number }[] = []
+        new Promise<number[]>((res) => {
+          const out: number[] = []
           const wrap = document.getElementById('fillwrap')!
-          const g = wrap.querySelector('[data-tr=glow]')!
           let v = 2600
           let y = scrollY
           let last = performance.now()
@@ -219,38 +229,24 @@ test.describe('search field progress', () => {
             v *= Math.pow(0.998, t - last)
             last = t
             scrollTo(0, y)
-            out.push({ p: Number(wrap.style.getPropertyValue('--p')), t: Number(g.getAttribute('data-tail')), o: Number(g.getAttribute('opacity')) })
+            out.push(Number(wrap.style.getPropertyValue('--p')))
             if (v > 300) requestAnimationFrame(step)
             else res(out)
           }
           requestAnimationFrame(step)
         }),
     )
-    // the glow behind the head stretches and brightens with speed
-    expect(Math.max(...frames.map((f) => f.t))).toBeGreaterThan(30)
-    expect(Math.max(...frames.map((f) => f.o))).toBeGreaterThan(rest + 0.1)
-    // the level only ever moves forward while the page does: no slosh
-    for (let i = 1; i < frames.length; i++) expect(frames[i].p).toBeGreaterThanOrEqual(frames[i - 1].p - 1e-4)
-    // once the page stops, the glow settles back
-    await expect.poll(() => glow.getAttribute('data-tail'), { timeout: 4000 }).toBe('14.00')
-    // scrolling back up never pushes light backwards
+    // the level only ever moves forward while the page does: no slosh. A sub-pixel dip (under 0.1% of
+    // the field) is allowed: the page can grow a little while it loads, which shifts the ratio
+    for (let i = 1; i < frames.length; i++) expect(frames[i]).toBeGreaterThanOrEqual(frames[i - 1] - 1e-3)
+    await expect.poll(async () => { const r = await read(); return Math.abs(r.p - r.want) }).toBeLessThan(0.002)
+    const late = await read()
+    // the line is as long as the progress, and the frost is harder the further you read
+    expect(Math.abs(late.line - late.p)).toBeLessThan(0.01)
+    expect(late.frost).toBeGreaterThan(early.frost)
+    // scrolling back up draws it back
     await page.evaluate(() => scrollBy(0, -900))
-    await page.waitForTimeout(120)
-    expect(await glow.getAttribute('data-tail')).toBe('14.00')
-    await expect
-      .poll(() =>
-        page.evaluate(() =>
-          Math.abs(Number(document.getElementById('fillwrap')!.style.getPropertyValue('--p')) - scrollY / (document.documentElement.scrollHeight - innerHeight)),
-        ),
-      )
-      .toBeLessThan(0.002)
-    // the strokes are drawn as far as the progress: half way, half the border
-    const drawn = await page.evaluate(() => {
-      const l = document.querySelector<SVGPathElement>('#fillwrap [data-tr=line]')!
-      return parseFloat(l.style.strokeDasharray) / l.getTotalLength()
-    })
-    const p = await page.evaluate(() => Number(document.getElementById('fillwrap')!.style.getPropertyValue('--p')))
-    expect(Math.abs(drawn - p)).toBeLessThan(0.01)
+    await expect.poll(async () => { const r = await read(); return Math.abs(r.p - r.want) }).toBeLessThan(0.002)
   })
 
   test('the graph shows no fill and the table fills with progress', async ({ open, page }) => {
@@ -266,11 +262,9 @@ test.describe('search field progress', () => {
 
   test.describe('reduced motion', () => {
     test.use({ reducedMotion: 'reduce' })
-    test('a plain border stroke with no glow and no animation', async ({ open, page }) => {
+    test('the frost jumps to the progress with no animation', async ({ open, page }) => {
       await open('read-evals')
-      await expect(page.locator('#fillwrap [data-tr=line]')).toHaveCount(2)
-      await expect(page.locator('#fillwrap [data-tr=glow]')).toHaveCount(0)
-      await expect(page.locator('#fillwrap [data-tr=head]')).toHaveCount(0)
+      await expect(page.locator('#fillwrap [data-fr=frost]')).toHaveCount(1)
       await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2))
       // no spring: the level is already at the scroll position
       const [lvl, want] = await page.evaluate(

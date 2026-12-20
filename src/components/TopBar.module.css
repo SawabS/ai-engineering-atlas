@@ -24,34 +24,38 @@
 .views :global(.switch){background:none}
 .sbtn svg{flex:none}.sbtn .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbtn .lbl .sm,.sbtn .lbl .xs{display:none}
 :global(html[data-view=read]) .sbtn,:global(html[data-view=table]) .sbtn{color:var(--text-secondary)}
-/* scroll progress: a light traced along the search field's border (src/motion/trace.ts) */
-.grow{--lq:var(--status-info)}
+/* scroll progress (src/motion/frost.ts writes --p, 0..1): frost creeps along the search field from
+   its leading end the way it forms on a window pane, from the bottom edge up: a milky haze heaviest at
+   the edge that fades out before the text, with a sparse sparkle of crystals in that band only, so the
+   field's text keeps a clean surface (and its contrast). The front is feathered; the further you
+   read, the harder it freezes. One fine line runs along the bottom edge. No halo. */
+.grow{--lq:var(--status-info);--ice:#e4f4ff;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 3 -1.62'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23n)'/%3E%3C/svg%3E")}
+:global(html[data-mode=light]) .grow{--ice:var(--accent-emphasis);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .38 0 0 0 0 .6 0 0 0 3 -1.62'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23n)'/%3E%3C/svg%3E")}
 :global(html[data-view=read]) .grow{--lq:var(--fk,var(--status-info));touch-action:pan-y}
 .grow[data-scrub]{cursor:grabbing;-webkit-user-select:none;user-select:none}
-.fillWrap{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;--p:0;opacity:0;transition:opacity .45s var(--ease)}
+.fillWrap{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;--p:0;opacity:0;transition:opacity .45s var(--ease)}
 :global(html[data-view=read]) .fillWrap,:global(html[data-view=table]) .fillWrap{opacity:1}
-.trace{position:absolute;inset:0;display:block;overflow:visible}
-.track{fill:none;stroke:color-mix(in srgb,var(--lq) 22%,transparent);stroke-width:1}
-.line{fill:none;stroke:color-mix(in srgb,var(--lq) 78%,var(--text-primary) 22%);stroke-width:1.5;stroke-linecap:round}
-.glow{fill:none;stroke:color-mix(in srgb,var(--lq) 55%,#fff 45%);stroke-width:3.2;stroke-linecap:round}
-.spark{fill:color-mix(in srgb,var(--lq) 25%,#fff 75%)}
-.hotCore{stop-color:color-mix(in srgb,var(--lq) 30%,#fff 70%);stop-opacity:.95}
-.hotMid{stop-color:var(--lq);stop-opacity:.5}
-.hotEdge{stop-color:var(--lq);stop-opacity:0}
-/* light mode: the head reads as a bright bead of colour, not a white flare on a pale bar */
-:global(html[data-mode=light]) .glow{stroke:var(--lq)}
-:global(html[data-mode=light]) .hotCore{stop-color:var(--lq);stop-opacity:.85}
-:global(html[data-mode=light]) .spark{fill:var(--lq)}
+.frost{position:absolute;inset:0;
+  background:linear-gradient(0deg,color-mix(in srgb,var(--ice) 20%,transparent),color-mix(in srgb,var(--ice) 7%,transparent) 42%,transparent 78%);
+  -webkit-mask:linear-gradient(90deg,#000 calc(var(--p) * 100% - 48px),transparent calc(var(--p) * 100%));
+  mask:linear-gradient(90deg,#000 calc(var(--p) * 100% - 48px),transparent calc(var(--p) * 100%));
+  opacity:calc(.5 + .5 * var(--p))}
+.frost::before{content:"";position:absolute;inset:0;background:var(--grain) 0 0/96px 96px;opacity:.8;
+  -webkit-mask:linear-gradient(0deg,#000,transparent 48%);mask:linear-gradient(0deg,#000,transparent 48%)}
+:global(html[data-mode=light]) .frost{background:linear-gradient(0deg,color-mix(in srgb,var(--ice) 13%,transparent),color-mix(in srgb,var(--ice) 4%,transparent) 42%,transparent 78%)}
+.pline{position:absolute;left:16px;right:16px;bottom:0;height:1.5px;border-radius:1px;transform-origin:0 50%;transform:scaleX(var(--p));
+  background:linear-gradient(90deg,color-mix(in srgb,var(--lq) 25%,transparent),color-mix(in srgb,var(--lq) 85%,var(--text-primary) 15%))}
+@media (prefers-reduced-transparency:reduce){.frost{background:color-mix(in srgb,var(--ice) 10%,transparent)}}
 @media (forced-colors:active){.fillWrap{display:none}}
-/* the slider thumb rides under the light; drags are taken by the whole capsule, so it lets pointers through */
+/* the slider thumb rides at the frost's front; drags are taken by the whole capsule, so it lets pointers through */
 .thumb{position:absolute;z-index:2;top:0;bottom:0;left:0;width:24px;display:grid;place-items:center;border-radius:12px;pointer-events:none;outline:none}
-.thumb i{width:4px;height:18px;border-radius:2px;background:color-mix(in srgb,var(--lq) 70%,var(--text-on-accent) 30%);box-shadow:0 0 10px color-mix(in srgb,var(--lq) 70%,transparent);opacity:0;transform:scaleY(.6);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.thumb i{width:4px;height:18px;border-radius:2px;background:color-mix(in srgb,var(--lq) 70%,var(--text-on-accent) 30%);opacity:0;transform:scaleY(.6);transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .thumb:focus-visible i,.grow[data-scrub] .thumb i{opacity:1;transform:none}
 /* reader context: "chapter · current section" replaces the search label */
 .morebtn{display:none}.morebtn[aria-expanded=true]{background:var(--glass-press)}
 .sbtn .ctx,.sbtn .chev{display:none}
 .ctx{min-width:0;line-height:1.18}
-.ctx small{display:block;font:600 10.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx small{display:block;font:600 10.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctx b{display:block;font-size:14px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;will-change:transform}
 :global(html[data-view=read]) .sbtn .ctx{display:block;flex:1}
 :global(html[data-view=read]) .sbtn .lbl,:global(html[data-view=read]) .sbtn kbd{display:none}
