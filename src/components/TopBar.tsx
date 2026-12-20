@@ -1,13 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type RefObject } from 'react'
 import { useAtlas } from '../state/atlas'
 import { go } from '../state/router'
-import { openPalette, setIntroMin, setState, setTheme, useUI, type Mode, type ThemeId, type View } from '../state/store'
+import { getState, openPalette, setIntroMin, setReading, setState, setTheme, useUI, type Mode, type ThemeId, type View } from '../state/store'
 import { THEMES, themeInfo } from '../state/theme'
 import { spreadTheme } from '../motion/theme'
 import { still } from '../motion/spring'
 import { Maker, Segmented, ThemeIcon } from './bits'
+import { BrandMark } from './BrandMark'
 import { Icon } from './Icon'
-import { LiquidFill } from './LiquidFill'
+import { ScrollTrace } from './ScrollTrace'
 import s from './TopBar.module.css'
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ')
@@ -21,6 +22,9 @@ export function TopBar() {
   const mode = useUI((st) => st.mode)
   const moreOpen = useUI((st) => st.moreOpen)
   const themeOpen = useUI((st) => st.themeOpen)
+  const readOpen = useUI((st) => st.readOpen)
+  const focus = useUI((st) => st.reading.focus)
+  const bar = useRef<HTMLElement>(null)
   const capsule = useRef<HTMLDivElement>(null)
   const ctxS = useRef<HTMLElement>(null)
   const lastCtx = useRef({ label: '', j: -1 })
@@ -46,28 +50,55 @@ export function TopBar() {
       )
   }, [big, active, view])
 
+  // focus reading: the bar steps aside while you read down and comes back when you scroll up, point at
+  // the top edge, or move keyboard focus into it (a partially persistent header, 300-400 ms slide)
+  useEffect(() => {
+    const el = bar.current
+    if (!el) return
+    if (!focus || view !== 'read') return void delete el.dataset.hide
+    let last = scrollY
+    let acc = 0
+    const set = (hide: boolean) => {
+      // only keyboard focus keeps the bar out: a mouse click leaves focus on a button without meaning to
+      if (hide && (el.querySelector(':focus-visible') || getState().readOpen || getState().themeOpen || getState().moreOpen)) return
+      if (hide) el.dataset.hide = ''
+      else delete el.dataset.hide
+    }
+    const onScroll = () => {
+      const y = scrollY
+      const dy = y - last
+      last = y
+      if (y < 80) return set(false)
+      if (dy && Math.sign(dy) !== Math.sign(acc)) acc = 0
+      acc += dy
+      if (acc > 48) set(true)
+      else if (acc < -36) set(false)
+    }
+    const onMove = (e: MouseEvent) => {
+      if (e.clientY < 28) set(false)
+    }
+    const onFocus = () => set(false)
+    set(scrollY > 80)
+    addEventListener('scroll', onScroll, { passive: true })
+    addEventListener('mousemove', onMove, { passive: true })
+    el.addEventListener('focusin', onFocus)
+    return () => {
+      removeEventListener('scroll', onScroll)
+      removeEventListener('mousemove', onMove)
+      el.removeEventListener('focusin', onFocus)
+      delete el.dataset.hide
+    }
+  }, [focus, view])
+
   const now = mode
   const modeLabel = now === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
   const info = themeInfo(theme)
 
   return (
     <>
-      <header className={s.topbar}>
-        <a className={cx(s.isle, s.brand, 'glass thick')} href="#graph">
-          <svg viewBox="0 0 26 26" aria-hidden="true">
-            <circle cx="13" cy="13" r="5.2" fill="var(--k1)" />
-            <circle cx="4.2" cy="6" r="2.6" fill="var(--k4)" />
-            <circle cx="21.6" cy="5.4" r="2.6" fill="var(--k5)" />
-            <circle cx="22" cy="20.6" r="2.6" fill="var(--k8)" />
-            <circle cx="4.6" cy="20.4" r="2.6" fill="var(--k7)" />
-            <path
-              d="M6.4 7.4 9.2 10M19.6 6.9l-2.8 3M19.9 19 16.8 16M6.7 19l2.6-2.4"
-              stroke="currentColor"
-              strokeOpacity=".45"
-              strokeWidth="1.3"
-              strokeLinecap="round"
-            />
-          </svg>
+      <header className={cx(s.topbar, 'glass thick')} ref={bar}>
+        <a className={cx(s.isle, s.brand)} href="#graph">
+          <BrandMark />
           <span>
             AI Engineering Atlas
             <small>
@@ -75,7 +106,7 @@ export function TopBar() {
             </small>
           </span>
         </a>
-        <div className={cx(s.isle, s.views, 'glass thick')}>
+        <div className={cx(s.isle, s.views)}>
           <Segmented<View>
             label="View"
             value={view}
@@ -89,7 +120,7 @@ export function TopBar() {
         </div>
         <div
           ref={capsule}
-          className={cx(s.isle, s.grow, 'glass thick')}
+          className={cx(s.isle, s.grow)}
           style={cat ? ({ '--fk': `var(--k${cat.i + 1})` } as CSSProperties) : undefined}
         >
           <button
@@ -118,9 +149,24 @@ export function TopBar() {
             </span>
             <kbd>/</kbd>
           </button>
-          <LiquidFill capsule={capsule} view={view} cat={cat} active={active} />
+          <ScrollTrace capsule={capsule} view={view} cat={cat} active={active} />
         </div>
-        <div className={cx(s.isle, s.acts, 'glass thick')}>
+        <div className={cx(s.isle, s.acts)}>
+          {view === 'read' && (
+            <button
+              className={cx('btn', s.readBtn)}
+              type="button"
+              id="readBtn"
+              aria-label="Reading settings"
+              aria-haspopup="menu"
+              aria-expanded={readOpen}
+              aria-controls="readMenu"
+              data-on={focus || undefined}
+              onClick={() => setState({ readOpen: !readOpen, themeOpen: false, moreOpen: false })}
+            >
+              <Icon name="reader" />
+            </button>
+          )}
           <button
             className={cx('btn', s.pickBtn)}
             type="button"
@@ -129,7 +175,7 @@ export function TopBar() {
             aria-haspopup="menu"
             aria-expanded={themeOpen}
             aria-controls="themeMenu"
-            onClick={() => setState({ themeOpen: !themeOpen, moreOpen: false })}
+            onClick={() => setState({ themeOpen: !themeOpen, moreOpen: false, readOpen: false })}
           >
             <img className={s.ticon} src={info.icon[mode]} alt="" width={20} height={20} />
             <span className={s.pickLbl} aria-hidden="true">
@@ -165,13 +211,14 @@ export function TopBar() {
             aria-haspopup="menu"
             aria-expanded={moreOpen}
             aria-controls="moreMenu"
-            onClick={() => setState({ moreOpen: !moreOpen, themeOpen: false })}
+            onClick={() => setState({ moreOpen: !moreOpen, themeOpen: false, readOpen: false })}
           >
             <Icon name="more" />
           </button>
         </div>
       </header>
       <ThemeMenu theme={theme} mode={mode} />
+      <ReadMenu />
       <MoreMenu />
       <div className={cx(s.edgefx, s.top)} aria-hidden="true" />
       <div className={cx(s.edgefx, s.bot)} aria-hidden="true" />
@@ -245,8 +292,68 @@ function ThemeMenu({ theme, mode }: { theme: ThemeId; mode: Mode }) {
   )
 }
 
+/** Reading settings: focus reading, the chapter sidebar, and the text width. Changes apply at once;
+ *  the menu stays open so the effect can be seen and undone. */
+function ReadMenu() {
+  const open = useUI((st) => st.readOpen)
+  const r = useUI((st) => st.reading)
+  const m = useRef<HTMLDivElement>(null)
+  const close = () => setState({ readOpen: false })
+  const onKey = useMenu(open, close, 'readBtn', m)
+  return (
+    <div className={cx(s.menu, s.rmenu)} id="readMenu" role="menu" aria-label="Reading settings" hidden={!open} ref={m} onKeyDown={onKey}>
+      <button className={s.mi} role="menuitemcheckbox" aria-checked={r.focus} type="button" id="focusMi" onClick={() => {
+          // turning focus on means reading now: the menu gets out of the way
+          if (!r.focus) close()
+          setReading({ focus: !r.focus })
+        }}>
+        <Icon name="reader" />
+        <span className={s.mt}>
+          Focus reading
+          <small>Only the text; the bar returns when you scroll up</small>
+        </span>
+        <kbd aria-hidden="true">F</kbd>
+      </button>
+      <button className={cx(s.mi, s.wideOnly)} role="menuitemcheckbox" aria-checked={r.side} type="button" id="sideMi" onClick={() => setReading({ side: !r.side })}>
+        <Icon name="side" />
+        <span className={s.mt}>Chapters sidebar</span>
+        <span className={s.tog} aria-hidden="true" />
+      </button>
+      <div className={cx(s.msep, s.wideOnly)} role="separator" />
+      <p className={cx(s.mh, s.wideOnly)} id="widthH" aria-hidden="true">
+        Text width
+      </p>
+      {(
+        [
+          ['centre', 'wcentre', 'Centred', 'About 68 characters a line'],
+          ['full', 'wfull', 'Full width', 'Fills the space beside the sidebar'],
+        ] as const
+      ).map(([v, icon, label, note]) => (
+        <button
+          key={v}
+          className={cx(s.mi, s.wideOnly)}
+          role="menuitemradio"
+          aria-checked={r.width === v}
+          type="button"
+          data-width={v}
+          onClick={() => setReading({ width: v })}
+        >
+          <Icon name={icon} />
+          <span className={s.mt}>
+            {label}
+            <small>{note}</small>
+          </span>
+          <span className={s.check} aria-hidden="true" />
+        </button>
+      ))}
+    </div>
+  )
+}
+
 function MoreMenu() {
   const open = useUI((st) => st.moreOpen)
+  const view = useUI((st) => st.view)
+  const focus = useUI((st) => st.reading.focus)
   const m = useRef<HTMLDivElement>(null)
   const set = (v: boolean) => setState({ moreOpen: v })
   const onKey = useMenu(open, () => set(false), 'moreBtn', m)
@@ -273,6 +380,25 @@ function MoreMenu() {
         <Icon name="graph" />
         <span className={s.mt}>About this map</span>
       </button>
+      {view === 'read' && (
+        <button
+          className={cx(s.mi, s.phoneOnly)}
+          role="menuitemcheckbox"
+          aria-checked={focus}
+          type="button"
+          id="focusMi2"
+          onClick={() => {
+            set(false)
+            setReading({ focus: !focus })
+          }}
+        >
+          <Icon name="reader" />
+          <span className={s.mt}>
+            Focus reading
+            <small>Only the text; the bar returns when you scroll up</small>
+          </span>
+        </button>
+      )}
       <button
         className={s.mi}
         role="menuitem"

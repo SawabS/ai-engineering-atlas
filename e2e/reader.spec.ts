@@ -125,7 +125,7 @@ test.describe('reader and navigator', () => {
   })
 })
 
-test.describe('liquid capsule', () => {
+test.describe('search field progress', () => {
   /** Press on the capsule, move horizontally in small paced steps, release. */
   async function drag(page: Page, dx: number, { step = 4, pause = 12 } = {}) {
     const box = (await page.locator('#openSearch').boundingBox())!
@@ -195,19 +195,22 @@ test.describe('liquid capsule', () => {
     await expect(slider).toBeFocused()
   })
 
-  test('the fill glides without wobbling, and a glow is pushed ahead of it while scrolling', async ({ open, page }) => {
+  test('the light glides along the border without wobbling, and stretches while scrolling', async ({ open, page }) => {
     await open('read-agents')
-    const glow = page.locator('#fillwrap [data-lq=glow]')
+    const glow = page.locator('#fillwrap [data-tr=glow]').first()
+    await expect(page.locator('#fillwrap [data-tr=line]')).toHaveCount(2)
+    await expect(page.locator('#fillwrap [data-tr=head]')).toHaveCount(2)
     await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * 0.35))
-    // at rest there is no glow
-    await expect.poll(() => glow.getAttribute('opacity'), { timeout: 4000 }).toBe('0.000')
-    // a momentum fling, one scroll per frame, sampling the edge and the glow as it goes
+    // at rest the head keeps a short ember
+    await expect.poll(() => glow.getAttribute('data-tail'), { timeout: 4000 }).toBe('14.00')
+    const rest = Number(await glow.getAttribute('opacity'))
+    // a momentum fling, one scroll per frame, sampling the light as it goes
     const frames = await page.evaluate(
       () =>
-        new Promise<{ p: number; w: number; o: number }[]>((res) => {
-          const out: { p: number; w: number; o: number }[] = []
+        new Promise<{ p: number; t: number; o: number }[]>((res) => {
+          const out: { p: number; t: number; o: number }[] = []
           const wrap = document.getElementById('fillwrap')!
-          const g = wrap.querySelector('[data-lq=glow]')!
+          const g = wrap.querySelector('[data-tr=glow]')!
           let v = 2600
           let y = scrollY
           let last = performance.now()
@@ -216,24 +219,24 @@ test.describe('liquid capsule', () => {
             v *= Math.pow(0.998, t - last)
             last = t
             scrollTo(0, y)
-            out.push({ p: Number(wrap.style.getPropertyValue('--p')), w: Number(g.getAttribute('width')), o: Number(g.getAttribute('opacity')) })
+            out.push({ p: Number(wrap.style.getPropertyValue('--p')), t: Number(g.getAttribute('data-tail')), o: Number(g.getAttribute('opacity')) })
             if (v > 300) requestAnimationFrame(step)
             else res(out)
           }
           requestAnimationFrame(step)
         }),
     )
-    // the glow reaches out past the soft edge (32 px of fade at rest)
-    expect(Math.max(...frames.map((f) => f.w))).toBeGreaterThan(32 + 20)
-    expect(Math.max(...frames.map((f) => f.o))).toBeGreaterThan(0.4)
+    // the glow behind the head stretches and brightens with speed
+    expect(Math.max(...frames.map((f) => f.t))).toBeGreaterThan(30)
+    expect(Math.max(...frames.map((f) => f.o))).toBeGreaterThan(rest + 0.1)
     // the level only ever moves forward while the page does: no slosh
     for (let i = 1; i < frames.length; i++) expect(frames[i].p).toBeGreaterThanOrEqual(frames[i - 1].p - 1e-4)
-    // once the page stops, the glow draws back and the level lands on the scroll position
-    await expect.poll(() => glow.getAttribute('opacity'), { timeout: 4000 }).toBe('0.000')
-    // scrolling back up never pushes light backwards: the edge stays a plain fade
+    // once the page stops, the glow settles back
+    await expect.poll(() => glow.getAttribute('data-tail'), { timeout: 4000 }).toBe('14.00')
+    // scrolling back up never pushes light backwards
     await page.evaluate(() => scrollBy(0, -900))
     await page.waitForTimeout(120)
-    expect(await glow.getAttribute('width')).toBe('32.00')
+    expect(await glow.getAttribute('data-tail')).toBe('14.00')
     await expect
       .poll(() =>
         page.evaluate(() =>
@@ -241,6 +244,13 @@ test.describe('liquid capsule', () => {
         ),
       )
       .toBeLessThan(0.002)
+    // the strokes are drawn as far as the progress: half way, half the border
+    const drawn = await page.evaluate(() => {
+      const l = document.querySelector<SVGPathElement>('#fillwrap [data-tr=line]')!
+      return parseFloat(l.style.strokeDasharray) / l.getTotalLength()
+    })
+    const p = await page.evaluate(() => Number(document.getElementById('fillwrap')!.style.getPropertyValue('--p')))
+    expect(Math.abs(drawn - p)).toBeLessThan(0.01)
   })
 
   test('the graph shows no fill and the table fills with progress', async ({ open, page }) => {
@@ -256,10 +266,11 @@ test.describe('liquid capsule', () => {
 
   test.describe('reduced motion', () => {
     test.use({ reducedMotion: 'reduce' })
-    test('a flat fill with no wave and no animation', async ({ open, page }) => {
+    test('a plain border stroke with no glow and no animation', async ({ open, page }) => {
       await open('read-evals')
-      await expect(page.locator('#fillwrap [data-lq=flat]')).toHaveCount(1)
-      await expect(page.locator('#fillwrap [data-wave]')).toHaveCount(0)
+      await expect(page.locator('#fillwrap [data-tr=line]')).toHaveCount(2)
+      await expect(page.locator('#fillwrap [data-tr=glow]')).toHaveCount(0)
+      await expect(page.locator('#fillwrap [data-tr=head]')).toHaveCount(0)
       await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2))
       // no spring: the level is already at the scroll position
       const [lvl, want] = await page.evaluate(
@@ -389,5 +400,88 @@ test.describe('call-out cards', () => {
       expect(await card.evaluate((el) => el.getAnimations().length)).toBe(0)
       expect(await card.evaluate((el) => getComputedStyle(el).transform)).toBe('none')
     })
+  })
+})
+
+test.describe('reading settings', () => {
+  const art = (page: Page) => page.locator('#article').evaluate((el) => el.getBoundingClientRect().width)
+
+  test('focus reading hides the chrome; the bar steps aside going down and returns going up', async ({ open, page }) => {
+    await open('read-agents')
+    if ((page.viewportSize()!.width <= 520)) {
+      await page.locator('#moreBtn').click()
+      await page.locator('#focusMi2').click()
+    } else {
+      await page.locator('#readBtn').click()
+      await expect(page.locator('#readMenu')).toBeVisible()
+      await page.locator('#focusMi').click()
+      await expect(page.locator('#readMenu')).toBeHidden()
+    }
+    await expect(page.locator('html')).toHaveAttribute('data-focus', '')
+    await expect(page.locator('#side')).toBeHidden()
+    await expect(page.locator('#exitFocus')).toBeVisible()
+    const bar = page.locator('header').first()
+    await page.mouse.wheel(0, 1400)
+    await expect(bar).toHaveAttribute('data-hide', '')
+    await page.mouse.wheel(0, -300)
+    await expect(bar).not.toHaveAttribute('data-hide', '')
+    await page.keyboard.press('Escape')
+    await expect(page.locator('html')).not.toHaveAttribute('data-focus', '')
+    await expect(bar).not.toHaveAttribute('data-hide', '')
+    // F toggles it from the keyboard, and leaving the reader turns it off
+    await page.keyboard.press('f')
+    await expect(page.locator('html')).toHaveAttribute('data-focus', '')
+    await page.keyboard.press('2')
+    await expect(page.locator('html')).not.toHaveAttribute('data-focus', '')
+  })
+
+  test('the chapter sidebar hides and comes back, and the choice is remembered', async ({ open, page }) => {
+    test.skip(isCompact(page.viewportSize()!.width), 'no sidebar on small screens')
+    await open('read-agents')
+    await expect(page.locator('#side')).toBeVisible()
+    await page.locator('#sideBtn').click()
+    await expect(page.locator('#side')).toBeHidden()
+    await expect(page.locator('#sideOpen')).toBeFocused()
+    await expect(page.locator('#sideOpen')).toHaveAttribute('aria-expanded', 'false')
+    await page.reload()
+    await expect(page.locator('#side')).toBeHidden()
+    await page.locator('#sideOpen').click()
+    await expect(page.locator('#side')).toBeVisible()
+    await expect(page.locator('#sideBtn')).toBeFocused()
+  })
+
+  test('centred text keeps a readable measure; full width fills the column', async ({ open, page }) => {
+    test.skip(isCompact(page.viewportSize()!.width), 'width applies beside the sidebar')
+    await open('read-agents')
+    // WCAG 1.4.8: lines of 80 characters or fewer; the centred measure aims for about 68
+    // characters per line = the column's width over the average character width of the body text in its own font
+    const cpl = await page.evaluate(() => {
+      const ps = [...document.querySelectorAll<HTMLElement>('#article section p:nth-of-type(2)')].slice(0, 20)
+      const ctx = document.createElement('canvas').getContext('2d')!
+      const out = ps.map((el) => {
+        const cs = getComputedStyle(el)
+        ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+        const text = el.textContent!
+        return el.clientWidth / (ctx.measureText(text).width / text.length)
+      })
+      out.sort((x, y) => x - y)
+      return out[out.length >> 1]
+    })
+    expect(cpl).toBeLessThanOrEqual(80)
+    const narrow = await art(page)
+    await page.locator('#readBtn').click()
+    await page.locator('#readMenu [data-width=full]').click()
+    await expect(page.locator('html')).toHaveAttribute('data-width', 'full')
+    await expect.poll(() => art(page)).toBeGreaterThan(narrow + 100)
+    await page.locator('#readMenu [data-width=centre]').click()
+    await expect.poll(() => art(page)).toBe(narrow)
+  })
+
+  test('the credit is a sentence with an inline GitHub link', async ({ open, page }) => {
+    await open('read-agents')
+    const link = page.locator('#article .maker a.gh')
+    await expect(link).toHaveAttribute('href', 'https://github.com/SawabS')
+    await expect(link).toHaveAccessibleName(/GitHub: @SawabS/)
+    expect(await link.evaluate((el) => getComputedStyle(el).display)).toBe('inline')
   })
 })

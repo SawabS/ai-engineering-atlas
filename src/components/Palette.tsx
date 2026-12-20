@@ -385,7 +385,7 @@ export function About() {
           </li>
           <li>
             Shortcuts: <kbd>/</kbd> or <kbd>Ctrl K</kbd> search, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch views,{' '}
-            <kbd>esc</kbd> close.
+            <kbd>esc</kbd> close. In the reader, <kbd>F</kbd> turns focus reading on and off.
           </li>
         </ul>
         <Maker style={{ marginBottom: 8 }} />

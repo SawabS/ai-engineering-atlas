@@ -10,3 +10,6 @@
 .dock :global(.btn) :global(.i){transform:scale(calc(1 + .12 * var(--m)))}
 @media (max-width:860px){.dock{display:flex}}
 @media (max-width:680px){:global(html[data-pane]) .dock{display:none}}
+
+/* focus reading hides the tab bar; the reader's Exit focus button and Esc bring it back */
+:global(html[data-focus][data-view=read]) .dock{display:none!important}

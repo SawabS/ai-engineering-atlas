@@ -43,9 +43,35 @@ export interface UIState {
   theme: ThemeId
   mode: Mode
   introMin: boolean
+  /** reading settings: chapter sidebar shown, text width, focus reading (the last is not remembered) */
+  reading: Reading
+  /** the reading settings menu in the top bar */
+  readOpen: boolean
   toasts: { id: number; text: string }[]
   /** scroll the document after the next render (route changes); `resume` restores the chapter's last position */
   scroll: ({ to: 'top' } | { to: 'concept'; slug: string } | { to: 'resume'; chapter: string }) & { n: number } | null
+}
+
+export interface Reading {
+  side: boolean
+  width: 'centre' | 'full'
+  focus: boolean
+}
+const READ_KEY = 'atlas-reading'
+const readReading = (): Reading => {
+  try {
+    const r = JSON.parse(localStorage.getItem(READ_KEY) || '{}') as Partial<Reading>
+    return { side: r.side !== false, width: r.width === 'full' ? 'full' : 'centre', focus: false }
+  } catch {
+    return { side: true, width: 'centre', focus: false }
+  }
+}
+/** Reflects the reading settings on <html> so CSS can lay the reader out. */
+function applyReading(r: Reading) {
+  const h = document.documentElement
+  h.toggleAttribute('data-noside', !r.side)
+  h.dataset.width = r.width
+  h.toggleAttribute('data-focus', r.focus)
 }
 
 const readIntro = () => {
@@ -68,6 +94,8 @@ let state: UIState = {
   themeOpen: false,
   ...readTheme(),
   introMin: readIntro(),
+  reading: readReading(),
+  readOpen: false,
   toasts: [],
   scroll: null,
 }
@@ -157,3 +185,16 @@ export function setIntroMin(min: boolean) {
   }
   setState({ introMin: min })
 }
+
+/** Change reading settings; the sidebar and width are remembered, focus lasts until it is turned off. */
+export function setReading(next: Partial<Reading>) {
+  const reading = { ...state.reading, ...next }
+  applyReading(reading)
+  try {
+    localStorage.setItem(READ_KEY, JSON.stringify({ side: reading.side, width: reading.width }))
+  } catch {
+    /* storage can be blocked */
+  }
+  setState({ reading })
+}
+if (typeof document !== 'undefined') applyReading(state.reading)

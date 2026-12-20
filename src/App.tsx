@@ -9,7 +9,7 @@ import { useAtlas } from './state/atlas'
 import { readPos } from './state/progress'
 import { applyTheme } from './state/theme'
 import { applyRoute, go } from './state/router'
-import { closePane, getState, openPalette, setState, toast, useUI } from './state/store'
+import { closePane, getState, openPalette, setReading, setState, toast, useUI } from './state/store'
 import { GraphView } from './views/GraphView'
 import { ReaderView } from './views/ReaderView'
 import { TableView } from './views/TableView'
@@ -37,6 +37,8 @@ export function App() {
   useLayoutEffect(() => {
     document.documentElement.dataset.view = view
     document.body.style.overflow = view === 'graph' ? 'hidden' : ''
+    // focus reading belongs to the reader
+    if (view !== 'read' && getState().reading.focus) setReading({ focus: false })
   }, [view])
 
   // scroll after the route has rendered
@@ -85,14 +87,19 @@ export function App() {
         return
       }
       if (e.key === 'Escape' && !dialogOpen) {
-        setState({ moreOpen: false, themeOpen: false })
-        closePane()
+        const st = getState()
+        // Escape closes the innermost thing first: a menu, the inspector, then focus reading
+        if (st.moreOpen || st.themeOpen || st.readOpen || st.pane) {
+          setState({ moreOpen: false, themeOpen: false, readOpen: false })
+          closePane()
+        } else if (st.reading.focus) setReading({ focus: false })
         return
       }
       if (typing || e.metaKey || e.ctrlKey || e.altKey || dialogOpen) return
       if (e.key === '1') go('graph')
       else if (e.key === '2') go('table')
       else if (e.key === '3') go('read')
+      else if ((e.key === 'f' || e.key === 'F') && getState().view === 'read') setReading({ focus: !getState().reading.focus })
     }
     addEventListener('keydown', onKey)
     return () => removeEventListener('keydown', onKey)
