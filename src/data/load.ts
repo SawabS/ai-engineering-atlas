@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import cats from '../../data/categories.json'
 import concepts from '../../data/concepts_final.json'
+import introduced from '../../data/introduced.json'
 import { buildAtlas } from './model'
-import type { Atlas, Favicons, RawCategory, RawConcept } from './types'
+import type { Atlas, Favicons, Introduced, RawCategory, RawConcept } from './types'
 
 /**
  * The knowledge base is static JSON straight from data/ (the pipeline's source of truth). It is imported
@@ -13,7 +14,7 @@ import type { Atlas, Favicons, RawCategory, RawConcept } from './types'
 let atlasPromise: Promise<Atlas> | null = null
 export function loadAtlas(): Promise<Atlas> {
   atlasPromise ??= Promise.resolve().then(() =>
-    buildAtlas(cats as unknown as RawCategory[], concepts as unknown as RawConcept[]),
+    buildAtlas(cats as unknown as RawCategory[], concepts as unknown as RawConcept[], introduced as unknown as Record<string, Introduced>),
   )
   return atlasPromise
 }

@@ -141,6 +141,7 @@ function ConceptBody({ c, view }: { c: Concept; view: string }) {
           ['id', c.code],
           ['label', ':' + cats[c.ci].name.replace(/\s/g, '')],
           ['level', LEVELS[c.level]],
+          ['introduced', c.intro.year != null ? (c.intro.approx ? 'c. ' : '') + c.intro.year : 'undated'],
           ['sources', String(c.sources.length)],
           ['degree', String(c.rel.length + 1)],
         ]}
