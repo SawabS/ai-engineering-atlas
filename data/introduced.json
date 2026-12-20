@@ -1,0 +1,2114 @@
+{
+ "Async Programming": {
+  "year": 2014,
+  "what": "asyncio joins the standard library in Python 3.4",
+  "source": {
+   "t": "What’s New In Python 3.4",
+   "u": "https://docs.python.org/3/whatsnew/3.4.html"
+  }
+ },
+ "OOP": {
+  "year": 1967,
+  "what": "Simula 67 introduces classes and objects",
+  "source": {
+   "t": "Simula",
+   "u": "https://en.wikipedia.org/wiki/Simula"
+  }
+ },
+ "Error Handling": {
+  "year": 1991,
+  "what": "Python’s first public release ships with exceptions",
+  "source": {
+   "t": "History of Python",
+   "u": "https://en.wikipedia.org/wiki/History_of_Python"
+  }
+ },
+ "Clean Code": {
+  "year": 2009,
+  "what": "Robert C. Martin’s Clean Code (Prentice Hall)",
+  "source": {
+   "t": "Robert C. Martin",
+   "u": "https://en.wikipedia.org/wiki/Robert_C._Martin"
+  }
+ },
+ "Type Hints": {
+  "year": 2014,
+  "what": "PEP 484 proposes type hints (shipped in Python 3.5)",
+  "source": {
+   "t": "PEP 484 – Type Hints",
+   "u": "https://peps.python.org/pep-0484/"
+  }
+ },
+ "Logging": {
+  "year": 2002,
+  "what": "PEP 282 proposes the logging module (Python 2.3)",
+  "source": {
+   "t": "PEP 282 – A Logging System",
+   "u": "https://peps.python.org/pep-0282/"
+  }
+ },
+ "Unit Testing with pytest": {
+  "year": 2004,
+  "what": "Holger Krekel starts py.test",
+  "source": {
+   "t": "pytest",
+   "u": "https://en.wikipedia.org/wiki/Pytest"
+  }
+ },
+ "Integration Testing": {
+  "year": 1986,
+  "what": "Ould and Unwin’s Testing in Software Development describes integration testing",
+  "source": {
+   "t": "Integration testing",
+   "u": "https://en.wikipedia.org/wiki/Integration_testing"
+  }
+ },
+ "Git and GitHub": {
+  "year": 2005,
+  "what": "Linus Torvalds releases Git (GitHub follows in 2008)",
+  "source": {
+   "t": "Git",
+   "u": "https://en.wikipedia.org/wiki/Git"
+  }
+ },
+ "uv": {
+  "year": 2024,
+  "what": "Astral releases uv",
+  "source": {
+   "t": "uv: Python packaging in Rust",
+   "u": "https://astral.sh/blog/uv"
+  }
+ },
+ "Ruff": {
+  "year": 2022,
+  "what": "Ruff’s first release on PyPI",
+  "source": {
+   "t": "ruff 0.0.13",
+   "u": "https://pypi.org/project/ruff/0.0.13/"
+  }
+ },
+ "mypy": {
+  "year": 2012,
+  "what": "Jukka Lehtosalo begins work on mypy",
+  "source": {
+   "t": "About mypy",
+   "u": "https://mypy-lang.org/about.html"
+  }
+ },
+ "AI Coding Assistants (Claude Code)": {
+  "year": 2025,
+  "what": "Anthropic introduces Claude Code",
+  "source": {
+   "t": "Claude 3.7 Sonnet and Claude Code",
+   "u": "https://www.anthropic.com/news/claude-3-7-sonnet"
+  }
+ },
+ "Blocking Calls in Async Code": {
+  "year": 2014,
+  "what": "asyncio’s event loop arrives in Python 3.4",
+  "source": {
+   "t": "What’s New In Python 3.4",
+   "u": "https://docs.python.org/3/whatsnew/3.4.html"
+  }
+ },
+ "Linux and the Terminal": {
+  "year": 1991,
+  "what": "Linus Torvalds releases Linux",
+  "source": {
+   "t": "Linux",
+   "u": "https://en.wikipedia.org/wiki/Linux"
+  }
+ },
+ "Tokenization": {
+  "year": 2015,
+  "what": "Byte-pair encoding for neural text (subword units)",
+  "source": {
+   "t": "Neural Machine Translation of Rare Words with Subword Units",
+   "u": "https://arxiv.org/abs/1508.07909"
+  }
+ },
+ "Transformer Architecture": {
+  "year": 2017,
+  "what": "“Attention Is All You Need”",
+  "source": {
+   "t": "Attention Is All You Need",
+   "u": "https://arxiv.org/abs/1706.03762"
+  }
+ },
+ "Self-Attention": {
+  "year": 2017,
+  "what": "The Transformer builds a model from self-attention alone",
+  "source": {
+   "t": "Attention Is All You Need",
+   "u": "https://arxiv.org/abs/1706.03762"
+  }
+ },
+ "Context Windows": {
+  "year": 2020,
+  "what": "GPT-3 reads a 2048-token context window",
+  "source": {
+   "t": "Language Models are Few-Shot Learners",
+   "u": "https://arxiv.org/abs/2005.14165"
+  }
+ },
+ "Temperature and Top-p": {
+  "year": 2019,
+  "what": "Nucleus (top-p) sampling",
+  "source": {
+   "t": "The Curious Case of Neural Text Degeneration",
+   "u": "https://arxiv.org/abs/1904.09751"
+  }
+ },
+ "Prompt Engineering": {
+  "year": 2020,
+  "what": "GPT-3 shows tasks can be set by the prompt alone",
+  "source": {
+   "t": "Language Models are Few-Shot Learners",
+   "u": "https://arxiv.org/abs/2005.14165"
+  }
+ },
+ "System Prompts": {
+  "year": 2023,
+  "what": "Llama 2-Chat keeps following a system message across turns",
+  "source": {
+   "t": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+   "u": "https://arxiv.org/abs/2307.09288"
+  }
+ },
+ "Few-shot Prompting": {
+  "year": 2020,
+  "what": "GPT-3 learns from examples in the prompt",
+  "source": {
+   "t": "Language Models are Few-Shot Learners",
+   "u": "https://arxiv.org/abs/2005.14165"
+  }
+ },
+ "Structured Outputs": {
+  "year": 2024,
+  "what": "Schema-enforced JSON output in the OpenAI API",
+  "source": {
+   "t": "Introducing Structured Outputs in the API",
+   "u": "https://openai.com/index/introducing-structured-outputs-in-the-api/"
+  }
+ },
+ "Prompt Caching": {
+  "year": 2024,
+  "what": "Anthropic launches prompt caching in public beta",
+  "source": {
+   "t": "Prompt caching with Claude (SiliconANGLE)",
+   "u": "https://siliconangle.com/?p=666907"
+  }
+ },
+ "Cache-friendly Prompt Order": {
+  "year": 2024,
+  "what": "Prompt caching makes a stable prefix pay off",
+  "source": {
+   "t": "Prompt caching with Claude (SiliconANGLE)",
+   "u": "https://siliconangle.com/?p=666907"
+  }
+ },
+ "Token Pricing": {
+  "year": 2020,
+  "what": "The OpenAI API launches, billed per token",
+  "source": {
+   "t": "OpenAI API",
+   "u": "https://openai.com/index/openai-api/"
+  }
+ },
+ "Token Estimation": {
+  "year": 2022,
+  "what": "OpenAI releases tiktoken",
+  "source": {
+   "t": "tiktoken 0.1.1",
+   "u": "https://pypi.org/project/tiktoken/0.1.1/"
+  }
+ },
+ "Hallucinations": {
+  "year": 2015,
+  "what": "Karpathy describes his RNN as “hallucinating” text",
+  "source": {
+   "t": "Hallucination (artificial intelligence)",
+   "u": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)"
+  }
+ },
+ "Grounding with IDs": {
+  "year": 2025,
+  "what": "Anthropic’s Citations ties claims to source passages",
+  "source": {
+   "t": "Introducing Citations on the Anthropic API",
+   "u": "https://claude.com/blog/introducing-citations-api"
+  }
+ },
+ "Model Selection": {
+  "year": 2018,
+  "what": "Model cards for comparing models",
+  "source": {
+   "t": "Model Cards for Model Reporting",
+   "u": "https://arxiv.org/abs/1810.03993"
+  }
+ },
+ "KV Cache": {
+  "year": 2022,
+  "what": "KV caching analysed for large-scale inference",
+  "source": {
+   "t": "Efficiently Scaling Transformer Inference",
+   "u": "https://arxiv.org/abs/2211.05102"
+  }
+ },
+ "Chain of Thought": {
+  "year": 2022,
+  "what": "Chain-of-thought prompting",
+  "source": {
+   "t": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+   "u": "https://arxiv.org/abs/2201.11903"
+  }
+ },
+ "Reasoning Models": {
+  "year": 2024,
+  "what": "OpenAI o1 reasons before answering",
+  "source": {
+   "t": "Learning to Reason with LLMs",
+   "u": "https://openai.com/index/learning-to-reason-with-llms/"
+  }
+ },
+ "Multimodal Inputs": {
+  "year": 2023,
+  "what": "GPT-4 accepts image and text inputs",
+  "source": {
+   "t": "GPT-4 Technical Report",
+   "u": "https://arxiv.org/abs/2303.08774"
+  }
+ },
+ "Open vs Closed Models": {
+  "year": 2023,
+  "what": "Meta releases LLaMA weights to researchers",
+  "source": {
+   "t": "LLaMA: Open and Efficient Foundation Language Models",
+   "u": "https://arxiv.org/abs/2302.13971"
+  }
+ },
+ "Free LLM APIs": {
+  "year": 2023,
+  "what": "The Gemini API opens with a free tier",
+  "source": {
+   "t": "Gemini API for developers",
+   "u": "https://blog.google/technology/ai/gemini-api-developers-cloud/"
+  }
+ },
+ "Fine-tuning with LoRA": {
+  "year": 2021,
+  "what": "Low-rank adaptation",
+  "source": {
+   "t": "LoRA: Low-Rank Adaptation of Large Language Models",
+   "u": "https://arxiv.org/abs/2106.09685"
+  }
+ },
+ "QLoRA": {
+  "year": 2023,
+  "what": "LoRA on 4-bit quantised models",
+  "source": {
+   "t": "QLoRA: Efficient Finetuning of Quantized LLMs",
+   "u": "https://arxiv.org/abs/2305.14314"
+  }
+ },
+ "Quantization": {
+  "year": 2022,
+  "what": "8-bit inference for large transformers",
+  "source": {
+   "t": "LLM.int8()",
+   "u": "https://arxiv.org/abs/2208.07339"
+  }
+ },
+ "Distillation": {
+  "year": 2015,
+  "what": "Hinton, Vinyals and Dean name knowledge distillation",
+  "source": {
+   "t": "Distilling the Knowledge in a Neural Network",
+   "u": "https://arxiv.org/abs/1503.02531"
+  }
+ },
+ "Data Collection and Ingestion": {
+  "year": 2007,
+  "what": "Common Crawl starts the open web crawl later used to train LLMs",
+  "source": {
+   "t": "Common Crawl",
+   "u": "https://en.wikipedia.org/wiki/Common_Crawl"
+  }
+ },
+ "Document Parsing": {
+  "year": 2007,
+  "what": "Apache Tika becomes its own project for extracting text from documents",
+  "source": {
+   "t": "Apache Tika",
+   "u": "https://en.wikipedia.org/wiki/Apache_Tika"
+  }
+ },
+ "Chunking Strategies": {
+  "year": 2020,
+  "what": "RAG retrieves 100-word passages",
+  "source": {
+   "t": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "u": "https://arxiv.org/abs/2005.11401"
+  }
+ },
+ "Embeddings": {
+  "year": 2013,
+  "what": "word2vec",
+  "source": {
+   "t": "Efficient Estimation of Word Representations in Vector Space",
+   "u": "https://arxiv.org/abs/1301.3781"
+  }
+ },
+ "Cosine Similarity": {
+  "year": 1975,
+  "what": "Salton’s vector space model",
+  "source": {
+   "t": "Vector space model",
+   "u": "https://en.wikipedia.org/wiki/Vector_space_model"
+  }
+ },
+ "Vector Databases": {
+  "year": 2017,
+  "what": "FAISS: billion-scale similarity search",
+  "source": {
+   "t": "Billion-scale similarity search with GPUs",
+   "u": "https://arxiv.org/abs/1702.08734"
+  }
+ },
+ "pgvector": {
+  "year": 2021,
+  "what": "pgvector’s first release",
+  "source": {
+   "t": "pgvector 0.1.0",
+   "u": "https://pypi.org/project/pgvector/0.1.0/"
+  }
+ },
+ "Metadata Filtering": {
+  "year": 2010,
+  "what": "Elasticsearch combines filters with search",
+  "source": {
+   "t": "Elasticsearch",
+   "u": "https://en.wikipedia.org/wiki/Elasticsearch"
+  }
+ },
+ "BM25 Keyword Search": {
+  "year": 1994,
+  "what": "Okapi BM25 at TREC-3",
+  "source": {
+   "t": "Okapi BM25",
+   "u": "https://en.wikipedia.org/wiki/Okapi_BM25"
+  }
+ },
+ "Hybrid Search": {
+  "year": 2020,
+  "what": "Dense retrieval combined with BM25",
+  "source": {
+   "t": "Dense Passage Retrieval for Open-Domain Question Answering",
+   "u": "https://arxiv.org/abs/2004.04906"
+  }
+ },
+ "Reranking": {
+  "year": 2019,
+  "what": "BERT as a passage reranker",
+  "source": {
+   "t": "Passage Re-ranking with BERT",
+   "u": "https://arxiv.org/abs/1901.04085"
+  }
+ },
+ "Agentic RAG": {
+  "year": 2023,
+  "what": "Self-RAG decides when to retrieve and critiques itself",
+  "source": {
+   "t": "Self-RAG",
+   "u": "https://arxiv.org/abs/2310.11511"
+  }
+ },
+ "Citations": {
+  "year": 2021,
+  "what": "WebGPT answers with cited sources",
+  "source": {
+   "t": "WebGPT",
+   "u": "https://arxiv.org/abs/2112.09332"
+  }
+ },
+ "Recall@k": {
+  "year": 1992,
+  "what": "TREC starts large-scale evaluation of ranked retrieval",
+  "source": {
+   "t": "Text Retrieval Conference",
+   "u": "https://en.wikipedia.org/wiki/Text_Retrieval_Conference"
+  }
+ },
+ "HNSW Indexes": {
+  "year": 2016,
+  "what": "Hierarchical navigable small world graphs",
+  "source": {
+   "t": "Efficient and robust approximate nearest neighbor search using HNSW graphs",
+   "u": "https://arxiv.org/abs/1603.09320"
+  }
+ },
+ "Query Rewriting": {
+  "year": 2023,
+  "what": "Rewrite-retrieve-read",
+  "source": {
+   "t": "Query Rewriting for Retrieval-Augmented Large Language Models",
+   "u": "https://arxiv.org/abs/2305.14283"
+  }
+ },
+ "HyDE": {
+  "year": 2022,
+  "what": "Hypothetical document embeddings",
+  "source": {
+   "t": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+   "u": "https://arxiv.org/abs/2212.10496"
+  }
+ },
+ "Contextual Retrieval": {
+  "year": 2024,
+  "what": "Anthropic’s contextual retrieval",
+  "source": {
+   "t": "Introducing Contextual Retrieval",
+   "u": "https://www.anthropic.com/news/contextual-retrieval"
+  }
+ },
+ "Parent-Child Chunking": {
+  "year": 2024,
+  "what": "RAPTOR retrieves across chunks and the summaries above them",
+  "source": {
+   "t": "RAPTOR",
+   "u": "https://arxiv.org/abs/2401.18059"
+  }
+ },
+ "GraphRAG": {
+  "year": 2024,
+  "what": "Microsoft’s GraphRAG",
+  "source": {
+   "t": "From Local to Global: A Graph RAG Approach",
+   "u": "https://arxiv.org/abs/2404.16130"
+  }
+ },
+ "MRR and nDCG": {
+  "year": 2002,
+  "what": "Järvelin and Kekäläinen’s discounted cumulative gain",
+  "source": {
+   "t": "Discounted cumulative gain",
+   "u": "https://en.wikipedia.org/wiki/Discounted_cumulative_gain"
+  }
+ },
+ "Load Balancing": {
+  "year": 1995,
+  "what": "RFC 1794: DNS support for load balancing",
+  "source": {
+   "t": "Round-robin DNS",
+   "u": "https://en.wikipedia.org/wiki/Round-robin_DNS"
+  }
+ },
+ "Model Routing": {
+  "year": 2024,
+  "what": "RouteLLM learns which model to call",
+  "source": {
+   "t": "RouteLLM",
+   "u": "https://arxiv.org/abs/2406.18665"
+  }
+ },
+ "Streaming Responses": {
+  "year": 2022,
+  "what": "ChatGPT streams answers token by token",
+  "source": {
+   "t": "Introducing ChatGPT",
+   "u": "https://openai.com/index/chatgpt/"
+  }
+ },
+ "Time to First Token": {
+  "year": 2023,
+  "what": "Splitwise measures prompt (time to first token) and token phases separately",
+  "source": {
+   "t": "Splitwise",
+   "u": "https://arxiv.org/abs/2311.18677"
+  }
+ },
+ "Token Budgets": {
+  "year": 2025,
+  "what": "Extended thinking with a token budget",
+  "source": {
+   "t": "Claude 3.7 Sonnet and Claude Code",
+   "u": "https://www.anthropic.com/news/claude-3-7-sonnet"
+  }
+ },
+ "Context Window Management": {
+  "year": 2023,
+  "what": "MemGPT pages context in and out",
+  "source": {
+   "t": "MemGPT: Towards LLMs as Operating Systems",
+   "u": "https://arxiv.org/abs/2310.08560"
+  }
+ },
+ "Provider Rate Limits": {
+  "year": 2020,
+  "what": "The OpenAI API launches with usage limits",
+  "source": {
+   "t": "OpenAI API",
+   "u": "https://openai.com/index/openai-api/"
+  }
+ },
+ "Timeouts": {
+  "year": 1981,
+  "what": "TCP’s retransmission timeout (RFC 793)",
+  "source": {
+   "t": "RFC 793: Transmission Control Protocol",
+   "u": "https://www.rfc-editor.org/rfc/rfc793"
+  }
+ },
+ "Circuit Breakers": {
+  "year": 2014,
+  "what": "Martin Fowler writes up the pattern Nygard’s Release It! popularised",
+  "source": {
+   "t": "CircuitBreaker",
+   "u": "https://martinfowler.com/bliki/CircuitBreaker.html"
+  }
+ },
+ "Async Job Pipelines": {
+  "year": 2009,
+  "what": "Celery’s first release",
+  "source": {
+   "t": "celery 0.1.2",
+   "u": "https://pypi.org/project/celery/0.1.2/"
+  }
+ },
+ "Multi-tenant Design": {
+  "year": 1960,
+  "approx": true,
+  "what": "Companies rent shared mainframe time",
+  "source": {
+   "t": "Multitenancy",
+   "u": "https://en.wikipedia.org/wiki/Multitenancy"
+  }
+ },
+ "RAG vs Fine-tuning": {
+  "year": 2023,
+  "what": "Retrieval and fine-tuning compared for knowledge",
+  "source": {
+   "t": "Fine-Tuning or Retrieval?",
+   "u": "https://arxiv.org/abs/2312.05934"
+  }
+ },
+ "Cost Optimization": {
+  "year": 2023,
+  "what": "FrugalGPT cascades cheaper models first",
+  "source": {
+   "t": "FrugalGPT",
+   "u": "https://arxiv.org/abs/2305.05176"
+  }
+ },
+ "CDNs": {
+  "year": 1998,
+  "what": "Akamai is founded",
+  "source": {
+   "t": "Akamai Technologies",
+   "u": "https://en.wikipedia.org/wiki/Akamai_Technologies"
+  }
+ },
+ "Model Fallbacks": {
+  "year": 2023,
+  "what": "LLM cascades fall back between models",
+  "source": {
+   "t": "FrugalGPT",
+   "u": "https://arxiv.org/abs/2305.05176"
+  }
+ },
+ "LLM Gateways (LiteLLM)": {
+  "year": 2023,
+  "what": "LiteLLM’s first release",
+  "source": {
+   "t": "litellm 0.1.0",
+   "u": "https://pypi.org/project/litellm/0.1.0/"
+  }
+ },
+ "Semantic Caching": {
+  "year": 2023,
+  "what": "GPTCache’s first release",
+  "source": {
+   "t": "gptcache 0.1.1",
+   "u": "https://pypi.org/project/gptcache/0.1.1/"
+  }
+ },
+ "Prefix Caching": {
+  "year": 2023,
+  "what": "RadixAttention reuses shared prefixes",
+  "source": {
+   "t": "SGLang",
+   "u": "https://arxiv.org/abs/2312.07104"
+  }
+ },
+ "Load Shedding": {
+  "year": 1996,
+  "what": "HTTP/1.0’s 503 lets an overloaded server turn requests away",
+  "source": {
+   "t": "RFC 1945: HTTP/1.0",
+   "u": "https://www.rfc-editor.org/rfc/rfc1945"
+  }
+ },
+ "Single-flight Locks": {
+  "year": 2012,
+  "what": "Go’s singleflight suppresses duplicate calls",
+  "source": {
+   "t": "groupcache singleflight",
+   "u": "https://github.com/golang/groupcache/blob/master/singleflight/singleflight.go"
+  }
+ },
+ "Throughput vs Latency": {
+  "year": 1961,
+  "what": "Little’s law relates the two",
+  "source": {
+   "t": "Little’s law",
+   "u": "https://en.wikipedia.org/wiki/Little%27s_law"
+  }
+ },
+ "Inference Serving with vLLM": {
+  "year": 2023,
+  "what": "vLLM and PagedAttention",
+  "source": {
+   "t": "Efficient Memory Management for LLM Serving with PagedAttention",
+   "u": "https://arxiv.org/abs/2309.06180"
+  }
+ },
+ "Continuous Batching": {
+  "year": 2022,
+  "what": "Orca’s iteration-level scheduling",
+  "source": {
+   "t": "Orca (OSDI 22)",
+   "u": "https://www.usenix.org/conference/osdi22/presentation/yu"
+  }
+ },
+ "PagedAttention": {
+  "year": 2023,
+  "what": "PagedAttention",
+  "source": {
+   "t": "Efficient Memory Management for LLM Serving with PagedAttention",
+   "u": "https://arxiv.org/abs/2309.06180"
+  }
+ },
+ "Speculative Decoding": {
+  "year": 2022,
+  "what": "Speculative decoding",
+  "source": {
+   "t": "Fast Inference from Transformers via Speculative Decoding",
+   "u": "https://arxiv.org/abs/2211.17192"
+  }
+ },
+ "GPU vs API Cost": {
+  "year": 2023,
+  "what": "Llama 2’s licence makes self-hosting a real alternative to APIs",
+  "source": {
+   "t": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+   "u": "https://arxiv.org/abs/2307.09288"
+  }
+ },
+ "Batch Inference": {
+  "year": 2024,
+  "what": "Message Batches at half the price",
+  "source": {
+   "t": "Introducing the Message Batches API",
+   "u": "https://claude.com/blog/message-batches-api"
+  }
+ },
+ "Tool Calling": {
+  "year": 2023,
+  "what": "Toolformer teaches models to call APIs (function calling follows)",
+  "source": {
+   "t": "Toolformer",
+   "u": "https://arxiv.org/abs/2302.04761"
+  }
+ },
+ "Tool Execution Workflows": {
+  "year": 2023,
+  "what": "Function calling in the OpenAI API",
+  "source": {
+   "t": "Function calling and other API updates",
+   "u": "https://openai.com/index/function-calling-and-other-api-updates/"
+  }
+ },
+ "Tool Design": {
+  "year": 2025,
+  "what": "Anthropic on writing tools for agents",
+  "source": {
+   "t": "Writing effective tools for AI agents",
+   "u": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+  }
+ },
+ "The Agent Loop": {
+  "year": 2023,
+  "what": "AutoGPT runs models in a loop",
+  "source": {
+   "t": "AutoGPT",
+   "u": "https://en.wikipedia.org/wiki/AutoGPT"
+  }
+ },
+ "ReAct Pattern": {
+  "year": 2022,
+  "what": "ReAct interleaves reasoning and acting",
+  "source": {
+   "t": "ReAct",
+   "u": "https://arxiv.org/abs/2210.03629"
+  }
+ },
+ "Stop Conditions": {
+  "year": 2024,
+  "what": "Agents stop on a goal, a limit or a checkpoint",
+  "source": {
+   "t": "Building effective agents",
+   "u": "https://www.anthropic.com/engineering/building-effective-agents"
+  }
+ },
+ "Intent Classification": {
+  "year": 2019,
+  "what": "BERT for joint intent classification and slot filling",
+  "source": {
+   "t": "BERT for Joint Intent Classification and Slot Filling",
+   "u": "https://arxiv.org/abs/1902.10909"
+  }
+ },
+ "Fallback for Bad Model Output": {
+  "year": 2023,
+  "what": "instructor validates LLM output and re-asks",
+  "source": {
+   "t": "instructor 0.2.1",
+   "u": "https://pypi.org/project/instructor/0.2.1/"
+  }
+ },
+ "Web Search Tool": {
+  "year": 2021,
+  "what": "WebGPT browses the web",
+  "source": {
+   "t": "WebGPT",
+   "u": "https://arxiv.org/abs/2112.09332"
+  }
+ },
+ "External API Integration": {
+  "year": 2023,
+  "what": "Gorilla connects LLMs to thousands of APIs",
+  "source": {
+   "t": "Gorilla",
+   "u": "https://arxiv.org/abs/2305.15334"
+  }
+ },
+ "MCP Servers": {
+  "year": 2024,
+  "what": "Anthropic introduces the Model Context Protocol",
+  "source": {
+   "t": "Introducing the Model Context Protocol",
+   "u": "https://www.anthropic.com/news/model-context-protocol"
+  }
+ },
+ "MCP Clients": {
+  "year": 2024,
+  "what": "Model Context Protocol released",
+  "source": {
+   "t": "Introducing the Model Context Protocol",
+   "u": "https://www.anthropic.com/news/model-context-protocol"
+  }
+ },
+ "LangGraph": {
+  "year": 2024,
+  "what": "LangChain releases LangGraph",
+  "source": {
+   "t": "LangGraph",
+   "u": "https://www.langchain.com/blog/langgraph"
+  }
+ },
+ "State and Checkpoints": {
+  "year": 2024,
+  "what": "LangGraph persists agent state",
+  "source": {
+   "t": "LangGraph",
+   "u": "https://www.langchain.com/blog/langgraph"
+  }
+ },
+ "Human in the Loop": {
+  "year": 1998,
+  "what": "The US DoD simulation glossary defines human-in-the-loop",
+  "source": {
+   "t": "Human-in-the-loop",
+   "u": "https://en.wikipedia.org/wiki/Human-in-the-loop"
+  }
+ },
+ "Context Engineering": {
+  "year": 2025,
+  "what": "Anthropic on context engineering for agents",
+  "source": {
+   "t": "Effective context engineering for AI agents",
+   "u": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+  }
+ },
+ "Context Compaction": {
+  "year": 2025,
+  "what": "Compaction keeps long agent runs inside the window",
+  "source": {
+   "t": "Effective context engineering for AI agents",
+   "u": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+  }
+ },
+ "Short-term Memory": {
+  "year": 2023,
+  "what": "CoALA frames working memory for agents",
+  "source": {
+   "t": "Cognitive Architectures for Language Agents",
+   "u": "https://arxiv.org/abs/2309.02427"
+  }
+ },
+ "Long-term Memory": {
+  "year": 2023,
+  "what": "Generative agents keep a memory stream",
+  "source": {
+   "t": "Generative Agents",
+   "u": "https://arxiv.org/abs/2304.03442"
+  }
+ },
+ "Memory Extraction": {
+  "year": 2025,
+  "what": "Mem0 extracts facts into memory",
+  "source": {
+   "t": "Mem0",
+   "u": "https://arxiv.org/abs/2504.19413"
+  }
+ },
+ "Memory Updates and Conflicts": {
+  "year": 2025,
+  "what": "Mem0 adds, updates and deletes memories",
+  "source": {
+   "t": "Mem0",
+   "u": "https://arxiv.org/abs/2504.19413"
+  }
+ },
+ "Memory Retrieval": {
+  "year": 2023,
+  "what": "Generative agents retrieve by recency, importance and relevance",
+  "source": {
+   "t": "Generative Agents",
+   "u": "https://arxiv.org/abs/2304.03442"
+  }
+ },
+ "Planning": {
+  "year": 2023,
+  "what": "Plan-and-Solve prompting",
+  "source": {
+   "t": "Plan-and-Solve Prompting",
+   "u": "https://arxiv.org/abs/2305.04091"
+  }
+ },
+ "Reflection": {
+  "year": 2023,
+  "what": "Reflexion",
+  "source": {
+   "t": "Reflexion",
+   "u": "https://arxiv.org/abs/2303.11366"
+  }
+ },
+ "Research / Writer Split": {
+  "year": 2024,
+  "what": "STORM researches, then writes",
+  "source": {
+   "t": "STORM",
+   "u": "https://arxiv.org/abs/2402.14207"
+  }
+ },
+ "Orchestrator-Worker Pattern": {
+  "year": 2024,
+  "what": "Anthropic’s orchestrator-workers workflow",
+  "source": {
+   "t": "Building effective agents",
+   "u": "https://www.anthropic.com/engineering/building-effective-agents"
+  }
+ },
+ "Multi-agent Handoffs": {
+  "year": 2023,
+  "what": "AutoGen multi-agent conversations",
+  "source": {
+   "t": "AutoGen",
+   "u": "https://arxiv.org/abs/2308.08155"
+  }
+ },
+ "Parallel Steps": {
+  "year": 2023,
+  "what": "LLMCompiler runs tool calls in parallel",
+  "source": {
+   "t": "An LLM Compiler for Parallel Function Calling",
+   "u": "https://arxiv.org/abs/2312.04511"
+  }
+ },
+ "Skip the LLM When You Can": {
+  "year": 2024,
+  "what": "“Find the simplest solution possible”",
+  "source": {
+   "t": "Building effective agents",
+   "u": "https://www.anthropic.com/engineering/building-effective-agents"
+  }
+ },
+ "Tool Call Validation": {
+  "year": 2023,
+  "what": "Function calls described by JSON Schema",
+  "source": {
+   "t": "Function calling and other API updates",
+   "u": "https://openai.com/index/function-calling-and-other-api-updates/"
+  }
+ },
+ "MCP vs API vs Tool Call": {
+  "year": 2024,
+  "what": "MCP standardises tools across apps",
+  "source": {
+   "t": "Introducing the Model Context Protocol",
+   "u": "https://www.anthropic.com/news/model-context-protocol"
+  }
+ },
+ "Agent Skills": {
+  "year": 2025,
+  "what": "Anthropic introduces Agent Skills",
+  "source": {
+   "t": "Introducing Agent Skills",
+   "u": "https://claude.com/blog/skills"
+  }
+ },
+ "OpenAI Agents SDK": {
+  "year": 2025,
+  "what": "OpenAI releases the Agents SDK",
+  "source": {
+   "t": "New tools for building agents",
+   "u": "https://openai.com/index/new-tools-for-building-agents/"
+  }
+ },
+ "A2A Protocol": {
+  "year": 2025,
+  "what": "Google announces Agent2Agent",
+  "source": {
+   "t": "A2A: A new era of agent interoperability",
+   "u": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/"
+  }
+ },
+ "Harness Engineering": {
+  "year": 2026,
+  "what": "OpenAI names harness engineering",
+  "source": {
+   "t": "Harness engineering",
+   "u": "https://openai.com/index/harness-engineering/"
+  }
+ },
+ "Memory Consolidation": {
+  "year": 2025,
+  "what": "Sleep-time compute reorganises memory between turns",
+  "source": {
+   "t": "Sleep-time Compute",
+   "u": "https://arxiv.org/abs/2504.13171"
+  }
+ },
+ "Async Memory Writes": {
+  "year": 2024,
+  "what": "LangMem forms memories in the background",
+  "source": {
+   "t": "langmem 0.0.0rc0",
+   "u": "https://pypi.org/project/langmem/0.0.0rc0/"
+  }
+ },
+ "Explicit Memory (\"Remember This\")": {
+  "year": 2024,
+  "what": "ChatGPT memory: “remember that…”",
+  "source": {
+   "t": "Memory and new controls for ChatGPT",
+   "u": "https://openai.com/index/memory-and-new-controls-for-chatgpt/"
+  }
+ },
+ "Time-aware Memory": {
+  "year": 2025,
+  "what": "Zep’s temporal knowledge graph",
+  "source": {
+   "t": "Zep",
+   "u": "https://arxiv.org/abs/2501.13956"
+  }
+ },
+ "Conversation History Search": {
+  "year": 2025,
+  "what": "ChatGPT references all past conversations",
+  "source": {
+   "t": "Memory and new controls for ChatGPT",
+   "u": "https://openai.com/index/memory-and-new-controls-for-chatgpt/"
+  }
+ },
+ "Memory Cold Start": {
+  "year": 1994,
+  "what": "The cold-start problem described for interface agents",
+  "source": {
+   "t": "Cold start (recommender systems)",
+   "u": "https://en.wikipedia.org/wiki/Cold_start_(recommender_systems)"
+  }
+ },
+ "Validate Memory Before Saving": {
+  "year": 2024,
+  "what": "Poisoned memories steer agents",
+  "source": {
+   "t": "AgentPoison",
+   "u": "https://arxiv.org/abs/2407.12784"
+  }
+ },
+ "Checkpoint Pruning": {
+  "year": 2024,
+  "what": "LangGraph saves a checkpoint per step, which pruning keeps in check",
+  "source": {
+   "t": "LangGraph",
+   "u": "https://www.langchain.com/blog/langgraph"
+  }
+ },
+ "REST APIs": {
+  "year": 2000,
+  "what": "Roy Fielding’s dissertation defines REST",
+  "source": {
+   "t": "REST",
+   "u": "https://en.wikipedia.org/wiki/REST"
+  }
+ },
+ "FastAPI": {
+  "year": 2018,
+  "what": "Sebastián Ramírez releases FastAPI",
+  "source": {
+   "t": "FastAPI",
+   "u": "https://en.wikipedia.org/wiki/FastAPI"
+  }
+ },
+ "HTTP and Status Codes": {
+  "year": 1996,
+  "what": "HTTP/1.0 (RFC 1945) defines status codes",
+  "source": {
+   "t": "RFC 1945: HTTP/1.0",
+   "u": "https://www.rfc-editor.org/rfc/rfc1945"
+  }
+ },
+ "Async and Await": {
+  "year": 2015,
+  "what": "PEP 492 adds async and await",
+  "source": {
+   "t": "PEP 492 – Coroutines with async and await syntax",
+   "u": "https://peps.python.org/pep-0492/"
+  }
+ },
+ "Streaming with SSE": {
+  "year": 2004,
+  "what": "Ian Hickson specifies server-sent events",
+  "source": {
+   "t": "Server-sent events",
+   "u": "https://en.wikipedia.org/wiki/Server-sent_events"
+  }
+ },
+ "SQL": {
+  "year": 1973,
+  "what": "SQL (SEQUEL) first appears at IBM",
+  "source": {
+   "t": "SQL",
+   "u": "https://en.wikipedia.org/wiki/SQL"
+  }
+ },
+ "Database Indexing": {
+  "year": 1970,
+  "what": "Bayer and McCreight invent the B-tree",
+  "source": {
+   "t": "B-tree",
+   "u": "https://en.wikipedia.org/wiki/B-tree"
+  }
+ },
+ "Transactions and ACID": {
+  "year": 1983,
+  "what": "Härder and Reuter coin ACID",
+  "source": {
+   "t": "ACID",
+   "u": "https://en.wikipedia.org/wiki/ACID"
+  }
+ },
+ "ORM with SQLAlchemy": {
+  "year": 2006,
+  "what": "SQLAlchemy’s first release",
+  "source": {
+   "t": "SQLAlchemy",
+   "u": "https://en.wikipedia.org/wiki/SQLAlchemy"
+  }
+ },
+ "Database Migrations with Alembic": {
+  "year": 2011,
+  "what": "Alembic’s first release",
+  "source": {
+   "t": "alembic 0.1.0",
+   "u": "https://pypi.org/project/alembic/0.1.0/"
+  }
+ },
+ "Caching with Redis": {
+  "year": 2009,
+  "what": "Salvatore Sanfilippo releases Redis",
+  "source": {
+   "t": "Redis",
+   "u": "https://en.wikipedia.org/wiki/Redis"
+  }
+ },
+ "Authentication with JWT": {
+  "year": 2015,
+  "what": "RFC 7519 standardises JSON Web Tokens",
+  "source": {
+   "t": "RFC 7519: JSON Web Token",
+   "u": "https://www.rfc-editor.org/rfc/rfc7519"
+  }
+ },
+ "Input Validation with Pydantic": {
+  "year": 2017,
+  "what": "Pydantic’s first release",
+  "source": {
+   "t": "pydantic 0.0.1",
+   "u": "https://pypi.org/project/pydantic/0.0.1/"
+  }
+ },
+ "Rate Limiting": {
+  "year": 1986,
+  "what": "The token bucket algorithm",
+  "source": {
+   "t": "Token bucket",
+   "u": "https://en.wikipedia.org/wiki/Token_bucket"
+  }
+ },
+ "Idempotency Keys": {
+  "year": 2017,
+  "what": "Stripe on idempotency keys",
+  "source": {
+   "t": "Designing robust and predictable APIs with idempotency",
+   "u": "https://stripe.com/blog/idempotency"
+  }
+ },
+ "Retries with Backoff": {
+  "year": 1973,
+  "what": "Lam’s retransmission control, an early backoff algorithm",
+  "source": {
+   "t": "Exponential backoff",
+   "u": "https://en.wikipedia.org/wiki/Exponential_backoff"
+  }
+ },
+ "Background Jobs": {
+  "year": 1975,
+  "what": "Unix cron schedules jobs",
+  "source": {
+   "t": "cron",
+   "u": "https://en.wikipedia.org/wiki/Cron"
+  }
+ },
+ "Webhooks": {
+  "year": 2007,
+  "what": "Jeff Lindsay coins “webhook”",
+  "source": {
+   "t": "Webhook",
+   "u": "https://en.wikipedia.org/wiki/Webhook"
+  }
+ },
+ "Logging and Monitoring": {
+  "year": 1980,
+  "approx": true,
+  "what": "Eric Allman’s syslog",
+  "source": {
+   "t": "Syslog",
+   "u": "https://en.wikipedia.org/wiki/Syslog"
+  }
+ },
+ "Error Tracking": {
+  "year": 2010,
+  "what": "Sentry’s first release (django-sentry)",
+  "source": {
+   "t": "django-sentry 1.0",
+   "u": "https://pypi.org/project/django-sentry/1.0/"
+  }
+ },
+ "OAuth 2.0": {
+  "year": 2012,
+  "what": "RFC 6749 publishes OAuth 2.0",
+  "source": {
+   "t": "RFC 6749: OAuth 2.0",
+   "u": "https://www.rfc-editor.org/rfc/rfc6749"
+  }
+ },
+ "REST API Design": {
+  "year": 2011,
+  "what": "Swagger, later OpenAPI",
+  "source": {
+   "t": "OpenAPI Specification",
+   "u": "https://en.wikipedia.org/wiki/OpenAPI_Specification"
+  }
+ },
+ "Layered Architecture": {
+  "year": 1968,
+  "what": "Dijkstra’s layered THE system",
+  "source": {
+   "t": "THE multiprogramming system",
+   "u": "https://en.wikipedia.org/wiki/THE_multiprogramming_system"
+  }
+ },
+ "SQL vs NoSQL": {
+  "year": 2009,
+  "what": "“NoSQL” names non-relational databases",
+  "source": {
+   "t": "NoSQL",
+   "u": "https://en.wikipedia.org/wiki/NoSQL"
+  }
+ },
+ "Pagination": {
+  "year": 2010,
+  "what": "RFC 5988 Link headers for next and previous pages",
+  "source": {
+   "t": "RFC 5988: Web Linking",
+   "u": "https://www.rfc-editor.org/rfc/rfc5988"
+  }
+ },
+ "File Uploads to S3": {
+  "year": 2006,
+  "what": "Amazon S3 launches",
+  "source": {
+   "t": "Amazon S3",
+   "u": "https://en.wikipedia.org/wiki/Amazon_S3"
+  }
+ },
+ "WebSockets": {
+  "year": 2011,
+  "what": "RFC 6455 standardises WebSocket",
+  "source": {
+   "t": "RFC 6455: The WebSocket Protocol",
+   "u": "https://www.rfc-editor.org/rfc/rfc6455"
+  }
+ },
+ "Message Queues": {
+  "year": 1993,
+  "what": "IBM MQSeries",
+  "source": {
+   "t": "IBM MQ",
+   "u": "https://en.wikipedia.org/wiki/IBM_MQ"
+  }
+ },
+ "Golden Datasets": {
+  "year": 2023,
+  "what": "OpenAI Evals runs models against curated reference sets",
+  "source": {
+   "t": "GPT-4",
+   "u": "https://openai.com/index/gpt-4-research/"
+  }
+ },
+ "Error Analysis": {
+  "year": 2024,
+  "what": "Reading traces to find failure modes",
+  "source": {
+   "t": "Your AI Product Needs Evals",
+   "u": "https://hamel.dev/blog/posts/evals/"
+  }
+ },
+ "Failure Handling": {
+  "year": 2025,
+  "what": "MAST classifies how multi-agent LLM systems fail",
+  "source": {
+   "t": "Why Do Multi-Agent LLM Systems Fail?",
+   "u": "https://arxiv.org/abs/2503.13657"
+  }
+ },
+ "LLM as a Judge": {
+  "year": 2023,
+  "what": "MT-Bench and Chatbot Arena",
+  "source": {
+   "t": "Judging LLM-as-a-Judge",
+   "u": "https://arxiv.org/abs/2306.05685"
+  }
+ },
+ "Synthetic Test Data": {
+  "year": 2022,
+  "what": "Self-Instruct generates training and test data",
+  "source": {
+   "t": "Self-Instruct",
+   "u": "https://arxiv.org/abs/2212.10560"
+  }
+ },
+ "Regression Evals in CI": {
+  "year": 2023,
+  "what": "OpenAI open-sources Evals",
+  "source": {
+   "t": "GPT-4",
+   "u": "https://openai.com/index/gpt-4-research/"
+  }
+ },
+ "Multi-turn Evals": {
+  "year": 2023,
+  "what": "MT-Bench scores multi-turn conversations",
+  "source": {
+   "t": "Judging LLM-as-a-Judge",
+   "u": "https://arxiv.org/abs/2306.05685"
+  }
+ },
+ "Multi-session Evals": {
+  "year": 2021,
+  "what": "Multi-Session Chat",
+  "source": {
+   "t": "Beyond Goldfish Memory",
+   "u": "https://arxiv.org/abs/2107.07567"
+  }
+ },
+ "Faithfulness": {
+  "year": 2023,
+  "what": "RAGAS faithfulness",
+  "source": {
+   "t": "RAGAS",
+   "u": "https://arxiv.org/abs/2309.15217"
+  }
+ },
+ "Hallucination Detection": {
+  "year": 2023,
+  "what": "SelfCheckGPT",
+  "source": {
+   "t": "SelfCheckGPT",
+   "u": "https://arxiv.org/abs/2303.08896"
+  }
+ },
+ "A/B Testing Prompts": {
+  "year": 2000,
+  "what": "Online A/B tests (later run on prompts)",
+  "source": {
+   "t": "A/B testing",
+   "u": "https://en.wikipedia.org/wiki/A/B_testing"
+  }
+ },
+ "A/B Testing Models": {
+  "year": 2023,
+  "what": "Chatbot Arena compares models head to head with real users",
+  "source": {
+   "t": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+   "u": "https://arxiv.org/abs/2306.05685"
+  }
+ },
+ "Tracing": {
+  "year": 2010,
+  "what": "Google’s Dapper",
+  "source": {
+   "t": "Dapper",
+   "u": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/"
+  }
+ },
+ "Langfuse": {
+  "year": 2023,
+  "what": "Langfuse’s first release",
+  "source": {
+   "t": "langfuse 0.0.1",
+   "u": "https://pypi.org/project/langfuse/0.0.1/"
+  }
+ },
+ "Opik": {
+  "year": 2024,
+  "what": "Comet releases Opik",
+  "source": {
+   "t": "opik 0.1",
+   "u": "https://pypi.org/project/opik/0.1/"
+  }
+ },
+ "Cost per Request": {
+  "year": 2020,
+  "what": "Per-token API billing makes cost per request a metric",
+  "source": {
+   "t": "OpenAI API",
+   "u": "https://openai.com/index/openai-api/"
+  }
+ },
+ "P95 Latency": {
+  "year": 2013,
+  "what": "“The Tail at Scale” puts high percentiles first",
+  "source": {
+   "t": "The Tail at Scale",
+   "u": "https://research.google/pubs/the-tail-at-scale/"
+  }
+ },
+ "Judge Calibration": {
+  "year": 2023,
+  "what": "LLM judges are biased by position",
+  "source": {
+   "t": "Large Language Models are not Fair Evaluators",
+   "u": "https://arxiv.org/abs/2305.17926"
+  }
+ },
+ "Repeat Runs for Flaky Results": {
+  "year": 2021,
+  "what": "pass@k over repeated samples",
+  "source": {
+   "t": "Evaluating Large Language Models Trained on Code",
+   "u": "https://arxiv.org/abs/2107.03374"
+  }
+ },
+ "Pairwise Comparison": {
+  "year": 1952,
+  "what": "The Bradley–Terry model",
+  "source": {
+   "t": "Bradley–Terry model",
+   "u": "https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model"
+  }
+ },
+ "Rubric Scoring": {
+  "year": 2023,
+  "what": "Prometheus scores against rubrics",
+  "source": {
+   "t": "Prometheus",
+   "u": "https://arxiv.org/abs/2310.08491"
+  }
+ },
+ "Answer Relevance": {
+  "year": 2023,
+  "what": "RAGAS answer relevance",
+  "source": {
+   "t": "RAGAS",
+   "u": "https://arxiv.org/abs/2309.15217"
+  }
+ },
+ "Context Precision": {
+  "year": 2023,
+  "what": "RAGAS context metrics",
+  "source": {
+   "t": "RAGAS",
+   "u": "https://arxiv.org/abs/2309.15217"
+  }
+ },
+ "Tool Call Accuracy": {
+  "year": 2023,
+  "what": "ToolBench evaluates tool use",
+  "source": {
+   "t": "ToolLLM",
+   "u": "https://arxiv.org/abs/2307.16789"
+  }
+ },
+ "Trajectory Evals": {
+  "year": 2023,
+  "what": "AgentBench evaluates multi-step agents",
+  "source": {
+   "t": "AgentBench",
+   "u": "https://arxiv.org/abs/2308.03688"
+  }
+ },
+ "Human Labeling": {
+  "year": 2005,
+  "what": "Amazon Mechanical Turk",
+  "source": {
+   "t": "Amazon Mechanical Turk",
+   "u": "https://en.wikipedia.org/wiki/Amazon_Mechanical_Turk"
+  }
+ },
+ "Prompt Drift Checks": {
+  "year": 2023,
+  "what": "GPT-4’s behaviour shifts between versions",
+  "source": {
+   "t": "How is ChatGPT’s behavior changing over time?",
+   "u": "https://arxiv.org/abs/2307.09009"
+  }
+ },
+ "OpenTelemetry for LLMs": {
+  "year": 2024,
+  "what": "OpenTelemetry generative AI conventions",
+  "source": {
+   "t": "OpenTelemetry for Generative AI",
+   "u": "https://opentelemetry.io/blog/2024/otel-generative-ai/"
+  }
+ },
+ "User Feedback Loops": {
+  "year": 2022,
+  "what": "Thumbs up and down on ChatGPT answers",
+  "source": {
+   "t": "Introducing ChatGPT",
+   "u": "https://openai.com/index/chatgpt/"
+  }
+ },
+ "Interleaving": {
+  "year": null
+ },
+ "Multi-armed Bandits": {
+  "year": 1952,
+  "what": "Robbins frames the bandit problem",
+  "source": {
+   "t": "Multi-armed bandit",
+   "u": "https://en.wikipedia.org/wiki/Multi-armed_bandit"
+  }
+ },
+ "Data Drift": {
+  "year": 1986,
+  "approx": true,
+  "what": "Concept drift in machine learning",
+  "source": {
+   "t": "Concept drift",
+   "u": "https://en.wikipedia.org/wiki/Concept_drift"
+  }
+ },
+ "Model Drift": {
+  "year": 1986,
+  "approx": true,
+  "what": "Models degrade as data shifts",
+  "source": {
+   "t": "Concept drift",
+   "u": "https://en.wikipedia.org/wiki/Concept_drift"
+  }
+ },
+ "Prompt Injection": {
+  "year": 2022,
+  "what": "Simon Willison names prompt injection",
+  "source": {
+   "t": "Prompt injection attacks against GPT-3",
+   "u": "https://simonwillison.net/2022/Sep/12/prompt-injection/"
+  }
+ },
+ "Indirect Prompt Injection": {
+  "year": 2023,
+  "what": "Injection through retrieved content",
+  "source": {
+   "t": "Not what you’ve signed up for",
+   "u": "https://arxiv.org/abs/2302.12173"
+  }
+ },
+ "Jailbreaks": {
+  "year": 2023,
+  "what": "Why safety training fails",
+  "source": {
+   "t": "Jailbroken",
+   "u": "https://arxiv.org/abs/2307.02483"
+  }
+ },
+ "Input Guardrails": {
+  "year": 2023,
+  "what": "NeMo Guardrails",
+  "source": {
+   "t": "NeMo Guardrails",
+   "u": "https://arxiv.org/abs/2310.10501"
+  }
+ },
+ "Output Validation": {
+  "year": 2023,
+  "what": "Llama Guard classifies model output",
+  "source": {
+   "t": "Llama Guard",
+   "u": "https://arxiv.org/abs/2312.06674"
+  }
+ },
+ "Content Moderation": {
+  "year": 2022,
+  "what": "OpenAI’s moderation classifier",
+  "source": {
+   "t": "A Holistic Approach to Undesired Content Detection",
+   "u": "https://arxiv.org/abs/2208.03274"
+  }
+ },
+ "PII Redaction": {
+  "year": 2020,
+  "what": "Microsoft Presidio on PyPI",
+  "source": {
+   "t": "presidio-analyzer",
+   "u": "https://pypi.org/project/presidio-analyzer/"
+  }
+ },
+ "Data Leakage": {
+  "year": 2020,
+  "what": "Training data extracted from GPT-2",
+  "source": {
+   "t": "Extracting Training Data from Large Language Models",
+   "u": "https://arxiv.org/abs/2012.07805"
+  }
+ },
+ "Data Privacy": {
+  "year": 2016,
+  "what": "The GDPR is adopted",
+  "source": {
+   "t": "General Data Protection Regulation",
+   "u": "https://en.wikipedia.org/wiki/General_Data_Protection_Regulation"
+  }
+ },
+ "Least-privilege Tools": {
+  "year": 1975,
+  "what": "Saltzer and Schroeder’s principle of least privilege",
+  "source": {
+   "t": "Principle of least privilege",
+   "u": "https://en.wikipedia.org/wiki/Principle_of_least_privilege"
+  }
+ },
+ "Authorization for Agents": {
+  "year": 2025,
+  "what": "MCP adds OAuth-based authorization",
+  "source": {
+   "t": "MCP 2025-03-26: Authorization",
+   "u": "https://modelcontextprotocol.io/specification/2025-03-26/basic/authorization"
+  }
+ },
+ "Human Approval for Actions": {
+  "year": 2025,
+  "what": "OWASP LLM06:2025: approve high-impact actions",
+  "source": {
+   "t": "LLM06:2025 Excessive Agency",
+   "u": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+  }
+ },
+ "Access Control in RAG": {
+  "year": 2025,
+  "what": "OWASP LLM08:2025 calls for permission-aware retrieval",
+  "source": {
+   "t": "LLM08:2025 Vector and Embedding Weaknesses",
+   "u": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"
+  }
+ },
+ "Secrets Management": {
+  "year": 2011,
+  "what": "The Twelve-Factor App keeps credentials out of code",
+  "source": {
+   "t": "Twelve-Factor App methodology",
+   "u": "https://en.wikipedia.org/wiki/Twelve-Factor_App_methodology"
+  }
+ },
+ "Audit Logging": {
+  "year": 1983,
+  "what": "The Orange Book requires audit trails",
+  "source": {
+   "t": "Trusted Computer System Evaluation Criteria",
+   "u": "https://en.wikipedia.org/wiki/Trusted_Computer_System_Evaluation_Criteria"
+  }
+ },
+ "OWASP Top 10 for LLMs": {
+  "year": 2023,
+  "what": "OWASP Top 10 for LLM Applications",
+  "source": {
+   "t": "OWASP Top 10 for LLM Applications",
+   "u": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+  }
+ },
+ "Fail-open vs Fail-closed": {
+  "year": 1975,
+  "what": "Saltzer and Schroeder’s protection principles, fail-safe defaults among them",
+  "source": {
+   "t": "Principle of least privilege",
+   "u": "https://en.wikipedia.org/wiki/Principle_of_least_privilege"
+  }
+ },
+ "Memory Poisoning": {
+  "year": 2024,
+  "what": "AgentPoison poisons agent memory",
+  "source": {
+   "t": "AgentPoison",
+   "u": "https://arxiv.org/abs/2407.12784"
+  }
+ },
+ "Never Trust Client-sent History": {
+  "year": 2023,
+  "what": "OWASP’s LLM Top 10 treats client input as untrusted",
+  "source": {
+   "t": "OWASP Top 10 for LLM Applications",
+   "u": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+  }
+ },
+ "API Key Rotation": {
+  "year": 2020,
+  "what": "NIST SP 800-57 sets limited cryptoperiods for keys",
+  "source": {
+   "t": "Cryptoperiod",
+   "u": "https://en.wikipedia.org/wiki/Cryptoperiod"
+  }
+ },
+ "Tool Sandboxing": {
+  "year": 2025,
+  "what": "Claude Code sandboxes its tools",
+  "source": {
+   "t": "Making Claude Code more secure and autonomous",
+   "u": "https://www.anthropic.com/engineering/claude-code-sandboxing"
+  }
+ },
+ "Data Poisoning": {
+  "year": 2012,
+  "what": "Poisoning attacks against SVMs",
+  "source": {
+   "t": "Poisoning Attacks against Support Vector Machines",
+   "u": "https://arxiv.org/abs/1206.6389"
+  }
+ },
+ "MCP Server Trust": {
+  "year": 2025,
+  "what": "Tool poisoning in MCP servers",
+  "source": {
+   "t": "MCP Security Notification: Tool Poisoning Attacks",
+   "u": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks"
+  }
+ },
+ "Red Teaming": {
+  "year": 2022,
+  "what": "Red teaming language models with language models",
+  "source": {
+   "t": "Red Teaming Language Models with Language Models",
+   "u": "https://arxiv.org/abs/2202.03286"
+  }
+ },
+ "Docker": {
+  "year": 2013,
+  "what": "Docker released",
+  "source": {
+   "t": "Docker",
+   "u": "https://en.wikipedia.org/wiki/Docker_(software)"
+  }
+ },
+ "Docker Compose": {
+  "year": 2013,
+  "what": "Fig, which became Docker Compose",
+  "source": {
+   "t": "fig 0.0.1",
+   "u": "https://pypi.org/project/fig/0.0.1/"
+  }
+ },
+ "CI/CD Pipelines": {
+  "year": 1991,
+  "what": "Grady Booch names continuous integration",
+  "source": {
+   "t": "Continuous integration",
+   "u": "https://en.wikipedia.org/wiki/Continuous_integration"
+  }
+ },
+ "GitHub Actions": {
+  "year": 2019,
+  "what": "GitHub Actions launches",
+  "source": {
+   "t": "GitHub",
+   "u": "https://en.wikipedia.org/wiki/GitHub"
+  }
+ },
+ "Eval Gates in CI": {
+  "year": 2023,
+  "what": "OpenAI open-sources Evals",
+  "source": {
+   "t": "GPT-4",
+   "u": "https://openai.com/index/gpt-4-research/"
+  }
+ },
+ "Environment Configs": {
+  "year": 2011,
+  "what": "The Twelve-Factor App: config in the environment",
+  "source": {
+   "t": "Twelve-Factor App methodology",
+   "u": "https://en.wikipedia.org/wiki/Twelve-Factor_App_methodology"
+  }
+ },
+ "Cloud Deployment (AWS / GCP / Azure)": {
+  "year": 2006,
+  "what": "AWS launches EC2 and S3",
+  "source": {
+   "t": "Amazon Web Services",
+   "u": "https://en.wikipedia.org/wiki/Amazon_Web_Services"
+  }
+ },
+ "Serverless Functions": {
+  "year": 2014,
+  "what": "AWS Lambda",
+  "source": {
+   "t": "AWS Lambda",
+   "u": "https://en.wikipedia.org/wiki/AWS_Lambda"
+  }
+ },
+ "Infrastructure as Code": {
+  "year": 1993,
+  "what": "Mark Burgess creates CFEngine",
+  "source": {
+   "t": "Infrastructure as code",
+   "u": "https://en.wikipedia.org/wiki/Infrastructure_as_code"
+  }
+ },
+ "Health Checks": {
+  "year": 2015,
+  "what": "Kubernetes 1.0 restarts containers that fail health checks",
+  "source": {
+   "t": "Kubernetes",
+   "u": "https://en.wikipedia.org/wiki/Kubernetes"
+  }
+ },
+ "Alerts and Dashboards": {
+  "year": 1999,
+  "what": "Nagios",
+  "source": {
+   "t": "Nagios",
+   "u": "https://en.wikipedia.org/wiki/Nagios"
+  }
+ },
+ "Prompt Versioning": {
+  "year": 2023,
+  "what": "LangChain Hub stores and versions prompts",
+  "source": {
+   "t": "LangChain Hub",
+   "u": "https://www.langchain.com/blog/langchain-prompt-hub"
+  }
+ },
+ "Rollbacks": {
+  "year": 2010,
+  "what": "Blue/green switches back in one step",
+  "source": {
+   "t": "BlueGreenDeployment",
+   "u": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+  }
+ },
+ "Canary Releases": {
+  "year": 2014,
+  "what": "Martin Fowler on canary releases",
+  "source": {
+   "t": "CanaryRelease",
+   "u": "https://martinfowler.com/bliki/CanaryRelease.html"
+  }
+ },
+ "Blue/Green Deployments": {
+  "year": 2010,
+  "what": "Martin Fowler on blue/green deployment",
+  "source": {
+   "t": "BlueGreenDeployment",
+   "u": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+  }
+ },
+ "Rolling Deployments": {
+  "year": 2015,
+  "what": "Kubernetes rolls updates out and back",
+  "source": {
+   "t": "Kubernetes",
+   "u": "https://en.wikipedia.org/wiki/Kubernetes"
+  }
+ },
+ "Kubernetes Basics": {
+  "year": 2014,
+  "what": "Google open-sources Kubernetes",
+  "source": {
+   "t": "Kubernetes",
+   "u": "https://en.wikipedia.org/wiki/Kubernetes"
+  }
+ },
+ "Autoscaling": {
+  "year": 2009,
+  "what": "Amazon EC2 Auto Scaling",
+  "source": {
+   "t": "Autoscaling",
+   "u": "https://en.wikipedia.org/wiki/Autoscaling"
+  }
+ },
+ "GPU Instances": {
+  "year": 2010,
+  "what": "Amazon EC2 Cluster GPU instances",
+  "source": {
+   "t": "New EC2 Instance Type – The Cluster GPU Instance",
+   "u": "https://aws.amazon.com/blogs/aws/new-ec2-instance-type-the-cluster-gpu-instance/"
+  }
+ },
+ "Ollama for Local Models": {
+  "year": 2023,
+  "what": "Ollama first released",
+  "source": {
+   "t": "Ollama",
+   "u": "https://en.wikipedia.org/wiki/Ollama"
+  }
+ },
+ "Feature Flags": {
+  "year": 2009,
+  "approx": true,
+  "what": "Feature toggles in continuous delivery",
+  "source": {
+   "t": "Feature toggle",
+   "u": "https://en.wikipedia.org/wiki/Feature_toggle"
+  }
+ },
+ "Model Versioning": {
+  "year": 2017,
+  "what": "DVC versions data and models",
+  "source": {
+   "t": "dvc 0.8.2",
+   "u": "https://pypi.org/project/dvc/0.8.2/"
+  }
+ },
+ "Model Registry": {
+  "year": 2019,
+  "what": "MLflow 1.4 adds the Model Registry",
+  "source": {
+   "t": "mlflow 1.4.0",
+   "u": "https://pypi.org/project/mlflow/1.4.0/"
+  }
+ },
+ "Experiment Tracking with MLflow": {
+  "year": 2018,
+  "what": "Databricks releases MLflow",
+  "source": {
+   "t": "mlflow 0.0.1",
+   "u": "https://pypi.org/project/mlflow/0.0.1/"
+  }
+ },
+ "Pipeline Orchestration with Airflow": {
+  "year": 2014,
+  "what": "Airbnb starts Airflow",
+  "source": {
+   "t": "Apache Airflow",
+   "u": "https://en.wikipedia.org/wiki/Apache_Airflow"
+  }
+ },
+ "Container Image Scanning": {
+  "year": 2013,
+  "what": "OWASP Top 10 2013 adds known-vulnerable components, what image scanners look for",
+  "source": {
+   "t": "OWASP Dependency-Check",
+   "u": "https://owasp.org/www-project-dependency-check/"
+  }
+ },
+ "Dependency Scanning": {
+  "year": 2013,
+  "what": "OWASP Top 10 2013 adds “Using Components with Known Vulnerabilities”",
+  "source": {
+   "t": "OWASP Dependency-Check",
+   "u": "https://owasp.org/www-project-dependency-check/"
+  }
+ },
+ "Supervised Fine-tuning (SFT)": {
+  "year": 2022,
+  "what": "InstructGPT fine-tunes on human demonstrations",
+  "source": {
+   "t": "Training language models to follow instructions with human feedback",
+   "u": "https://arxiv.org/abs/2203.02155"
+  }
+ },
+ "Preference Fine-tuning (RLHF, DPO)": {
+  "year": 2017,
+  "what": "Deep RL from human preferences (DPO follows in 2023)",
+  "source": {
+   "t": "Deep reinforcement learning from human preferences",
+   "u": "https://arxiv.org/abs/1706.03741"
+  }
+ },
+ "Model Merging": {
+  "year": 2022,
+  "what": "Model soups average fine-tuned weights",
+  "source": {
+   "t": "Model soups",
+   "u": "https://arxiv.org/abs/2203.05482"
+  }
+ },
+ "Speech-to-Text and Text-to-Speech": {
+  "year": 2022,
+  "what": "OpenAI releases Whisper",
+  "source": {
+   "t": "Robust Speech Recognition via Large-Scale Weak Supervision",
+   "u": "https://arxiv.org/abs/2212.04356"
+  }
+ },
+ "Image Generation": {
+  "year": 2014,
+  "what": "Generative adversarial networks",
+  "source": {
+   "t": "Generative Adversarial Networks",
+   "u": "https://arxiv.org/abs/1406.2661"
+  }
+ },
+ "Prompt Optimization (DSPy)": {
+  "year": 2023,
+  "what": "DSPy compiles prompts from programs",
+  "source": {
+   "t": "DSPy",
+   "u": "https://arxiv.org/abs/2310.03714"
+  }
+ },
+ "Embedding Model Selection": {
+  "year": 2022,
+  "what": "The MTEB benchmark compares embedding models",
+  "source": {
+   "t": "MTEB: Massive Text Embedding Benchmark",
+   "u": "https://arxiv.org/abs/2210.07316"
+  }
+ },
+ "Context Rot": {
+  "year": 2025,
+  "what": "Chroma measures accuracy falling as inputs grow",
+  "source": {
+   "t": "Context Rot",
+   "u": "https://www.trychroma.com/research/context-rot"
+  }
+ },
+ "MCP Transports": {
+  "year": 2024,
+  "what": "The first MCP spec defines stdio and HTTP with SSE",
+  "source": {
+   "t": "MCP 2024-11-05: Transports",
+   "u": "https://modelcontextprotocol.io/specification/2024-11-05/basic/transports"
+  }
+ },
+ "Computer Use Agents": {
+  "year": 2024,
+  "what": "Claude computer use (public beta)",
+  "source": {
+   "t": "Introducing computer use",
+   "u": "https://www.anthropic.com/news/3-5-models-and-computer-use"
+  }
+ },
+ "Perplexity and Language-Model Metrics": {
+  "year": 1977,
+  "what": "Perplexity introduced for speech recognition",
+  "source": {
+   "t": "Perplexity",
+   "u": "https://en.wikipedia.org/wiki/Perplexity"
+  }
+ },
+ "Reference-based and Functional Metrics": {
+  "year": 2001,
+  "what": "BLEU invented at IBM",
+  "source": {
+   "t": "BLEU",
+   "u": "https://en.wikipedia.org/wiki/BLEU"
+  }
+ },
+ "Public Benchmarks and Leaderboards": {
+  "year": 2018,
+  "what": "GLUE benchmark and leaderboard",
+  "source": {
+   "t": "GLUE",
+   "u": "https://arxiv.org/abs/1804.07461"
+  }
+ },
+ "System Prompt Leakage": {
+  "year": 2025,
+  "what": "OWASP LLM07:2025",
+  "source": {
+   "t": "LLM07:2025 System Prompt Leakage",
+   "u": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
+  }
+ },
+ "Vector and Embedding Weaknesses": {
+  "year": 2025,
+  "what": "OWASP LLM08:2025",
+  "source": {
+   "t": "LLM08:2025 Vector and Embedding Weaknesses",
+   "u": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"
+  }
+ },
+ "Unbounded Consumption": {
+  "year": 2025,
+  "what": "OWASP LLM10:2025",
+  "source": {
+   "t": "LLM10:2025 Unbounded Consumption",
+   "u": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+  }
+ },
+ "Model Supply Chain": {
+  "year": 2017,
+  "what": "BadNets: backdoored models in the supply chain",
+  "source": {
+   "t": "BadNets",
+   "u": "https://arxiv.org/abs/1708.06733"
+  }
+ },
+ "OWASP Top 10 for Agentic Applications": {
+  "year": 2025,
+  "what": "OWASP Top 10 for Agentic Applications (for 2026)",
+  "source": {
+   "t": "OWASP Top 10 for Agentic Applications",
+   "u": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  }
+ },
+ "Bias and Fairness": {
+  "year": 2016,
+  "what": "Gender bias in word embeddings",
+  "source": {
+   "t": "Man is to Computer Programmer as Woman is to Homemaker?",
+   "u": "https://arxiv.org/abs/1607.06520"
+  }
+ },
+ "End-user IDs for Abuse Monitoring": {
+  "year": null,
+  "what": "OpenAI recommends safety identifiers per end user",
+  "source": {
+   "t": "Safety best practices",
+   "u": "https://developers.openai.com/api/docs/guides/safety-best-practices"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { Atlas, Category, Concept, RawCategory, RawConcept } from './types'
+import type { Atlas, Category, Concept, RawCategory, RawConcept, Introduced } from './types'
 
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -13,7 +13,7 @@ export const host = (u: string) => {
 }
 
 /** Derive the in-memory model exactly as v1 did (codes, slugs, symmetric links). */
-export function buildAtlas(rawCats: RawCategory[], rawConcepts: RawConcept[]): Atlas {
+export function buildAtlas(rawCats: RawCategory[], rawConcepts: RawConcept[], introduced: Record<string, Introduced> = {}): Atlas {
   const concepts: Concept[] = rawConcepts.map((c, i) => ({
     ...c,
     i,
@@ -21,6 +21,8 @@ export function buildAtlas(rawCats: RawCategory[], rawConcepts: RawConcept[]): A
     ci: rawCats.findIndex((k) => k.name === c.cat),
     code: '',
     rel: [],
+    intro: introduced[c.name] ?? { year: null },
+    hosts: [...new Set(c.sources.map((x) => host(x.u)).filter(Boolean))],
   }))
   const byName = new Map(concepts.map((c) => [c.name, c]))
   const bySlug = new Map(concepts.map((c) => [c.slug, c]))

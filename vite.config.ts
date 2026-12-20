@@ -14,7 +14,7 @@ export default defineConfig(({ command, isPreview }) => ({
     chunkSizeWarningLimit: 1100,
     rollupOptions: {
       output: {
-        manualChunks: (id) => (/[\\/]data[\\/](categories|concepts_final)\.json$/.test(id) ? 'atlas-data' : undefined),
+        manualChunks: (id) => (/[\\/]data[\\/](categories|concepts_final|introduced)\.json$/.test(id) ? 'atlas-data' : undefined),
       },
     },
   },

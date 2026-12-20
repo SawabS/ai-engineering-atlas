@@ -53,6 +53,10 @@ export interface Concept extends RawConcept {
   code: string
   /** symmetric related set, sorted by category then data order */
   rel: Concept[]
+  /** first appearance, when known */
+  intro: Introduced
+  /** the websites its sources are on, "www." dropped */
+  hosts: string[]
 }
 
 export interface Atlas {
@@ -67,3 +71,13 @@ export interface Atlas {
 }
 
 export type Favicons = Record<string, string>
+
+/** When a concept first appeared, from data/introduced.json: a year, the milestone it marks and the page that states it. */
+export interface Introduced {
+  /** null when no source checked could date it */
+  year: number | null
+  /** a decade-level date ("c. 1960") */
+  approx?: boolean
+  what?: string
+  source?: Source
+}

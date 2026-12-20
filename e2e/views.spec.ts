@@ -30,7 +30,7 @@ for (const mode of ['dark', 'light'] as const) {
       const page = await open('table')
       await expect(page.locator('#tbody tr')).toHaveCount(DATA.concepts)
       await expect(page.locator('#tcount')).toHaveText(`Showing ${DATA.concepts} of ${DATA.concepts} concepts`)
-      await expect(page.locator('#ctab th[data-k=i]')).toHaveAttribute('aria-sort', 'ascending')
+      await expect(page.locator('#ctab th[data-k=year]')).toHaveAttribute('aria-sort', 'ascending')
     })
 
     test('reader renders a chapter with sources and favicons', async ({ open }) => {
