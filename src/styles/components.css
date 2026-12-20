@@ -89,3 +89,5 @@ code{font-size:.9em;padding:1px 5px;border-radius:6px;background:var(--code-bg);
 dialog{color:var(--text-primary);background:var(--glass-solid);border:1px solid var(--glass-edge);border-radius:var(--r-lg);box-shadow:0 30px 80px var(--glass-shade);padding:0}
 dialog::backdrop{background:var(--scrim)}
 dialog[open]{animation:form .3s var(--ease)}
+/* the light/dark toggle spreads the new mode from the sun/moon icon (src/motion/theme.ts) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){z-index:1}

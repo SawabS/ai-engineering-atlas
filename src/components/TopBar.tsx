@@ -3,6 +3,7 @@ import { useAtlas } from '../state/atlas'
 import { go } from '../state/router'
 import { openPalette, setIntroMin, setState, setTheme, useUI, type Mode, type ThemeId, type View } from '../state/store'
 import { THEMES, themeInfo } from '../state/theme'
+import { spreadTheme } from '../motion/theme'
 import { still } from '../motion/spring'
 import { Maker, Segmented, ThemeIcon } from './bits'
 import { Icon } from './Icon'
@@ -143,7 +144,7 @@ export function TopBar() {
             id="themeBtn"
             data-now={now}
             aria-label={modeLabel}
-            onClick={() => setTheme({ mode: now === 'dark' ? 'light' : 'dark' })}
+            onClick={() => spreadTheme(themeBtn.current, () => setTheme({ mode: now === 'dark' ? 'light' : 'dark' }))}
           >
             <ThemeIcon />
           </button>
@@ -210,7 +211,8 @@ function useMenu(open: boolean, close: () => void, btnId: string, ref: RefObject
 }
 
 /** The theme picker: the three official themes with their icons. Light or dark stays on the sun/moon
- *  button; a theme keeps whichever mode is on. A pick applies at once and closes the menu. */
+ *  button (which spreads the new mode from its icon); a theme keeps whichever mode is on. A pick applies
+ *  at once and closes the menu. */
 function ThemeMenu({ theme, mode }: { theme: ThemeId; mode: Mode }) {
   const open = useUI((st) => st.themeOpen)
   const m = useRef<HTMLDivElement>(null)

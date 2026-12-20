@@ -37,8 +37,8 @@
 }
 :root[data-mode=light]{--shadow-k:14%;--mesh:6%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* a theme switch lands in one frame: nothing eases its colours in (src/state/theme.ts) */
-html[data-switching] *,html[data-switching] *::before,html[data-switching] *::after{transition:none!important}
+/* a theme switch lands in one frame: nothing eases its colours in, except the sun/moon morph (src/state/theme.ts) */
+html[data-switching] :not(.sunmoon,.sunmoon *),html[data-switching] ::before,html[data-switching] ::after{transition:none!important}
 /* taps act at once: no double-tap zoom wait on controls */
 button,a,[role=menuitemradio],[role=menuitem]{touch-action:manipulation}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
